@@ -10,7 +10,7 @@ public class Voter {
      * to not-registered, geographic region is not set, constituencie name is not set 
      * and voting status is vote not-casted.
      */
-    public Voter(){
+    public Voter(String voterName){
         // TODO: Initialization logic goes here
     }
 
