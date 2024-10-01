@@ -17,5 +17,11 @@ public class Constituency {
      public Constituency(String constituencieName){
         // TODO: Initialization logic goes here
      }
-     
+
+     //getters
+     public String getConstituencieName(){
+        // TODO: Initialization logic goes here
+        return null;
+     }
+
 }
