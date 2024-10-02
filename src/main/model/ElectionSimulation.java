@@ -20,10 +20,11 @@ public class ElectionSimulation {
     }
 
     /*
+     * REQUIRES: simulationName has non-zero length
      * MODIFIES: this
      * EFFECTS: creates instance of electionSimulation if it's not instantiated before returning it
      */
-    public static synchronized ElectionSimulation getInstance(String name){
+    public static synchronized ElectionSimulation getInstance(String simulationName){
         // TODO: Initialization logic goes here
         return null;
     }
@@ -37,12 +38,21 @@ public class ElectionSimulation {
         // TODO: Initialization logic goes here
     }
 
+    /*
+     * REQUIRES: listElections contains election
+     * MODIFIES: this
+     * EFFECTS: removes election from listElections
+     */
+    public void removeElection(Election election){
+        // TODO: Initialization logic goes here
+    }
+
     // getters
     public String getSimulationName(){
         return simulationName;
     }
 
-    public List<Election> getAllElections(){
+    public List<Election> getListElections(){
         // TODO: Initialization logic goes here
         return null;
     }
