@@ -13,7 +13,7 @@ public class ElectionSimulation {
      * EFFECTS: listElections is an empty list
      */
     public  ElectionSimulation(String simulationName){
-        // TODO: Initialization logic goes here   
+        // TODO: Initialization logic goes here.   
     }
 
     // getters
