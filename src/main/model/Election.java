@@ -1,5 +1,6 @@
 package model;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 // Represents an election having an election name (year of election is part of name), total number of 
@@ -7,6 +8,13 @@ import java.util.List;
 // with confidence (confidence is when a party receives a majority of confidence votes).
 // 
 public class Election {
+    private String electionName;                            // name of the election
+    private int totalElectionRV;                            // total election registered voters
+    private int totalElectionVR;                            // total election votes received
+    private List<Constituency> listConstituencies;          // list of constituencies in election
+    private List<PoliticalParty> listPoliticalParties;      // list of political parties in election
+    private PoliticalParty partyWithConfidence;             // political party with confidence in election
+
 
     /*
      * REQUIRES: electionName has non-zero length
@@ -15,7 +23,16 @@ public class Election {
      * party with confidence is not set to any party.
      */
     public Election(String electionName){
-        // TODO: Initialization logic goes here
+        // TODO: Initialization logic goes here 
+    }
+
+    /*
+     * REQUIRES: an election that has been initialized
+     * EFFECTS: returns a list of political parties with the number of winning
+     * candidates in each party.
+     */
+    public List<String> numPoliticalPartiesWinners() {
+        return null;
     }
 
     //getters
@@ -33,5 +50,58 @@ public class Election {
         // TODO: Initialization logic goes here
         return 0;
     }
+
+    public List<Constituency> getListConstituencies(){
+        // TODO: Initialization logic goes here
+        return null;
+    }
+
+    public List<PoliticalParty> getListPoliticalParties(){
+        // TODO: Initialization logic goes here
+        return null;
+    }
+
+    /*
+     * REQUIRES: constituency is initialized, listConstituencies does not contain constituencie.
+     * MODIFIES: this
+     * EFFECTS: adds constituency to list of constituency 
+     */
+    public void addConstituency(Constituency constituencie){
+        // TODO: Initialization logic goes here 
+    }
+
+    /*
+     * REQUIRES: list constituencies contains constituencie
+     * MODIFIES: this
+     * EFFECTS: removes constituency from listConstituency
+     */
+    public void removeConstituency(Constituency constituencie){
+        // TODO: Initialization logic goes here 
+    }
+
+    /*
+     * REQUIRES: politicalParty is initialized and listPoliticalParties does not already contain politicalParty
+     * MODIFIES: this
+     * EFFECTS: adds politicalParty to listPoliticalParties
+     */
+    public void addPoliticalParty(PoliticalParty politicalParty){
+        // TODO: Initialization logic goes here 
+    }
+
+     /*
+     * REQUIRES: listPoliticalParties contains politicalParty
+     * MODIFIES: this
+     * EFFECTS: removes politicalParty from listPoliticalParties
+     */
+    public void removePoliticalParty(PoliticalParty politicalParty){
+        // TODO: Initialization logic goes here 
+    }
+
+
+    public void setPoliticalPartyWithConfidence(PoliticalParty partyWithConfidence){
+        // TODO: Initialization logic goes here
+    }
+
+
 
 }
