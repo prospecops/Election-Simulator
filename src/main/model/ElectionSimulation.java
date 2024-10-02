@@ -16,7 +16,6 @@ public class ElectionSimulation {
     private ElectionSimulation(String simulationName){
         this.simulationName = simulationName;
         listElections = new ArrayList<>();
-
     }
 
     /*
@@ -25,8 +24,10 @@ public class ElectionSimulation {
      * EFFECTS: creates instance of electionSimulation if it's not instantiated before returning it
      */
     public static synchronized ElectionSimulation getInstance(String simulationName){
-        // TODO: Initialization logic goes here
-        return null;
+        if (electionSimulation == null){
+            electionSimulation = new ElectionSimulation(simulationName);
+        } 
+        return electionSimulation;
     }
 
     /*
@@ -35,7 +36,7 @@ public class ElectionSimulation {
      * EFFECTS: adds election to the electionSimulation
      */
     public void addElection(Election election){
-        // TODO: Initialization logic goes here
+        listElections.add(election);
     }
 
     /*
@@ -44,7 +45,7 @@ public class ElectionSimulation {
      * EFFECTS: removes election from listElections
      */
     public void removeElection(Election election){
-        // TODO: Initialization logic goes here
+        listElections.remove(election);
     }
 
     // getters
@@ -53,7 +54,18 @@ public class ElectionSimulation {
     }
 
     public List<Election> getListElections(){
-        // TODO: Initialization logic goes here
-        return null;
+        return listElections;
+    }
+
+    public static ElectionSimulation getSimulationInstance(){
+        return electionSimulation;
+    }
+
+    /*
+     * MODIFIES: this
+     * EFFECTS: resets the electionSimulation by setting it to null.
+     */
+    public static void resetInstance() {
+        electionSimulation = null;
     }
 }
