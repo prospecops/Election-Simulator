@@ -23,7 +23,7 @@ public class ElectionSimulation {
      * MODIFIES: this
      * EFFECTS: creates instance of electionSimulation if it's not instantiated before returning it
      */
-    public static synchronized ElectionSimulation getInstance(){
+    public static synchronized ElectionSimulation getInstance(String name){
         // TODO: Initialization logic goes here
         return null;
     }
