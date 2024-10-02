@@ -30,7 +30,17 @@ public class PoliticalParty {
      * MODIFIES: this
      * EFFECTS: adds candidate to listPartyCandidates and constituency to listCompetingConstituencies
      */
-    public void addPartyCandidates(Candidate candidate, Constituency constituency){
+    public void addPartyCandidate(Candidate candidate, Constituency constituency){
+        // TODO: Initialization logic goes here 
+    }
+
+    /*
+     * REQUIRES: candidate and constituency are initialized and listCompetingCandidates contains
+     * candidate and ListCompetingConstituencies contains constituency
+     * MODIFIES: this
+     * EFFECTS: removes candidate from listPartyCandidates and constituency from listCompetingConstituencies
+     */
+    public void removePartyCandidate(Candidate candidate, Constituency constituency){
         // TODO: Initialization logic goes here 
     }
 
