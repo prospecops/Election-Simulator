@@ -1,10 +1,8 @@
 package model;
-
-import static org.junit.Assert.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import org.junit.Test;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -17,7 +15,8 @@ public class ElectionSimulationTest {
 
 
     @BeforeEach
-    void runBefore(){
+    public void runBefore(){
+        ElectionSimulation.resetInstance();
         testElectionSimulation = ElectionSimulation.getInstance("Liberal Party Simulation");
         testElectionsList = new ArrayList<>();
         testElection1 = new Election("Election1");
@@ -25,21 +24,23 @@ public class ElectionSimulationTest {
     }
 
     @Test
-    void testConstructor(){
-        assertEquals(testElectionSimulation.getSimulationName(), "Liberal Party Simulations");
+    public void testConstructor(){
+        // testElectionSimulation = ElectionSimulation.getInstance("Liberal Party Simulation");
+
+        assertEquals(testElectionSimulation.getSimulationName(), "Liberal Party Simulation");
         assertEquals(testElectionSimulation.getListElections(), testElectionsList);
     }
 
     @Test
-    void testGetInstance(){
+    public void testGetInstance(){
         ElectionSimulation newElectionSimulationInstance = ElectionSimulation.getInstance("Conservative Party Simulation");
         assertEquals(testElectionSimulation, newElectionSimulationInstance);
         assertEquals(newElectionSimulationInstance.getSimulationName(), "Liberal Party Simulation");
     }
 
     @Test
-    void testAddElection(){
-        assertEquals(testElectionSimulation.getListElections(), testElection1);
+    public void testAddElection(){
+        assertEquals(testElectionSimulation.getListElections(), testElectionsList);
         testElectionSimulation.addElection(testElection1);
         testElectionsList.add(testElection1);
         assertEquals(testElectionSimulation.getListElections(), testElectionsList);
@@ -50,7 +51,7 @@ public class ElectionSimulationTest {
 
 
     @Test
-    void testRemoveElection(){
+    public void testRemoveElection(){
         testElectionSimulation.addElection(testElection1);
         testElectionSimulation.addElection(testElection2);
         testElectionsList.add(testElection1);
@@ -64,5 +65,41 @@ public class ElectionSimulationTest {
         assertEquals(testElectionSimulation.getListElections(), testElectionsList);
     }
 
+    @Test
+    public void testResetInstance(){
+        assertEquals(testElectionSimulation.getSimulationName(), "Liberal Party Simulation");
+        assertNotNull(testElectionSimulation.getSimulationInstance());
+
+        //reset instance
+        testElectionSimulation.resetInstance();
+        assertNotNull(testElectionSimulation);
+        assertNull(testElectionSimulation.getSimulationInstance());
+        assertEquals(testElectionSimulation.getSimulationName(), "Liberal Party Simulation");
+
+
+        // create new instance of simulation, original instance of simualtion name field is unchanged
+        ElectionSimulation testElectionSimulation2 = ElectionSimulation.getInstance("Conservative Party Simulation");
+        assertEquals(testElectionSimulation.getSimulationInstance(), testElectionSimulation2.getSimulationInstance());
+        assertNotEquals(testElectionSimulation, testElectionSimulation2);
+        assertEquals(testElectionSimulation.getSimulationName(), "Liberal Party Simulation");
+        assertEquals(testElectionSimulation2.getSimulationName(), "Conservative Party Simulation");
+
+
+        // since the testElectionSimulation2 instance already exists, the testElectionSimulation object is passed a reference to its electionSimulation
+        testElectionSimulation = ElectionSimulation.getInstance("NDP");
+        
+        assertEquals(testElectionSimulation.getSimulationName(), "Conservative Party Simulation");
+        assertEquals(testElectionSimulation2.getSimulationName(), "Conservative Party Simulation");
+        assertEquals(testElectionSimulation, testElectionSimulation2);
+
+        //Both objects have their electionSimulation field reset, however they continue to refer to their old name.
+        testElectionSimulation.resetInstance();
+        assertEquals(testElectionSimulation.getSimulationName(), "Conservative Party Simulation");
+        assertEquals(testElectionSimulation2.getSimulationName(), "Conservative Party Simulation");
+        assertNull(testElectionSimulation.getSimulationInstance());
+        assertNull(testElectionSimulation2.getSimulationInstance());
+        assertEquals(testElectionSimulation, testElectionSimulation2);
+
+    }
 
 }
