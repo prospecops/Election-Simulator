@@ -14,10 +14,11 @@ public class Election {
      * votes received is set to 0, list of constituencies and list of political parties are empty lists,
      * party with confidence is not set to any party.
      */
-    public Election(){
+    public Election(String electionName){
         // TODO: Initialization logic goes here
     }
 
+    //getters
     public String getElectionName(){
         // TODO: Initialization logic goes here
         return null;
