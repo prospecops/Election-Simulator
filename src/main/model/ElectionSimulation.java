@@ -12,8 +12,8 @@ public class ElectionSimulation {
      * REQUIRES: simulationName has non-zero length
      * EFFECTS: listElections is an empty list
      */
-    public ElectionSimulation(){
-        // TODO: Initialization logic goes here     
+    public  ElectionSimulation(String simulationName){
+        // TODO: Initialization logic goes here   
     }
 
     // getters
