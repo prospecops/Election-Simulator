@@ -2,13 +2,23 @@ package model;
 
 public interface CandidateManager {
 
-    //EFFECTS: adds candidate
-    void addCandidate();
+    /*
+     * REQUIRES: Candidate is initialized 
+     * MODIFIES: this
+     * EFFECTS: adds constituency to list of Constituencys
+     */
+    void addCandidate(Candidate candidate);
 
-    //EFFECTS: removes the candidate
+    /*
+     * REQUIRES: Candidate is initialized 
+     * MODIFIES: this
+     * EFFECTS: removes constituency from list of Constituencys
+     */
     void removeCandidate();
 
-    //EFFECTS: retrieves the list of Candidates
+    /*
+     * EFFECTS: returns list of candidates
+     */
     void getCandidatelist();
 
 }
