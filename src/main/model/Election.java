@@ -5,22 +5,23 @@ import java.util.List;
 
 // Represents an election having an election name (year of election is part of name), total number of 
 // registered voters, total votes received, list of constituencies, list of political parties, party
-// with confidence (confidence is when a party receives a majority of confidence votes).
+// with confidence (confidence is when a party receives a majority of confidence votes) and list of Candidates.
 // 
-public class Election {
+public class Election implements CandidateManager {
     private String electionName;                            // name of the election
     private int totalElectionRV;                            // total election registered voters
     private int totalElectionVR;                            // total election votes received
     private List<Constituency> listConstituencies;          // list of constituencies in election
     private List<PoliticalParty> listPoliticalParties;      // list of political parties in election
     private PoliticalParty partyWithConfidence;             // political party with confidence in election
+    private List<Candidate> listElectionCandidates;         // list of candidates in election
 
 
     /*
      * REQUIRES: electionName has non-zero length
      * EFFECTS: name of election is set to electionName; total number of registered voters and total
      * votes received is set to 0, list of constituencies and list of political parties are empty lists,
-     * party with confidence is not set to any party.
+     * party with confidence is not set to any party and list of candidates in election is empty.
      */
     public Election(String electionName){
         // TODO: Initialization logic goes here 
@@ -59,6 +60,16 @@ public class Election {
     public List<PoliticalParty> getListPoliticalParties(){
         // TODO: Initialization logic goes here
         return null;
+    }
+
+    public List<Candidate> getListElectionCandidates(){
+        // TODO: Initialization logic goes here
+        return null;
+    }
+
+    public PoliticalParty getPoliticalPartyWithConfidence(){
+        // TODO: Initialization logic goes here
+        return null;   
     }
 
     /*
@@ -103,5 +114,32 @@ public class Election {
     }
 
 
+    /*
+     * REQUIRES: Candidate is initialized 
+     * MODIFIES: this
+     * EFFECTS: adds candidate to list of candidates
+     */
+    @Override
+    public void addCandidate(Candidate candidate) {
+        listElectionCandidates.add(candidate);
+    }
+
+    /*
+     * REQUIRES: Candidate is initialized 
+     * MODIFIES: this
+     * EFFECTS: removes candidate from list of Constituencys
+     */
+    @Override
+    public void removeCandidate(Candidate candidate) {
+        listElectionCandidates.remove(candidate);
+    }
+
+    /*
+     * EFFECTS: returns list of candidates
+     */
+    @Override
+    public List<Candidate> getListCandidates() {
+        return listElectionCandidates;
+    }
 
 }
