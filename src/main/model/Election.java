@@ -3,11 +3,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
+import model.interfaces.CandidateManager;
+import model.interfaces.PoliticalPartyManager;
+
 // Represents an election having an election name (year of election is part of name), total number of 
 // registered voters, total votes received, list of constituencies, list of political parties, party
 // with confidence (confidence is when a party receives a majority of confidence votes) and list of Candidates.
 // 
-public class Election implements CandidateManager {
+public class Election implements CandidateManager, PoliticalPartyManager{
     private String electionName;                            // name of the election
     private int totalElectionRV;                            // total election registered voters
     private int totalElectionVR;                            // total election votes received
@@ -60,89 +63,92 @@ public class Election implements CandidateManager {
         return null;
     }
 
-    public List<PoliticalParty> getListPoliticalParties(){
-        // TODO: Initialization logic goes here
-        return null;
-    }
-
+    
     public List<Candidate> getListElectionCandidates(){
         // TODO: Initialization logic goes here
         return null;
     }
-
+    
     public PoliticalParty getPoliticalPartyWithConfidence(){
         // TODO: Initialization logic goes here
         return null;   
     }
-
+    
     /*
-     * REQUIRES: constituency is initialized, listConstituencies does not contain constituencie.
-     * MODIFIES: this
-     * EFFECTS: adds constituency to list of constituency 
-     */
+    * REQUIRES: constituency is initialized, listConstituencies does not contain constituencie.
+    * MODIFIES: this
+    * EFFECTS: adds constituency to list of constituency 
+    */
     public void addConstituency(Constituency constituencie){
         // TODO: Initialization logic goes here 
     }
-
+    
     /*
-     * REQUIRES: list constituencies contains constituencie
-     * MODIFIES: this
-     * EFFECTS: removes constituency from listConstituency
-     */
+    * REQUIRES: list constituencies contains constituencie
+    * MODIFIES: this
+    * EFFECTS: removes constituency from listConstituency
+    */
     public void removeConstituency(Constituency constituencie){
         // TODO: Initialization logic goes here 
     }
-
-    /*
-     * REQUIRES: politicalParty is initialized and listPoliticalParties does not already contain politicalParty
-     * MODIFIES: this
-     * EFFECTS: adds politicalParty to listPoliticalParties
-     */
-    public void addPoliticalParty(PoliticalParty politicalParty){
-        // TODO: Initialization logic goes here 
-    }
-
-     /*
-     * REQUIRES: listPoliticalParties contains politicalParty
-     * MODIFIES: this
-     * EFFECTS: removes politicalParty from listPoliticalParties
-     */
-    public void removePoliticalParty(PoliticalParty politicalParty){
-        // TODO: Initialization logic goes here 
-    }
-
-
     public void setPoliticalPartyWithConfidence(PoliticalParty partyWithConfidence){
         // TODO: Initialization logic goes here
     }
-
-
+    
     /*
-     * REQUIRES: Candidate is initialized 
-     * MODIFIES: this
-     * EFFECTS: adds candidate to list of candidates
+    * REQUIRES: politicalParty is initialized and listPoliticalParties does not already contain politicalParty
+    * MODIFIES: this
+    * EFFECTS: adds politicalParty to list of PoliticalParties
+    */
+    public void addPoliticalParty(PoliticalParty politicalParty){
+        // TODO: Initialization logic goes here 
+    }
+    
+    /*
+    * REQUIRES: listPoliticalParties contains politicalParty
+    * MODIFIES: this
+    * EFFECTS: removes politicalParty from list of PoliticalParties
+    */
+    @Override
+    public void removePoliticalParty(PoliticalParty politicalParty){
+        // TODO: Initialization logic goes here 
+    }
+    
+    /*
+     * EFFECTS: returns list of candidates
      */
+    public List<PoliticalParty> getListPoliticalParties(){
+        // TODO: Initialization logic goes here
+        return null;
+    }
+    
+    /*
+    * REQUIRES: Candidate is initialized 
+    * MODIFIES: this
+    * EFFECTS: adds candidate to list of candidates
+    */
     @Override
     public void addCandidate(Candidate candidate) {
         listElectionCandidates.add(candidate);
     }
-
+    
     /*
-     * REQUIRES: Candidate is initialized 
-     * MODIFIES: this
-     * EFFECTS: removes candidate from list of Constituencys
-     */
+    * REQUIRES: Candidate is initialized 
+    * MODIFIES: this
+    * EFFECTS: removes candidate from list of Constituencys
+    */
     @Override
     public void removeCandidate(Candidate candidate) {
         listElectionCandidates.remove(candidate);
     }
-
+    
     /*
-     * EFFECTS: returns list of candidates
-     */
+    * EFFECTS: returns list of candidates
+    */
     @Override
     public List<Candidate> getListCandidates() {
         return listElectionCandidates;
     }
 
+    
 }
