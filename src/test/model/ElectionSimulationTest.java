@@ -32,6 +32,21 @@ public class ElectionSimulationTest {
     }
 
     @Test
+    public void testGetListElectionNames(){
+        List<String> electionNames = new ArrayList<>();
+
+        assertEquals(testElectionSimulation.getListElectionsNames(), electionNames);
+
+        testElectionSimulation.addElection(testElection1);
+        electionNames.add("Election1");
+        assertEquals(testElectionSimulation.getListElectionsNames(), electionNames);
+
+        testElectionSimulation.addElection(testElection2);
+        electionNames.add("Election2");
+        assertEquals(testElectionSimulation.getListElectionsNames(), electionNames);
+
+    }
+    @Test
     public void testGetInstance(){
         ElectionSimulation newElectionSimulationInstance = ElectionSimulation.getInstance("Conservative Party Simulation");
         assertEquals(testElectionSimulation, newElectionSimulationInstance);
