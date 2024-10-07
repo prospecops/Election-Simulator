@@ -20,6 +20,7 @@ public class Candidate {
         candidatePoliticalParty = null;
         totalCandidateVR = 0;
         winningStatus = null;
+        candidateConstituency = null;
     }
 
     // getters
@@ -37,6 +38,10 @@ public class Candidate {
 
     public String getCandidateWinningStatus(){
         return winningStatus;
+    }
+
+    public Constituency getCandidateConstituency(){
+        return candidateConstituency;
     }
 
 }
