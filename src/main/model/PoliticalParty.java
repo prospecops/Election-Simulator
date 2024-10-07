@@ -20,8 +20,13 @@ public class PoliticalParty {
      * total votes received for party is set to 0, total confidence votes is set to 0,
      * list of candidates is an empty list.
      */
-    public PoliticalParty(String name){
-        // TODO: Initialization logic goes here
+    public PoliticalParty(String partyName){
+        this.partyName = partyName;
+        listPartyCandidates = new ArrayList<>();
+        numWinningCandidates = 0;
+        totalPartyVR = 0;
+        totalPartyCV = 0;
+        listContestingConstituencies = new ArrayList<>();
     }
 
     /*
@@ -74,11 +79,4 @@ public class PoliticalParty {
         // TODO: Initialization logic goes here
     }
 
-    public void setTotalPartyVR(int totalPartyVR){
-        // TODO: Initialization logic goes here
-    }
-
-    public void setTotalPartyCV(int totalPartyCV){
-        // TODO: Initialization logic goes here
-    }
-}
+    public void setTotalPar
