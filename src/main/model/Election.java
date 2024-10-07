@@ -24,7 +24,13 @@ public class Election implements CandidateManager {
      * party with confidence is not set to any party and list of candidates in election is empty.
      */
     public Election(String electionName){
-        // TODO: Initialization logic goes here 
+        this.electionName = electionName;
+        totalElectionRV = 0;
+        totalElectionVR = 0;
+        listConstituencies = new ArrayList<>();
+        listPoliticalParties = new ArrayList<>();
+        partyWithConfidence = null;
+        listElectionCandidates = new ArrayList<>();
     }
 
     /*
@@ -38,18 +44,15 @@ public class Election implements CandidateManager {
 
     //getters
     public String getElectionName(){
-        // TODO: Initialization logic goes here
-        return null;
+        return electionName;
     }
 
     public int getTotalRegisteredVoters(){
-        // TODO: Initialization logic goes here
-        return 0;
+        return totalElectionRV;
     }
 
     public int getTotalElectionVotes(){
-        // TODO: Initialization logic goes here
-        return 0;
+        return totalElectionVR;
     }
 
     public List<Constituency> getListConstituencies(){
