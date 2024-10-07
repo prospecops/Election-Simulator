@@ -151,7 +151,7 @@ public class ElectionTest {
         testElection.addConstituency(testConstituency2);
         testListConstituencies.add(testConstituency2);
         testElection.addConstituency(testConstituency3);
-        testListConstituencies.add(testConstituency2);
+        testListConstituencies.add(testConstituency3);
         assertEquals(testElection.getListConstituencies(), testListConstituencies);
     }
 
