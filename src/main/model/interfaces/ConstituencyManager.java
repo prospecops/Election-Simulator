@@ -6,22 +6,22 @@ import model.Constituency;
 
 public interface ConstituencyManager {
     /*
-    * REQUIRES: constituency is initialized, listConstituencies does not contain constituencie.
+    * REQUIRES: constituency is initialized, listConstituencies does not contain constituency.
     * MODIFIES: this
-    * EFFECTS: adds constituency to list of constituency 
+    * EFFECTS: adds constituency to list of constituencies 
     */
     void addConstituency(Constituency Constituency);
 
     /*
-    * REQUIRES: list constituencys contains constituency
+    * REQUIRES: list constituencies contains constituency
     * MODIFIES: this
-    * EFFECTS: removes constituency from listConstituency
+    * EFFECTS: removes constituency from list of constituencies
     */
     void removeConstituency(Constituency Constituency);
 
     /*
-     * EFFECTS: returns list of Constituencys
+     * EFFECTS: returns list of constituencies
      */
-    List<Constituency> getListConstituencys();
+    List<Constituency> getListConstituencies();
 
 }
