@@ -13,10 +13,10 @@ public interface PoliticalPartyManager {
     void addPoliticalParty(PoliticalParty politicalParty);
 
     /*
-     * REQUIRES: politicalParty is initialized 
-     * MODIFIES: this
-     * EFFECTS: removes politicalParty from list of politicalParties
-     */
+    * REQUIRES: listPoliticalParties contains politicalParty
+    * MODIFIES: this
+    * EFFECTS: removes politicalParty from list of PoliticalParties
+    */
     void removePoliticalParty(PoliticalParty politicalParty);
 
     /*
