@@ -80,18 +80,18 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
     * EFFECTS: adds constituency to list of constituency 
     */
     @Override
-    public void addConstituency(Constituency constituencie){
-        // TODO: Initialization logic goes here 
+    public void addConstituency(Constituency Constituency){
+        listConstituencies.add(Constituency);
     }
     
     /*
-    * REQUIRES: list constituencies contains constituencie
+    * REQUIRES: list constituencies contains constituency
     * MODIFIES: this
     * EFFECTS: removes constituency from listConstituency
     */
     @Override
-    public void removeConstituency(Constituency constituencie){
-        // TODO: Initialization logic goes here 
+    public void removeConstituency(Constituency constituency){
+        listConstituencies.remove(constituency);
     }
     
     /*
@@ -99,8 +99,7 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
      */
     @Override
     public List<Constituency> getListConstituencies(){
-        // TODO: Initialization logic goes here
-        return null;
+        return listConstituencies;
     }
 
     /*
