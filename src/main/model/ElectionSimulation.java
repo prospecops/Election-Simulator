@@ -61,7 +61,11 @@ public class ElectionSimulation {
      * EFFECTS: returns a list of the election names in the simulation
      */
     public List<String> getListElectionsNames(){
-        return null;
+        List<String> listElectionNames = new ArrayList<>();
+        for (Election i: getListElections()){
+            listElectionNames.add(i.getElectionName());
+        }
+        return listElectionNames;
     }
 
     public static ElectionSimulation getSimulationInstance(){
