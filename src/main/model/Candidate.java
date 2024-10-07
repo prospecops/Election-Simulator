@@ -3,15 +3,22 @@ package model;
 // Represents a candidate having a candidateName, political party affiliation,
 // total votes recevied by the candidate and their winning status.
 public class Candidate {
+    private String candidateName;
+    private PoliticalParty politicalParty;
+    private int totalCandidateVR;
+    private String winningStatus;
 
     /*
-     * REQUIRES: candidateName is non Zero
+     * REQUIRES: candidateName has non-Zero length
      * EFFECTS: name of the candidate is set to candidateName, candidate's political party is
      * not affiliated with any party, total votes received by candidate is 0, winnning status
      * is not set.
      */
     public Candidate(String candidateName){
-        // TODO: Initialization logic goes here
+        this.candidateName = candidateName;
+        politicalParty = null;
+        totalCandidateVR = 0;
+        winningStatus = null;
     }
 
     // getters
