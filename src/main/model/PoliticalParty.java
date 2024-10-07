@@ -12,7 +12,6 @@ public class PoliticalParty {
     private int numWinningCandidates;                           // number of winning party candidates
     private int totalPartyVR;                                   // total party votes received
     private int totalPartyCV;                                   // total party confidence votes
-    private List<Constituency> listContestingConstituencies;    // list of constituencies party is contesting    
 
     /*
      * REQUIRES: partyName has non-zero in length
@@ -26,7 +25,6 @@ public class PoliticalParty {
         numWinningCandidates = 0;
         totalPartyVR = 0;
         totalPartyCV = 0;
-        listContestingConstituencies = new ArrayList<>();
     }
 
     /*
@@ -51,28 +49,23 @@ public class PoliticalParty {
 
     // getters
     public String getPoliticalPartyName(){
-        // TODO: Initialization logic goes here
-        return null;
+        return partyName;
     }
 
     public int getNumWinningCandidates(){
-        // TODO: Initialization logic goes here
-        return 0;
+        return numWinningCandidates;
     }
 
     public int getTotalPartyVR(){
-        // TODO: Initialization logic goes here
-        return 0;
+        return totalPartyVR;
     }
 
     public int getTotalPartyCV(){
-        // TODO: Initialization logic goes here
-        return 0;
+        return totalPartyCV;
     }
 
     public List<Candidate> getListPartyCandidates(){
-        // TODO: Initialization logic goes here
-        return null;
+        return listPartyCandidates;
     }
 
     public void setNumWinningCandidates(int numWinningCandidates){
