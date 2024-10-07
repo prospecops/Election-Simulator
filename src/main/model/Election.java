@@ -4,13 +4,14 @@ import java.util.HashMap;
 import java.util.List;
 
 import model.interfaces.CandidateManager;
+import model.interfaces.ConstituencyManager;
 import model.interfaces.PoliticalPartyManager;
 
 // Represents an election having an election name (year of election is part of name), total number of 
 // registered voters, total votes received, list of constituencies, list of political parties, party
 // with confidence (confidence is when a party receives a majority of confidence votes) and list of Candidates.
 // 
-public class Election implements CandidateManager, PoliticalPartyManager{
+public class Election implements CandidateManager, PoliticalPartyManager, ConstituencyManager{
     private String electionName;                            // name of the election
     private int totalElectionRV;                            // total election registered voters
     private int totalElectionVR;                            // total election votes received
@@ -44,25 +45,21 @@ public class Election implements CandidateManager, PoliticalPartyManager{
     public List<String> numPoliticalPartiesWinners() {
         return null;
     }
-
+    
     //getters
     public String getElectionName(){
         return electionName;
     }
-
+    
     public int getTotalRegisteredVoters(){
         return totalElectionRV;
     }
-
+    
     public int getTotalElectionVotes(){
         return totalElectionVR;
     }
-
-    public List<Constituency> getListConstituencies(){
-        // TODO: Initialization logic goes here
-        return null;
-    }
-
+    
+    
     
     public List<Candidate> getListElectionCandidates(){
         // TODO: Initialization logic goes here
@@ -74,11 +71,15 @@ public class Election implements CandidateManager, PoliticalPartyManager{
         return null;   
     }
     
+    public void setPoliticalPartyWithConfidence(PoliticalParty partyWithConfidence){
+        // TODO: Initialization logic goes here
+    }
     /*
     * REQUIRES: constituency is initialized, listConstituencies does not contain constituencie.
     * MODIFIES: this
     * EFFECTS: adds constituency to list of constituency 
     */
+    @Override
     public void addConstituency(Constituency constituencie){
         // TODO: Initialization logic goes here 
     }
@@ -88,18 +89,26 @@ public class Election implements CandidateManager, PoliticalPartyManager{
     * MODIFIES: this
     * EFFECTS: removes constituency from listConstituency
     */
+    @Override
     public void removeConstituency(Constituency constituencie){
         // TODO: Initialization logic goes here 
     }
-    public void setPoliticalPartyWithConfidence(PoliticalParty partyWithConfidence){
-        // TODO: Initialization logic goes here
-    }
     
+    /*
+     * EFFECTS: returns list of constituencies
+     */
+    @Override
+    public List<Constituency> getListConstituencies(){
+        // TODO: Initialization logic goes here
+        return null;
+    }
+
     /*
     * REQUIRES: politicalParty is initialized and listPoliticalParties does not already contain politicalParty
     * MODIFIES: this
     * EFFECTS: adds politicalParty to list of PoliticalParties
     */
+    @Override
     public void addPoliticalParty(PoliticalParty politicalParty){
         listPoliticalParties.add(politicalParty);
     }
@@ -117,6 +126,7 @@ public class Election implements CandidateManager, PoliticalPartyManager{
     /*
      * EFFECTS: returns list of candidates
      */
+    @Override
     public List<PoliticalParty> getListPoliticalParties(){
         return listPoliticalParties;
     }
