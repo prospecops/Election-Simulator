@@ -2,8 +2,8 @@ package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-import org.junit.Test;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 public class CandidateTest {
     private Candidate testCandidate;
@@ -16,5 +16,8 @@ public class CandidateTest {
     @Test
     void testConstructor(){
         assertEquals(testCandidate.getCandidateName(), "Paul Ratchford");
+        assertEquals(testCandidate.getCandidatePoliticalParty(), null);
+        assertEquals(testCandidate.getTotalCandidateVR(), 0);
+        assertEquals(testCandidate.getCandidateWinningStatus(), null);
     }
 }
