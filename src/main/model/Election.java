@@ -101,7 +101,7 @@ public class Election implements CandidateManager, PoliticalPartyManager{
     * EFFECTS: adds politicalParty to list of PoliticalParties
     */
     public void addPoliticalParty(PoliticalParty politicalParty){
-        // TODO: Initialization logic goes here 
+        listPoliticalParties.add(politicalParty);
     }
     
     /*
@@ -111,15 +111,14 @@ public class Election implements CandidateManager, PoliticalPartyManager{
     */
     @Override
     public void removePoliticalParty(PoliticalParty politicalParty){
-        // TODO: Initialization logic goes here 
+        listPoliticalParties.remove(politicalParty);
     }
     
     /*
      * EFFECTS: returns list of candidates
      */
     public List<PoliticalParty> getListPoliticalParties(){
-        // TODO: Initialization logic goes here
-        return null;
+        return listPoliticalParties;
     }
     
     /*
