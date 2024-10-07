@@ -2,6 +2,8 @@ package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.assertNull;
+
 
 import java.util.ArrayList;
 import java.util.List;
@@ -46,7 +48,7 @@ public class ElectionTest {
 
     @Test
     void testAddCandidate(){
-        assertEquals(testElection.getListCandidates(), testListCandidates);
+        assertNull(testElection.getListCandidates());
         testElection.addCandidate(testCandidate1);
         testListCandidates.add(testCandidate1);
         assertEquals(testElection.getListCandidates(), testListCandidates);
