@@ -57,6 +57,13 @@ public class ElectionSimulation {
         return listElections;
     }
 
+    /*
+     * EFFECTS: returns a list of the election names in the simulation
+     */
+    public List<String> getListElectionsNames(){
+        return null;
+    }
+
     public static ElectionSimulation getSimulationInstance(){
         return electionSimulation;
     }
