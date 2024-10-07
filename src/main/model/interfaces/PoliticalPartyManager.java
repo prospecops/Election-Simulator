@@ -17,7 +17,7 @@ public interface PoliticalPartyManager {
      * MODIFIES: this
      * EFFECTS: removes politicalParty from list of politicalParties
      */
-    void removePoliticalParties(PoliticalParty politicalParty);
+    void removePoliticalParty(PoliticalParty politicalParty);
 
     /*
      * EFFECTS: returns list of candidates
