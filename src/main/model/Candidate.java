@@ -4,7 +4,7 @@ package model;
 // total votes recevied by the candidate and their winning status.
 public class Candidate {
     private String candidateName;
-    private PoliticalParty politicalParty;
+    private PoliticalParty candidatePoliticalParty;
     private int totalCandidateVR;
     private String winningStatus;
 
@@ -16,14 +16,26 @@ public class Candidate {
      */
     public Candidate(String candidateName){
         this.candidateName = candidateName;
-        politicalParty = null;
+        candidatePoliticalParty = null;
         totalCandidateVR = 0;
         winningStatus = null;
     }
 
     // getters
     public String getCandidateName(){
-        // TODO: Initialization logic goes here
-        return null;
+        return candidateName;
     }
+
+    public PoliticalParty getCandidatePoliticalParty(){
+        return candidatePoliticalParty;
+    }
+
+    public int getTotalCandidateVR(){
+        return totalCandidateVR;
+    }
+
+    public String getCandidateWinningStatus(){
+        return winningStatus;
+    }
+
 }
