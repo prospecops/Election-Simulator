@@ -111,14 +111,15 @@ public class ElectionTest {
     void testRemovePolitalParty(){
         testElection.addPoliticalParty(testPoliticalParty1);
         testElection.addPoliticalParty(testPoliticalParty2);
-        testElection.addPoliticalParty(testPoliticalParty2);
+        testElection.addPoliticalParty(testPoliticalParty3);
         testListPoliticalParties.add(testPoliticalParty1);
         testListPoliticalParties.add(testPoliticalParty2);
         testListPoliticalParties.add(testPoliticalParty3);
         assertEquals(testElection.getListPoliticalParties(), testListPoliticalParties);
+
         testElection.removePoliticalParty(testPoliticalParty1);
-        testListCandidates.remove(testCandidate1);
-        assertEquals(testElection.getListCandidates(), testListCandidates);
+        testListPoliticalParties.remove(testPoliticalParty1);
+        assertEquals(testElection.getListPoliticalParties(), testListPoliticalParties);
 
         testElection.removePoliticalParty(testPoliticalParty3);
         testElection.removePoliticalParty(testPoliticalParty2);
