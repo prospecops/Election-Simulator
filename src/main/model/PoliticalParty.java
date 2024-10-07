@@ -79,4 +79,11 @@ public class PoliticalParty {
         // TODO: Initialization logic goes here
     }
 
-    public void setTotalPar
+    public void setTotalPartyVR(int totalPartyVR){
+        // TODO: Initialization logic goes here
+    }
+
+    public void setTotalPartyCV(int totalPartyCV){
+        // TODO: Initialization logic goes here
+    }
+}
