@@ -38,11 +38,11 @@ public class ElectionSimulationTest {
         assertEquals(testElectionSimulation.getListElectionsNames(), electionNames);
 
         testElectionSimulation.addElection(testElection1);
-        electionNames.add("Election1");
+        electionNames.add("0 - Election1");
         assertEquals(testElectionSimulation.getListElectionsNames(), electionNames);
 
         testElectionSimulation.addElection(testElection2);
-        electionNames.add("Election2");
+        electionNames.add("1 - Election2");
         assertEquals(testElectionSimulation.getListElectionsNames(), electionNames);
 
     }
