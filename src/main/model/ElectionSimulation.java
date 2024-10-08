@@ -48,6 +48,8 @@ public class ElectionSimulation {
         listElections.remove(election);
     }
 
+    
+
     // getters
     public String getSimulationName(){
         return simulationName;
@@ -58,7 +60,7 @@ public class ElectionSimulation {
     }
 
     /*
-     * EFFECTS: returns a list of the election names in the simulation
+     * EFFECTS: returns a list of the election names in the simulation with a number at the beginning indicating their index.
      */
     public List<String> getListElectionsNames(){
         List<String> listElectionNames = new ArrayList<>();
