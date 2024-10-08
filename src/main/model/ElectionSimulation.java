@@ -59,13 +59,17 @@ public class ElectionSimulation {
         return listElections;
     }
 
+
     /*
      * EFFECTS: returns a list of the election names in the simulation with a number at the beginning indicating their index.
      */
     public List<String> getListElectionsNames(){
         List<String> listElectionNames = new ArrayList<>();
+        int counter = 0;
+
         for (Election i: getListElections()){
-            listElectionNames.add(i.getElectionName());
+            listElectionNames.add( Integer.toString(counter) + " - " + i.getElectionName());
+            counter++;
         }
         return listElectionNames;
     }
