@@ -81,6 +81,15 @@ public class ElectionSimulationTest {
     }
 
     @Test
+    public void testGetElectionByIndex(){
+        testElectionSimulation.addElection(testElection1);
+        assertEquals(testElectionSimulation.getElectionByIndex(0), testElection1);
+        testElectionSimulation.addElection(testElection2);
+        assertEquals(testElectionSimulation.getElectionByIndex(0), testElection1);
+        assertEquals(testElectionSimulation.getElectionByIndex(1), testElection2);
+    }
+
+    @Test
     public void testResetInstance(){
         assertEquals(testElectionSimulation.getSimulationName(), "Liberal Party Simulation");
         assertNotNull(testElectionSimulation.getSimulationInstance());
