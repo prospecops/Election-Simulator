@@ -65,7 +65,7 @@ public class ElectionSimulation {
      * EFFECTS: removes the election specifiec at the index from the list of elections
      */
     public Election getElectionByIndex(int index){
-        return null;
+        return listElections.get(index);
     }
 
 
