@@ -59,6 +59,15 @@ public class ElectionSimulation {
         return listElections;
     }
 
+    /*
+     * REQUIRES: Index is valid 
+     * MODIFIES: this
+     * EFFECTS: removes the election specifiec at the index from the list of elections
+     */
+    public Election getElectionByIndex(int index){
+        return null;
+    }
+
 
     /*
      * EFFECTS: returns a list of the election names in the simulation with a number at the beginning indicating their index.
