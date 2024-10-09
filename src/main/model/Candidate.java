@@ -15,11 +15,13 @@ public class Candidate {
      * not affiliated with any party, total votes received by candidate is 0, winnning status
      * is not set and constituency is not set.
      */
-    public Candidate(String candidateName){
+    public Candidate(String candidateName, PoliticalParty candidatePoliticalParty, Constituency candidateConstituency){
         this.candidateName = candidateName;
+        this.candidatePoliticalParty = candidatePoliticalParty;
+        this.candidateConstituency = candidateConstituency;
         candidatePoliticalParty = null;
         totalCandidateVR = 0;
-        winningStatus = null;
+        winningStatus = "Pending";
         candidateConstituency = null;
     }
 
@@ -42,6 +44,16 @@ public class Candidate {
 
     public Constituency getCandidateConstituency(){
         return candidateConstituency;
+    }
+
+    // EFFECTS: returns a formatted string with candidate information
+    public String getCandidateInfo() {
+        return "Candidate info:\n" +
+               "Candidate name: " + candidateName + "\n" +
+               "Candidate Political party: " + (candidatePoliticalParty.getPoliticalPartyName()) + "\n" +
+               "Candidate constituency: " + (candidateConstituency.getConstituencieName()) + "\n" +
+               "Candidate votes received: " + totalCandidateVR + "\n" +
+               "Candidate winning status: " + (winningStatus);
     }
 
 }
