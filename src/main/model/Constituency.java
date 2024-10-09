@@ -45,6 +45,7 @@ public class Constituency {
      * EFFECTS: adds the candidate to the constituency
      */
     public void addCandidateConstituency(Candidate candidate){
+        listCandidates.add(candidate);
     }
 
 
