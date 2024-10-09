@@ -1,6 +1,5 @@
 package model;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 
 import model.interfaces.CandidateManager;
@@ -74,15 +73,17 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
     public void setPoliticalPartyWithConfidence(PoliticalParty partyWithConfidence){
         // TODO: Initialization logic goes here
     }
+    
     /*
-    * REQUIRES: constituency is initialized, listConstituencies does not contain constituencie.
+    * REQUIRES: constituency is initialized, listConstituencies does not contain constituencie with same name
     * MODIFIES: this
-    * EFFECTS: adds constituency to list of constituency 
+    * EFFECTS: adds constituency to list of constituency and return true if successful
     */
     @Override
-    public void addConstituency(Constituency Constituency){
-        listConstituencies.add(Constituency);
+    public boolean addConstituency(Constituency Constituency){
+        return false;
     }
+    
     
     /*
     * REQUIRES: list constituencies contains constituency
@@ -94,23 +95,38 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
         listConstituencies.remove(constituency);
     }
     
+
     /*
-     * EFFECTS: returns list of constituencies
+     * REQUIRES: Index is valid string representation of an interger >= 0
+     * EFFECTS: returns the constituency at the specified index or Null if the specified index is invalid or not in range
      */
+    public Constituency getConstituencyByIndex(String index) {
+        return null;
+    }
+    
+
     @Override
     public List<Constituency> getListConstituencies(){
         return listConstituencies;
     }
 
     /*
-    * REQUIRES: politicalParty is initialized and listPoliticalParties does not already contain politicalParty
+     * EFFECTS: returns a list of the constituency names in the election with a number at the beginning indicating their index.
+     */
+    public List<String> getListConstituenciesNames(){
+        return null;
+    }
+
+    /*
+    * REQUIRES: political party is initialized, listpolitical partys does not contain political party with same name
     * MODIFIES: this
-    * EFFECTS: adds politicalParty to list of PoliticalParties
+    * EFFECTS: adds political party to list of political partys and returns true if successful
     */
     @Override
-    public void addPoliticalParty(PoliticalParty politicalParty){
-        listPoliticalParties.add(politicalParty);
+    public boolean addPoliticalParty(PoliticalParty politicalParty) {
+        return false;
     }
+
     
     /*
     * REQUIRES: listPoliticalParties contains politicalParty
@@ -121,6 +137,15 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
     public void removePoliticalParty(PoliticalParty politicalParty){
         listPoliticalParties.remove(politicalParty);
     }
+
+    /*
+     * REQUIRES: Index is valid string representation of an interger >= 0
+     * EFFECTS: returns the political party at the specified index or Null if the specified index is invalid or not in range
+     */
+    public PoliticalParty getPoliticalPartyByIndex(String index) {
+        return null;
+    }
+    
     
     /*
      * EFFECTS: returns list of candidates
@@ -130,24 +155,40 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
         return listPoliticalParties;
     }
     
+
     /*
-    * REQUIRES: Candidate is initialized 
-    * MODIFIES: this
-    * EFFECTS: adds candidate to list of candidates
-    */
-    @Override
-    public void addCandidate(Candidate candidate) {
-        listElectionCandidates.add(candidate);
+     * EFFECTS: returns a list of the Political Party names in the election with a number at the beginning indicating their index.
+     */
+    public List<String> getListPoliticalPartyNames(){
+        return null;
     }
     
     /*
-    * REQUIRES: Candidate is initialized 
+    * REQUIRES: candidate is initialized, listcandidates does not contain candidate with same name
     * MODIFIES: this
-    * EFFECTS: removes candidate from list of Constituencys
+    * EFFECTS: adds candidate to list of candidates and returns true if successful
+    */
+    @Override
+    public boolean addCandidate(Candidate candidate) {
+        return false;
+    }
+    
+    /*
+    * REQUIRES: listCandidates contains candidate
+    * MODIFIES: this
+    * EFFECTS: removes candidate from listCandidates
     */
     @Override
     public void removeCandidate(Candidate candidate) {
         listElectionCandidates.remove(candidate);
+    }
+
+    /*
+     * REQUIRES: Index is valid string representation of an interger >= 0
+     * EFFECTS: returns the candidate at the specified index or Null if the specified index is invalid or not in range
+     */
+    public Candidate getCandidateByIndex(String index) {
+        return null;
     }
     
     /*
@@ -158,5 +199,18 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
         return listElectionCandidates;
     }
 
+    /*
+     * EFFECTS: returns a list of the candidates names in the election with a number at the beginning indicating their index.
+     */
+    public List<String> getListCandidateNames(){
+        return null;
+    }
+
+
+    /*
+     * EFFECTS: returns a list of the candidates names in the election with a number at the beginning indicating their index.
+     */
+    public List<String> getCandidateInfo(){
+        return null;
     
 }
