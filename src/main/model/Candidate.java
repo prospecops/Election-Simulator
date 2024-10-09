@@ -22,7 +22,6 @@ public class Candidate {
         candidatePoliticalParty = null;
         totalCandidateVR = 0;
         winningStatus = "Pending";
-        candidateConstituency = null;
     }
 
     // getters
@@ -44,6 +43,20 @@ public class Candidate {
 
     public Constituency getCandidateConstituency(){
         return candidateConstituency;
+    }
+
+    public void setTotalCandidateVR(int candidateVR){
+        this.totalCandidateVR = candidateVR;
+    }
+    
+    /*
+     * REQUIRES: votes received is >= 0
+     * MODIFIES: this
+     * EFFECTS: updates the total votes received for the candidate and return true if successful.
+     */
+    public boolean setTotalCandidateVRHelper(String votesReceived){
+        //To do
+        return false;
     }
 
     // EFFECTS: returns a formatted string with candidate information
