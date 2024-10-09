@@ -51,6 +51,12 @@ public class CandidateTest {
 
         assertTrue(testCandidate1.setTotalCandidateVR("1"));
         assertEquals(testCandidate1.getTotalCandidateVR(), 1);
+        
+        assertTrue(testCandidate1.setTotalCandidateVR("0"));
+        assertEquals(testCandidate1.getTotalCandidateVR(), 0);
+        
+        assertTrue(testCandidate1.setTotalCandidateVR("500"));
+        assertEquals(testCandidate1.getTotalCandidateVR(), 500);
 
     }
 }
