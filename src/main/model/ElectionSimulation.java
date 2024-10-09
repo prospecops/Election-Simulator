@@ -48,7 +48,6 @@ public class ElectionSimulation {
         listElections.remove(election);
     }
 
-    
 
     // getters
     public String getSimulationName(){
@@ -60,14 +59,22 @@ public class ElectionSimulation {
     }
 
     /*
-     * REQUIRES: Index is valid 
      * MODIFIES: this
-     * EFFECTS: removes the election specifiec at the index from the list of elections
+     * EFFECTS: removes the election specifiec at the index from the list of elections, returns null if input is invalid or not within range
      */
-    public Election getElectionByIndex(int index){
-        return listElections.get(index);
+    public Election getElectionByIndex(String index) {
+        try {
+            int num = Integer.valueOf(index);
+            
+            if (num >= 0 && num < listElections.size()) {
+                return listElections.get(num);
+            } else {
+                return null;
+            }
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
-
 
     /*
      * EFFECTS: returns a list of the election names in the simulation with a number at the beginning indicating their index.
@@ -94,4 +101,5 @@ public class ElectionSimulation {
     public static void resetInstance() {
         electionSimulation = null;
     }
+
 }
