@@ -54,9 +54,19 @@ public class Candidate {
      * MODIFIES: this
      * EFFECTS: updates the total votes received for the candidate and return true if successful.
      */
-    public boolean setTotalCandidateVRHelper(String votesReceived){
-        //To do
-        return false;
+    public boolean setTotalCandidateVR(String votesReceived){
+        try {
+            int num = Integer.valueOf(votesReceived);
+            
+            if (num >= 0) {
+                this.totalCandidateVR = num;
+                return true;
+            } else {
+                return false;
+            }
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
     // EFFECTS: returns a formatted string with candidate information
