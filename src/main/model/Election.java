@@ -58,13 +58,6 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
         return totalElectionVR;
     }
     
-    
-    
-    public List<Candidate> getListElectionCandidates(){
-        // TODO: Initialization logic goes here
-        return null;
-    }
-    
     public PoliticalParty getPoliticalPartyWithConfidence(){
         // TODO: Initialization logic goes here
         return null;   
@@ -81,7 +74,13 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
     */
     @Override
     public boolean addConstituency(Constituency Constituency){
-        return false;
+        for (Constituency i: listConstituencies){
+            if (i.getConstituencieName().equals(Constituency.getConstituencieName())){
+                return false;
+            }
+        } 
+        listConstituencies.add(Constituency);
+        return true;
     }
     
     
@@ -101,7 +100,18 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
      * EFFECTS: returns the constituency at the specified index or Null if the specified index is invalid or not in range
      */
     public Constituency getConstituencyByIndex(String index) {
-        return null;
+        try {
+            int num = Integer.valueOf(index); 
+            
+
+            if (num >= 0 && num < listConstituencies.size()) {
+                return listConstituencies.get(num); 
+            } else {
+                return null;
+            }
+        } catch (NumberFormatException e) {
+            return null; 
+        }
     }
     
 
@@ -114,7 +124,14 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
      * EFFECTS: returns a list of the constituency names in the election with a number at the beginning indicating their index.
      */
     public List<String> getListConstituenciesNames(){
-        return null;
+        List<String> listConstituencieNames = new ArrayList<>();
+        int counter = 0;
+
+        for (Constituency i: getListConstituencies()){
+            listConstituencieNames.add( Integer.toString(counter) + " - " + i.getConstituencieName());
+            counter++;
+        }
+        return listConstituencieNames;
     }
 
     /*
@@ -124,7 +141,13 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
     */
     @Override
     public boolean addPoliticalParty(PoliticalParty politicalParty) {
-        return false;
+        for (PoliticalParty p : listPoliticalParties) {
+            if (p.getPoliticalPartyName().equals(politicalParty.getPoliticalPartyName())) {
+                return false;
+            }
+        }
+        listPoliticalParties.add(politicalParty);
+        return true;
     }
 
     
@@ -143,7 +166,17 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
      * EFFECTS: returns the political party at the specified index or Null if the specified index is invalid or not in range
      */
     public PoliticalParty getPoliticalPartyByIndex(String index) {
-        return null;
+        try {
+            int num = Integer.valueOf(index); 
+            
+            if (num >= 0 && num < listPoliticalParties.size()) {
+                return listPoliticalParties.get(num); 
+            } else {
+                return null;
+            }
+        } catch (NumberFormatException e) {
+            return null; 
+        }
     }
     
     
@@ -160,7 +193,14 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
      * EFFECTS: returns a list of the Political Party names in the election with a number at the beginning indicating their index.
      */
     public List<String> getListPoliticalPartyNames(){
-        return null;
+        List<String> listPoliticalPartyNames = new ArrayList<>();
+        int counter = 0;
+
+        for (PoliticalParty i: getListPoliticalParties()){
+            listPoliticalPartyNames.add( Integer.toString(counter) + " - " + i.getPoliticalPartyName());
+            counter++;
+        }
+        return listPoliticalPartyNames;
     }
     
     /*
@@ -170,7 +210,13 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
     */
     @Override
     public boolean addCandidate(Candidate candidate) {
-        return false;
+        for (Candidate c : listElectionCandidates) {
+            if (c.getCandidateName().equals(candidate.getCandidateName())) {
+                return false; 
+            }
+        }
+        listElectionCandidates.add(candidate);
+        return true; 
     }
     
     /*
@@ -188,7 +234,17 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
      * EFFECTS: returns the candidate at the specified index or Null if the specified index is invalid or not in range
      */
     public Candidate getCandidateByIndex(String index) {
-        return null;
+        try {
+            int num = Integer.valueOf(index);
+            
+            if (num >= 0 && num < listElectionCandidates.size()) {
+                return listElectionCandidates.get(num);
+            } else {
+                return null;
+            }
+        } catch (NumberFormatException e) {
+            return null;
+        }
     }
     
     /*
@@ -203,14 +259,14 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
      * EFFECTS: returns a list of the candidates names in the election with a number at the beginning indicating their index.
      */
     public List<String> getListCandidateNames(){
-        return null;
+        List<String> listCandidateNames = new ArrayList<>();
+        int counter = 0;
+
+        for (Candidate i: getListCandidates()){
+            listCandidateNames.add( Integer.toString(counter) + " - " + i.getCandidateName());
+            counter++;
+        }
+        return listCandidateNames;
     }
-
-
-    /*
-     * EFFECTS: returns a list of the candidates names in the election with a number at the beginning indicating their index.
-     */
-    public List<String> getCandidateInfo(){
-        return null;
     
 }
