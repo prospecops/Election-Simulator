@@ -129,4 +129,14 @@ public class ElectionSimulationTest {
         assertEquals(testElectionSimulation2.getSimulationName(), "Conservative Party Simulation");
         assertEquals(testElectionSimulation, testElectionSimulation2);
 
-        //Both objects have their electionSimulation field reset, however they contin
+        //Both objects have their electionSimulation field reset, however they continue to refer to their old name.
+        ElectionSimulation.resetInstance();
+        assertEquals(testElectionSimulation.getSimulationName(), "Conservative Party Simulation");
+        assertEquals(testElectionSimulation2.getSimulationName(), "Conservative Party Simulation");
+        assertNull(ElectionSimulation.getSimulationInstance());
+        assertNull(ElectionSimulation.getSimulationInstance());
+        assertEquals(testElectionSimulation, testElectionSimulation2);
+
+    }
+
+}
