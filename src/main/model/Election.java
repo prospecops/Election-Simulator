@@ -12,7 +12,6 @@ public class Election {
     private int totalElectionVR;                            // total election votes received
     private List<Constituency> listConstituencies;          // list of constituencies in election
     private List<PoliticalParty> listPoliticalParties;      // list of political parties in election
-    private PoliticalParty partyWithConfidence;             // political party with confidence in election
     private List<Candidate> listElectionCandidates;         // list of candidates in election
 
 
@@ -28,19 +27,9 @@ public class Election {
         totalElectionVR = 0;
         listConstituencies = new ArrayList<>();
         listPoliticalParties = new ArrayList<>();
-        partyWithConfidence = null;
         listElectionCandidates = new ArrayList<>();
     }
 
-    /*
-     * REQUIRES: an election that has been initialized
-     * EFFECTS: returns a list of political parties with the number of winning
-     * candidates in each party.
-     */
-    public List<String> numPoliticalPartiesWinners() {
-        return null;
-    }
-    
     //getters
     public String getElectionName(){
         return electionName;
@@ -54,14 +43,6 @@ public class Election {
         return totalElectionVR;
     }
     
-    public PoliticalParty getPoliticalPartyWithConfidence(){
-        // TODO: Initialization logic goes here
-        return null;   
-    }
-    
-    public void setPoliticalPartyWithConfidence(PoliticalParty partyWithConfidence){
-        // TODO: Initialization logic goes here
-    }
     
     /*
     * REQUIRES: constituency is initialized, listConstituencies does not contain constituencie with same name
@@ -270,7 +251,7 @@ public class Election {
         return listCandidateNames;
     }
     
-        /*
+    /*
      * REQUIRES: votes received is >= 0
      * MODIFIES: this
      * EFFECTS: updates the total votes received for the candidate and return true if successful.

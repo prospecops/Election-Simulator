@@ -18,10 +18,8 @@ public class ElectionApp {
         boolean keepGoing = true;
         init();
         
-        // Ensure that the election simulation is created by passing the current instance (or null)
         electionSimulationMenu = new ElectionSimulationMenu(ElectionSimulation.getSimulationInstance(), input);
     
-        // At this point, the simulation should already be created or named, so just show the main menu
         while (keepGoing) {
             mainMenu();
             String userInput = input.nextLine().toLowerCase().trim();
