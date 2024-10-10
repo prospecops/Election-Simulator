@@ -210,14 +210,27 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
     */
     @Override
     public boolean addCandidate(Candidate candidate) {
+        if (addCandidateHelper(candidate)){
+            return false;
+        } else {
+        listElectionCandidates.add(candidate);
+        candidate.getCandidateConstituency().addCandidateConstituency(candidate);
+        candidate.getCandidateConstituency().addPoliticalPartyToConstituency(candidate);
+        } return true; 
+    }
+
+    /*
+     * REQUIRES: requires candidate is initialized
+     * EFFECTS: return true is candidate with the same name exists in listElectionCandidates
+     */
+    public boolean addCandidateHelper(Candidate candidate){
         for (Candidate c : listElectionCandidates) {
             if (c.getCandidateName().equals(candidate.getCandidateName())) {
-                return false; 
+                return true; 
             }
-        }
-        listElectionCandidates.add(candidate);
-        return true; 
+        } return false;
     }
+
     
     /*
     * REQUIRES: listCandidates contains candidate
