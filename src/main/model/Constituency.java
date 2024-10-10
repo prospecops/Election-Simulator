@@ -9,6 +9,7 @@ public class Constituency {
     private String constituencyName;
     private Candidate constituencyWinner;
     private List<Candidate> listCandidates;
+    private List<PoliticalParty> listConstituencyPoliticalPartys;
 
     /*
      * REQUIRES: constituencieName has non-zero length
@@ -18,6 +19,7 @@ public class Constituency {
         this.constituencyName = constituencyName;
         this.constituencyWinner = null;
         this.listCandidates = new ArrayList<>();
+        this.listConstituencyPoliticalPartys = new ArrayList<>();
 
      }
 
@@ -39,6 +41,19 @@ public class Constituency {
         return listCandidates;
     }
 
+    public List<PoliticalParty> getConstituencyPoliticalPartys(){
+        return listConstituencyPoliticalPartys;
+    }
+
+    public void addPoliticalPartyToConstituency(Candidate candidate){
+        PoliticalParty politicalParty = candidate.getCandidatePoliticalParty();
+        for (PoliticalParty i: listConstituencyPoliticalPartys){
+            if (i.getPoliticalPartyName().equals(politicalParty.getPoliticalPartyName())){
+                return;
+            } listConstituencyPoliticalPartys.add(politicalParty);
+        }
+    }
+
     /*
      * REQUIRES: candidate does not already exist in the election
      * MODIFIES: this
@@ -46,6 +61,7 @@ public class Constituency {
      */
     public void addCandidateConstituency(Candidate candidate){
         listCandidates.add(candidate);
+        listConstituencyPoliticalPartys.add(candidate.getCandidatePoliticalParty());
     }
 
 
