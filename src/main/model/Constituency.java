@@ -71,6 +71,26 @@ public class Constituency {
         listConstituencyPoliticalPartys.add(candidate.getCandidatePoliticalParty());
     }
 
+    /*
+     * MODIFIES: this
+     * EFFECTS: sets the constituency winner as the candidate from the getConstituencyWinner() method, or null if that candidate is tied for the winner
+     */
+    public void setConstituencyWinner(){
+        
+    }
 
+    /* 
+     * EFFECTS: Returns the candidate with the most votes in the constituency, or null if no candidates have more than 0 votes
+     */
+    public Candidate getConstituencyWinnerHelper(){
+        return null;
+    } 
+
+    /*
+     * REQUIRES: Winning candidate to be the candidate with the most votes
+     * EFFECTS: returns true if there is another candidate with the most votes in the constituency
+     */
+    public boolean checkWinningCandidateTie(Candidate winningCandidate){
+        return false;
 
 }
