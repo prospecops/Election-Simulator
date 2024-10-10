@@ -215,7 +215,7 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
         } else {
         listElectionCandidates.add(candidate);
         candidate.getCandidateConstituency().addCandidateConstituency(candidate);
-        candidate.getCandidateConstituency().addPoliticalPartyToConstituency(candidate);
+        candidate.getCandidateConstituency().addPoliticalPartyToConstituencyHelper(candidate);
         } return true; 
     }
 
@@ -282,4 +282,22 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
         return listCandidateNames;
     }
     
+        /*
+     * REQUIRES: votes received is >= 0
+     * MODIFIES: this
+     * EFFECTS: updates the total votes received for the candidate and return true if successful.
+     */
+    public Integer checkTotalCandidateVR(String votesReceived){
+        try {
+            int num = Integer.valueOf(votesReceived);
+            
+            if (num >= 0) {
+                return num;
+            } else {
+                return null;
+            }
+        } catch (NumberFormatException e) {
+            return null;
+        }
+    }
 }

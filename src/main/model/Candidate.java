@@ -50,7 +50,7 @@ public class Candidate {
     }
     
     public boolean checkPartyPresenseInConstituency(){
-        return getCandidateConstituency().getConstituencyPoliticalPartys().contains(candidatePoliticalParty);
+        return getCandidateConstituency().checkPoliticalPartyInConstituency(candidatePoliticalParty);
     }
     
     /*

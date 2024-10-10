@@ -10,7 +10,6 @@ public class Constituency {
     private Candidate constituencyWinner;
     private List<Candidate> listCandidates;
     private List<PoliticalParty> listConstituencyPoliticalPartys;
-
     /*
      * REQUIRES: constituencieName has non-zero length
      * EFFECTS: name of constituency is set to constituencyName, constituencywinner is null and listCandidates is empty
@@ -20,7 +19,10 @@ public class Constituency {
         this.constituencyWinner = null;
         this.listCandidates = new ArrayList<>();
         this.listConstituencyPoliticalPartys = new ArrayList<>();
+     }
 
+     public void addTolistConstituencyPoliticalPartys(PoliticalParty politicalParty){
+        this.listConstituencyPoliticalPartys.add(politicalParty);
      }
 
      //getters
@@ -45,12 +47,17 @@ public class Constituency {
         return listConstituencyPoliticalPartys;
     }
 
-    public void addPoliticalPartyToConstituency(Candidate candidate){
+    public boolean checkPoliticalPartyInConstituency(PoliticalParty politicalParty){
+        return listConstituencyPoliticalPartys.contains(politicalParty);
+    }
+
+    public boolean addPoliticalPartyToConstituencyHelper(Candidate candidate){
         PoliticalParty politicalParty = candidate.getCandidatePoliticalParty();
-        for (PoliticalParty i: listConstituencyPoliticalPartys){
-            if (i.getPoliticalPartyName().equals(politicalParty.getPoliticalPartyName())){
-                return;
-            } listConstituencyPoliticalPartys.add(politicalParty);
+        if (checkPoliticalPartyInConstituency(politicalParty)){
+            return false;
+        } else{
+            addTolistConstituencyPoliticalPartys(politicalParty);
+            return true;
         }
     }
 
