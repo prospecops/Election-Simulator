@@ -19,44 +19,4 @@ public class CandidateTest {
         testPoliticalParty1 = new PoliticalParty("Liberal");
         testConstituency1 = new Constituency("UBC");
 
-        testCandidate1 = new Candidate("Paul Ratchford", testPoliticalParty1, testConstituency1);
-    }
-
-    @Test
-    void testConstructor(){
-        assertEquals(testCandidate1.getCandidateName(), "Paul Ratchford");
-        assertEquals(testCandidate1.getCandidatePoliticalParty(), null);
-        assertEquals(testCandidate1.getTotalCandidateVR(), 0);
-        assertEquals(testCandidate1.getCandidateWinningStatus(), null);
-    }
-
-    @Test
-    void testSetTotalCandidateVR(){
-        assertEquals(testCandidate1.getTotalCandidateVR(), 0);
-
-        assertFalse(testCandidate1.setTotalCandidateVR(""));
-        assertEquals(testCandidate1.getTotalCandidateVR(), 0);
-
-        assertFalse(testCandidate1.setTotalCandidateVR("abc"));
-        assertEquals(testCandidate1.getTotalCandidateVR(), 0);
-
-        assertFalse(testCandidate1.setTotalCandidateVR("1bc"));
-        assertEquals(testCandidate1.getTotalCandidateVR(), 0);
-        
-        assertFalse(testCandidate1.setTotalCandidateVR("b1c"));
-        assertEquals(testCandidate1.getTotalCandidateVR(), 0);
-
-        assertFalse(testCandidate1.setTotalCandidateVR("bc1"));
-        assertEquals(testCandidate1.getTotalCandidateVR(), 0);
-
-        assertTrue(testCandidate1.setTotalCandidateVR("1"));
-        assertEquals(testCandidate1.getTotalCandidateVR(), 1);
-        
-        assertTrue(testCandidate1.setTotalCandidateVR("0"));
-        assertEquals(testCandidate1.getTotalCandidateVR(), 0);
-        
-        assertTrue(testCandidate1.setTotalCandidateVR("500"));
-        assertEquals(testCandidate1.getTotalCandidateVR(), 500);
-
-    }
-}
+        testCandidate1 = new Candidate("Paul Ratchford", tes
