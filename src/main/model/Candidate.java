@@ -49,6 +49,10 @@ public class Candidate {
         this.totalCandidateVR = candidateVR;
     }
     
+    public boolean checkPartyPresenseInConstituency(){
+        return getCandidateConstituency().getConstituencyPoliticalPartys().contains(candidatePoliticalParty);
+    }
+    
     /*
      * REQUIRES: votes received is >= 0
      * MODIFIES: this
