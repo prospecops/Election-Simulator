@@ -1,9 +1,9 @@
 package model;
 
+import static org.junit.Assert.assertNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertNull;
-
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,10 +13,10 @@ import org.junit.jupiter.api.Test;
 
 public class ElectionTest {
     private Election testElection;
-    private int testTotalElectionRV;
-    private int testtotalElectionVR;
+    // private int testTotalElectionRV;
+    // private int testtotalElectionVR;
     private List<PoliticalParty> testListPoliticalParties;     
-    private PoliticalParty testPartyWithConfidence;            
+    // private PoliticalParty testPartyWithConfidence;            
     private List<Candidate> testListCandidates;
     private List<Constituency> testListConstituencies;
 
@@ -37,23 +37,22 @@ public class ElectionTest {
     void setUp(){
         testElection = new Election("Canada 2025");
 
-        testCandidate1 = new Candidate("Paul Ratchford");
-        testCandidate2 = new Candidate("Justin Trudeau");
-        testCandidate3 = new Candidate("Pierre poilievere");
         
         testPoliticalParty1 = new PoliticalParty("NDP");
         testPoliticalParty2 = new PoliticalParty("Conservative");
         testPoliticalParty3 = new PoliticalParty("Liberal");
-
+        
         testConstituency1 = new Constituency("Point Grey");
         testConstituency2 = new Constituency("Kistillano");
         testConstituency3 = new Constituency("UBC");
+
+        testCandidate1 = new Candidate("Paul Ratchford", testPoliticalParty1, testConstituency1);
+        testCandidate2 = new Candidate("Justin Trudeau", testPoliticalParty2, testConstituency2);
+        testCandidate3 = new Candidate("Pierre poilievere", testPoliticalParty3, testConstituency3);
         
         testListCandidates = new ArrayList<>();
         testListPoliticalParties = new ArrayList<>();
         testListConstituencies = new ArrayList<>();
-
-        testPartyWithConfidence = null;
     }
 
     @Test
@@ -71,18 +70,31 @@ public class ElectionTest {
     }
 
     @Test
-    void testAddCandidate(){
+    void testAddCandidate() {
         assertEquals(testElection.getListCandidates(), testListCandidates);
-        testElection.addCandidate(testCandidate1);
+    
+        boolean added = testElection.addCandidate(testCandidate1);
+        assertTrue(added);
         testListCandidates.add(testCandidate1);
         assertEquals(testElection.getListCandidates(), testListCandidates);
-        testElection.addCandidate(testCandidate2);
+    
+        added = testElection.addCandidate(testCandidate2);
+        assertTrue(added);
         testListCandidates.add(testCandidate2);
-        testElection.addCandidate(testCandidate3);
+        assertEquals(testElection.getListCandidates(), testListCandidates);
+    
+        added = testElection.addCandidate(testCandidate3);
+        assertTrue(added);
         testListCandidates.add(testCandidate3);
         assertEquals(testElection.getListCandidates(), testListCandidates);
+    
+        added = testElection.addCandidate(testCandidate1); 
+        assertFalse(added);
+        assertEquals(testElection.getListCandidates(), testListCandidates);
     }
+    
 
+    
     @Test
     void testRemoveCandidate(){
         testElection.addCandidate(testCandidate1);
@@ -92,35 +104,86 @@ public class ElectionTest {
         testListCandidates.add(testCandidate2);
         testListCandidates.add(testCandidate3);
         assertEquals(testElection.getListCandidates(), testListCandidates);
-
+        
         testElection.removeCandidate(testCandidate1);
         testListCandidates.remove(testCandidate1);
         assertEquals(testElection.getListCandidates(), testListCandidates);
-
+        
         testElection.removeCandidate(testCandidate3);
         testElection.removeCandidate(testCandidate2);
         
         testListCandidates.remove(testCandidate3);
         testListCandidates.remove(testCandidate2);
-
+        
         assertEquals(testElection.getListCandidates(), testListCandidates);
     }
-
+    
     @Test
-    void testAddPoliticalParty(){
+    void testAddPoliticalParty() {
         assertEquals(testElection.getListPoliticalParties(), testListPoliticalParties);
-        testElection.addPoliticalParty(testPoliticalParty1);
+        
+        boolean added = testElection.addPoliticalParty(testPoliticalParty1);
+        assertTrue(added);
         testListPoliticalParties.add(testPoliticalParty1);
         assertEquals(testElection.getListPoliticalParties(), testListPoliticalParties);
-        testElection.addPoliticalParty(testPoliticalParty2);
+        
+        added = testElection.addPoliticalParty(testPoliticalParty2);
+        assertTrue(added);
         testListPoliticalParties.add(testPoliticalParty2);
-        testElection.addPoliticalParty(testPoliticalParty3);
+        assertEquals(testElection.getListPoliticalParties(), testListPoliticalParties);
+        
+        added = testElection.addPoliticalParty(testPoliticalParty3);
+        assertTrue(added);
         testListPoliticalParties.add(testPoliticalParty3);
+        assertEquals(testElection.getListPoliticalParties(), testListPoliticalParties);
+        
+        added = testElection.addPoliticalParty(testPoliticalParty1); 
+        assertFalse(added);
         assertEquals(testElection.getListPoliticalParties(), testListPoliticalParties);
     }
-
+    
     @Test
-    void testRemovePolitalParty(){
+    void testGetCandidateByIndex() {
+        assertNull(testElection.getCandidateByIndex("0"));
+        assertNull(testElection.getCandidateByIndex("-1"));
+        assertNull(testElection.getCandidateByIndex("abc"));
+    
+        testElection.addCandidate(testCandidate1);
+    
+        assertEquals(testElection.getCandidateByIndex("0"), testCandidate1);
+        assertNull(testElection.getCandidateByIndex("1"));
+        assertNull(testElection.getCandidateByIndex("-1"));
+        assertNull(testElection.getCandidateByIndex("abc"));
+    
+        testElection.addCandidate(testCandidate2);
+        testElection.addCandidate(testCandidate3);
+    
+        assertEquals(testElection.getCandidateByIndex("0"), testCandidate1);
+        assertEquals(testElection.getCandidateByIndex("1"), testCandidate2);
+        assertEquals(testElection.getCandidateByIndex("2"), testCandidate3);
+        assertNull(testElection.getCandidateByIndex("3"));
+        assertNull(testElection.getCandidateByIndex("-1"));
+        assertNull(testElection.getCandidateByIndex("abc"));
+    }
+    
+    @Test
+    void testGetListCandidateNames() {
+        List<String> expectedNames = new ArrayList<>();
+        assertEquals(expectedNames, testElection.getListCandidateNames());
+    
+        testElection.addCandidate(testCandidate1);
+        expectedNames.add("0 - " + testCandidate1.getCandidateName());
+        assertEquals(expectedNames, testElection.getListCandidateNames());
+    
+        testElection.addCandidate(testCandidate2);
+        testElection.addCandidate(testCandidate3);
+        expectedNames.add("1 - " + testCandidate2.getCandidateName());
+        expectedNames.add("2 - " + testCandidate3.getCandidateName());
+        assertEquals(expectedNames, testElection.getListCandidateNames());
+    }
+    
+    @Test
+    void testRemovePoliticalParty(){
         testElection.addPoliticalParty(testPoliticalParty1);
         testElection.addPoliticalParty(testPoliticalParty2);
         testElection.addPoliticalParty(testPoliticalParty3);
@@ -128,7 +191,7 @@ public class ElectionTest {
         testListPoliticalParties.add(testPoliticalParty2);
         testListPoliticalParties.add(testPoliticalParty3);
         assertEquals(testElection.getListPoliticalParties(), testListPoliticalParties);
-
+        
         testElection.removePoliticalParty(testPoliticalParty1);
         testListPoliticalParties.remove(testPoliticalParty1);
         assertEquals(testElection.getListPoliticalParties(), testListPoliticalParties);
@@ -143,17 +206,69 @@ public class ElectionTest {
     }
 
     @Test
-    void testAddConstituency(){
-        assertEquals(testElection.getListConstituencies(), testListConstituencies);
-        testElection.addConstituency(testConstituency1);
-        testListConstituencies.add(testConstituency1);
-        assertEquals(testElection.getListConstituencies(), testListConstituencies);
-        testElection.addConstituency(testConstituency2);
-        testListConstituencies.add(testConstituency2);
-        testElection.addConstituency(testConstituency3);
-        testListConstituencies.add(testConstituency3);
-        assertEquals(testElection.getListConstituencies(), testListConstituencies);
+    void testGetPoliticalPartyByIndex() {
+        assertNull(testElection.getPoliticalPartyByIndex("0"));
+        assertNull(testElection.getPoliticalPartyByIndex("-1"));
+        assertNull(testElection.getPoliticalPartyByIndex("abc"));
+    
+        testElection.addPoliticalParty(testPoliticalParty1);
+        assertEquals(testElection.getPoliticalPartyByIndex("0"), testPoliticalParty1);
+        assertNull(testElection.getPoliticalPartyByIndex("1"));
+        assertNull(testElection.getPoliticalPartyByIndex("-1"));
+        assertNull(testElection.getPoliticalPartyByIndex("abc"));
+    
+        testElection.addPoliticalParty(testPoliticalParty2);
+        testElection.addPoliticalParty(testPoliticalParty3);
+        assertEquals(testElection.getPoliticalPartyByIndex("0"), testPoliticalParty1);
+        assertEquals(testElection.getPoliticalPartyByIndex("1"), testPoliticalParty2);
+        assertEquals(testElection.getPoliticalPartyByIndex("2"), testPoliticalParty3);
+        assertNull(testElection.getPoliticalPartyByIndex("-1"));
+        assertNull(testElection.getPoliticalPartyByIndex("abc"));
     }
+    
+    @Test
+    void testGetListPoliticalPartyNames() {
+        List<String> expectedNames = new ArrayList<>();
+        assertEquals(expectedNames, testElection.getListPoliticalPartyNames());
+    
+        testElection.addPoliticalParty(testPoliticalParty1);
+        expectedNames.add("0 - " + testPoliticalParty1.getPoliticalPartyName());
+        assertEquals(expectedNames, testElection.getListPoliticalPartyNames());
+    
+        testElection.addPoliticalParty(testPoliticalParty2);
+        testElection.addPoliticalParty(testPoliticalParty3);
+        expectedNames.add("1 - " + testPoliticalParty2.getPoliticalPartyName());
+        expectedNames.add("2 - " + testPoliticalParty3.getPoliticalPartyName());
+        assertEquals(expectedNames, testElection.getListPoliticalPartyNames());
+    }
+    
+    
+
+@Test
+void testAddConstituency() {
+    assertEquals(testElection.getListConstituencies(), testListConstituencies);
+
+    boolean added = testElection.addConstituency(testConstituency1);
+    assertTrue(added);
+    testListConstituencies.add(testConstituency1);
+    assertEquals(testElection.getListConstituencies(), testListConstituencies);
+
+    added = testElection.addConstituency(testConstituency2);
+    assertTrue(added);
+    testListConstituencies.add(testConstituency2);
+    assertEquals(testElection.getListConstituencies(), testListConstituencies);
+
+    added = testElection.addConstituency(testConstituency3);
+    assertTrue(added);
+    testListConstituencies.add(testConstituency3);
+    assertEquals(testElection.getListConstituencies(), testListConstituencies);
+
+    added = testElection.addConstituency(testConstituency1);
+    assertFalse(added);
+    assertEquals(testElection.getListConstituencies(), testListConstituencies);
+}
+
+
 
     @Test
     void testRemoveConstituency(){
@@ -180,4 +295,45 @@ public class ElectionTest {
 
         assertEquals(testElection.getListConstituencies(), testListConstituencies);
     }
+
+    @Test
+    void testGetConstituencyByIndex() {
+        assertNull(testElection.getConstituencyByIndex("0"));
+        assertNull(testElection.getConstituencyByIndex("-1"));
+        assertNull(testElection.getConstituencyByIndex("abc"));
+    
+        testElection.addConstituency(testConstituency1);
+    
+        assertEquals(testElection.getConstituencyByIndex("0"), testConstituency1);
+        assertNull(testElection.getConstituencyByIndex("1"));
+        assertNull(testElection.getConstituencyByIndex("-1"));
+        assertNull(testElection.getConstituencyByIndex("abc"));
+    
+        testElection.addConstituency(testConstituency2);
+        testElection.addConstituency(testConstituency3);
+    
+        assertEquals(testElection.getConstituencyByIndex("0"), testConstituency1);
+        assertEquals(testElection.getConstituencyByIndex("1"), testConstituency2);
+        assertEquals(testElection.getConstituencyByIndex("2"), testConstituency3);
+        assertNull(testElection.getConstituencyByIndex("3"));
+        assertNull(testElection.getConstituencyByIndex("-1"));
+        assertNull(testElection.getConstituencyByIndex("abc"));
+    }
+     
+    @Test
+    void testGetListConstituenciesNames() {
+        List<String> expectedNames = new ArrayList<>();
+        assertEquals(expectedNames, testElection.getListConstituenciesNames());
+    
+        testElection.addConstituency(testConstituency1);
+        expectedNames.add("0 - " + testConstituency1.getConstituencieName());
+        assertEquals(expectedNames, testElection.getListConstituenciesNames());
+    
+        testElection.addConstituency(testConstituency2);
+        testElection.addConstituency(testConstituency3);
+        expectedNames.add("1 - " + testConstituency2.getConstituencieName());
+        expectedNames.add("2 - " + testConstituency3.getConstituencieName());
+        assertEquals(expectedNames, testElection.getListConstituenciesNames());
+    }
+    
 }
