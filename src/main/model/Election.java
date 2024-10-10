@@ -2,15 +2,11 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-import model.interfaces.CandidateManager;
-import model.interfaces.ConstituencyManager;
-import model.interfaces.PoliticalPartyManager;
-
 // Represents an election having an election name (year of election is part of name), total number of 
 // registered voters, total votes received, list of constituencies, list of political parties, party
 // with confidence (confidence is when a party receives a majority of confidence votes) and list of Candidates.
 // 
-public class Election implements CandidateManager, PoliticalPartyManager, ConstituencyManager{
+public class Election {
     private String electionName;                            // name of the election
     private int totalElectionRV;                            // total election registered voters
     private int totalElectionVR;                            // total election votes received
@@ -72,7 +68,6 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
     * MODIFIES: this
     * EFFECTS: adds constituency to list of constituency and return true if successful
     */
-    @Override
     public boolean addConstituency(Constituency Constituency){
         for (Constituency i: listConstituencies){
             if (i.getConstituencieName().equals(Constituency.getConstituencieName())){
@@ -89,7 +84,6 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
     * MODIFIES: this
     * EFFECTS: removes constituency from listConstituency
     */
-    @Override
     public void removeConstituency(Constituency constituency){
         listConstituencies.remove(constituency);
     }
@@ -115,7 +109,6 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
     }
     
 
-    @Override
     public List<Constituency> getListConstituencies(){
         return listConstituencies;
     }
@@ -139,7 +132,7 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
     * MODIFIES: this
     * EFFECTS: adds political party to list of political partys and returns true if successful
     */
-    @Override
+
     public boolean addPoliticalParty(PoliticalParty politicalParty) {
         for (PoliticalParty p : listPoliticalParties) {
             if (p.getPoliticalPartyName().equals(politicalParty.getPoliticalPartyName())) {
@@ -156,7 +149,6 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
     * MODIFIES: this
     * EFFECTS: removes politicalParty from list of PoliticalParties
     */
-    @Override
     public void removePoliticalParty(PoliticalParty politicalParty){
         listPoliticalParties.remove(politicalParty);
     }
@@ -183,7 +175,6 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
     /*
      * EFFECTS: returns list of candidates
      */
-    @Override
     public List<PoliticalParty> getListPoliticalParties(){
         return listPoliticalParties;
     }
@@ -208,7 +199,6 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
     * MODIFIES: this
     * EFFECTS: adds candidate to list of candidates and returns true if successful
     */
-    @Override
     public boolean addCandidate(Candidate candidate) {
         if (addCandidateHelper(candidate)){
             return false;
@@ -237,7 +227,6 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
     * MODIFIES: this
     * EFFECTS: removes candidate from listCandidates
     */
-    @Override
     public void removeCandidate(Candidate candidate) {
         listElectionCandidates.remove(candidate);
     }
@@ -263,7 +252,6 @@ public class Election implements CandidateManager, PoliticalPartyManager, Consti
     /*
     * EFFECTS: returns list of candidates
     */
-    @Override
     public List<Candidate> getListCandidates() {
         return listElectionCandidates;
     }
