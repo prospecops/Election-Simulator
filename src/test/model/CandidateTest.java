@@ -11,15 +11,20 @@ import org.junit.jupiter.api.Test;
 
 public class CandidateTest {
     private Candidate testCandidate1;
+    private Candidate testCandidate2;
+
     private PoliticalParty testPoliticalParty1;
+    private PoliticalParty testPoliticalParty2;
     private Constituency testConstituency1;
 
     @BeforeEach
     void runBefore(){
         testPoliticalParty1 = new PoliticalParty("Liberal");
+        testPoliticalParty2 = new PoliticalParty("NDP");
         testConstituency1 = new Constituency("UBC");
-
+    
         testCandidate1 = new Candidate("Paul Ratchford", testPoliticalParty1, testConstituency1);
+        testCandidate2 = new Candidate("New Candidate", testPoliticalParty2, testConstituency1);
     }
 
     @Test
@@ -28,37 +33,47 @@ public class CandidateTest {
         assertEquals(testCandidate1.getCandidatePoliticalParty(), testPoliticalParty1);
         assertEquals(testCandidate1.getTotalCandidateVR(), 0);
         assertEquals(testCandidate1.getCandidateWinningStatus(), "Pending");
+        assertEquals(testCandidate1.getCandidateConstituency(), testConstituency1);
     }
 
     @Test
     void testSetTotalCandidateVR(){
-        assertEquals(testCandidate1.getTotalCandidateVR(), 0);
+        assertEquals(0, testCandidate1.getTotalCandidateVR());
 
         assertFalse(testCandidate1.setTotalCandidateVR(""));
-        assertEquals(testCandidate1.getTotalCandidateVR(), 0);
+        assertEquals(0, testCandidate1.getTotalCandidateVR());
 
         assertFalse(testCandidate1.setTotalCandidateVR("abc"));
-        assertEquals(testCandidate1.getTotalCandidateVR(), 0);
+        assertEquals(0, testCandidate1.getTotalCandidateVR());
 
         assertFalse(testCandidate1.setTotalCandidateVR("1bc"));
-        assertEquals(testCandidate1.getTotalCandidateVR(), 0);
-        
+        assertEquals(0, testCandidate1.getTotalCandidateVR());
+
         assertFalse(testCandidate1.setTotalCandidateVR("b1c"));
-        assertEquals(testCandidate1.getTotalCandidateVR(), 0);
+        assertEquals(0, testCandidate1.getTotalCandidateVR());
 
         assertFalse(testCandidate1.setTotalCandidateVR("bc1"));
-        assertEquals(testCandidate1.getTotalCandidateVR(), 0);
+        assertEquals(0, testCandidate1.getTotalCandidateVR());
 
         assertTrue(testCandidate1.setTotalCandidateVR("1"));
-        assertEquals(testCandidate1.getTotalCandidateVR(), 1);
+        assertEquals(1, testCandidate1.getTotalCandidateVR());
         
         assertTrue(testCandidate1.setTotalCandidateVR("0"));
-        assertEquals(testCandidate1.getTotalCandidateVR(), 0);
+        assertEquals(0, testCandidate1.getTotalCandidateVR());
         
         assertTrue(testCandidate1.setTotalCandidateVR("500"));
-        assertEquals(testCandidate1.getTotalCandidateVR(), 500);
+        assertEquals(500, testCandidate1.getTotalCandidateVR());
 
+        assertFalse(testCandidate1.setTotalCandidateVR("-100"));
+        assertEquals(500, testCandidate1.getTotalCandidateVR());
+
+        assertTrue(testCandidate1.setTotalCandidateVR(Integer.toString(Integer.MAX_VALUE)));
+        assertEquals(Integer.MAX_VALUE, testCandidate1.getTotalCandidateVR());
+
+        assertFalse(testCandidate1.setTotalCandidateVR(Long.toString((long) Integer.MAX_VALUE + 1)));
+        assertEquals(Integer.MAX_VALUE, testCandidate1.getTotalCandidateVR());
     }
+
 
     @Test
     void testGetCandidateInfo() {
@@ -81,4 +96,20 @@ public class CandidateTest {
 
         assertEquals(updatedInfo, testCandidate1.getCandidateInfo());
     }
+
+    @Test
+    void testCheckPartyPresenseInConstituency() {
+        assertFalse(testCandidate1.checkPartyPresenseInConstituency());
+
+        testConstituency1.addPoliticalPartyToConstituencyHelper(testCandidate1);
+
+        assertTrue(testCandidate1.checkPartyPresenseInConstituency());
+
+        assertFalse(testCandidate2.checkPartyPresenseInConstituency());
+
+        testConstituency1.addPoliticalPartyToConstituencyHelper(testCandidate2);
+
+        assertTrue(testCandidate2.checkPartyPresenseInConstituency());
+}
+
 }
