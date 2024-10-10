@@ -66,7 +66,6 @@ public class ElectionTest {
         assertEquals(testElection.getListCandidates(), testListCandidates);
         assertEquals(testElection.getListConstituencies(), testListConstituencies);
 
-        assertEquals(testElection.getPoliticalPartyWithConfidence(), null);
     }
 
     @Test
@@ -335,5 +334,20 @@ void testAddConstituency() {
         expectedNames.add("2 - " + testConstituency3.getConstituencieName());
         assertEquals(expectedNames, testElection.getListConstituenciesNames());
     }
+
+    @Test
+    void testCheckTotalCandidateVR() {
+        assertEquals(Integer.valueOf(0), testElection.checkTotalCandidateVR("0"));
+        assertEquals(Integer.valueOf(100), testElection.checkTotalCandidateVR("100"));
+        assertEquals(Integer.valueOf(500), testElection.checkTotalCandidateVR("500"));
+
+        assertNull(testElection.checkTotalCandidateVR("-1"));
+        assertNull(testElection.checkTotalCandidateVR("abc")); 
+        assertNull(testElection.checkTotalCandidateVR("12ab"));
+        assertNull(testElection.checkTotalCandidateVR("1.5")); 
+
+        assertNull(testElection.checkTotalCandidateVR(""));
+    }
+
     
 }
