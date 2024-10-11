@@ -8,6 +8,8 @@ public class Candidate {
     private int totalCandidateVR;
     private String winningStatus;
     private Constituency candidateConstituency;
+    private static final String ELECTION_WINNER = "Winner";
+    private static final String ELECTION_NOT_WINNER = "Not Winner";
 
     /*
      * REQUIRES: candidateName has non-Zero length
@@ -21,7 +23,7 @@ public class Candidate {
         this.candidateConstituency = candidateConstituency;
         candidatePoliticalParty = null;
         totalCandidateVR = 0;
-        winningStatus = "Pending";
+        winningStatus = ELECTION_NOT_WINNER;
     }
 
     // getters
@@ -43,6 +45,10 @@ public class Candidate {
 
     public Constituency getCandidateConstituency(){
         return candidateConstituency;
+    }
+
+    public void setElectionWinner(){
+        this.winningStatus = ELECTION_WINNER;
     }
 
     public void setTotalCandidateVR(int candidateVR){
