@@ -11,7 +11,6 @@ public class PoliticalParty {
     private List<Candidate> listPartyCandidates;                // list of party candidates
     private int numWinningCandidates;                           // number of winning party candidates
     private int totalPartyVR;                                   // total party votes received
-    private int totalPartyCV;                                   // total party confidence votes
     private List<Constituency> constituencysWon;                  // list of constituencys won by political party
 
     /*
@@ -25,7 +24,6 @@ public class PoliticalParty {
         listPartyCandidates = new ArrayList<>();
         numWinningCandidates = 0;
         totalPartyVR = 0;
-        totalPartyCV = 0;
         constituencysWon = new ArrayList<>();
     }
 
@@ -50,10 +48,6 @@ public class PoliticalParty {
 
     public int getTotalPartyVR(){
         return totalPartyVR;
-    }
-
-    public int getTotalPartyCV(){
-        return totalPartyCV;
     }
 
     public List<Candidate> getListPartyCandidates(){

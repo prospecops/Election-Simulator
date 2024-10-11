@@ -3,10 +3,11 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
-// Represents a constituency having a constituency name, the Winning Candidate (if there's a clear winner) and listCandidates in the constituency.
+// Represents a constituency having a constituency name, the Winning Candidate (if there's a clear winner)
+// and listCandidates in the constituency.
 public class Constituency {
 
-    private String constituencyName;
+    private String constituencyName;                                    //add comments
     private Candidate constituencyWinner;
     private List<Candidate> listCandidates;
     private List<PoliticalParty> listConstituencyPoliticalPartys;
@@ -74,7 +75,8 @@ public class Constituency {
 
     /*
     * MODIFIES: this
-    * EFFECTS: sets the constituency winner as the candidate from the getConstituencyWinner() method, or null if that candidate is tied for the winner
+    * EFFECTS: sets the constituency winner as the candidate from the getConstituencyWinner() method, or null
+     if that candidate is tied for the winner
     */
     public void setConstituencyWinnerHelper() {
         Candidate winningCandidate = getConstituencyWinnerHelper();
@@ -99,7 +101,8 @@ public class Constituency {
     }
 
     /* 
-     * EFFECTS: Returns the candidate with the most votes in the constituency, or null, if no candidates in constituency or have more than 0 votes
+     * EFFECTS: Returns the candidate with the most votes in the constituency, or null, if no candidates in
+     *  constituency or have more than 0 votes
      */
     public Candidate getConstituencyWinnerHelper(){
         int curr_max = 0;

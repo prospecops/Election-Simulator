@@ -3,7 +3,7 @@ package model;
 // Represents a candidate having a candidateName, political party affiliation,
 // total votes recevied by the candidate and their winning status and constituency.
 public class Candidate {
-    private String candidateName;
+    private String candidateName;                                       //add comments
     private PoliticalParty candidatePoliticalParty;
     private int totalCandidateVR;
     private String winningStatus;
