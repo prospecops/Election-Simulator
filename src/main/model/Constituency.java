@@ -66,31 +66,62 @@ public class Constituency {
      * MODIFIES: this
      * EFFECTS: adds the candidate to the constituency
      */
-    public void addCandidateConstituency(Candidate candidate){
+    public void addCandidateToConstituency(Candidate candidate){
         listCandidates.add(candidate);
         listConstituencyPoliticalPartys.add(candidate.getCandidatePoliticalParty());
+        addPoliticalPartyToConstituencyHelper(candidate);
     }
 
     /*
+    * MODIFIES: this
+    * EFFECTS: sets the constituency winner as the candidate from the getConstituencyWinner() method, or null if that candidate is tied for the winner
+    */
+    public void setConstituencyWinnerHelper() {
+        Candidate winningCandidate = getConstituencyWinnerHelper();
+        if (winningCandidate != null && !checkWinningCandidateTie(winningCandidate)) {
+            setConstituencyWinner(winningCandidate);
+            winningCandidate.setElectionWinner();
+            addConstituencyToWinningPolliticalPartyHelper(winningCandidate);
+        } else {
+            constituencyWinner = null;
+        }
+    }
+
+    /*
+     * REQUIRES: WinningCandidate
      * MODIFIES: this
-     * EFFECTS: sets the constituency winner as the candidate from the getConstituencyWinner() method, or null if that candidate is tied for the winner
+     * EFFECTS: calls method to add constituency to the winning political partys lise of constituencys won
      */
-    public void setConstituencyWinner(){
-        
+
+    public void addConstituencyToWinningPolliticalPartyHelper(Candidate winningCandidate){
+        PoliticalParty winningParty = winningCandidate.getCandidatePoliticalParty();
+        winningParty.addWinningConstituency(winningCandidate.getCandidateConstituency());
     }
 
     /* 
-     * EFFECTS: Returns the candidate with the most votes in the constituency, or null if no candidates have more than 0 votes
+     * EFFECTS: Returns the candidate with the most votes in the constituency, or null, if no candidates in constituency or have more than 0 votes
      */
     public Candidate getConstituencyWinnerHelper(){
-        return null;
+        int curr_max = 0;
+        Candidate winningCandidate = null;
+        for (Candidate i : listCandidates){
+            if (i.getTotalCandidateVR() > curr_max){
+                curr_max = i.getTotalCandidateVR();
+                winningCandidate = i;
+            } 
+        } return winningCandidate;
     } 
 
     /*
      * REQUIRES: Winning candidate to be the candidate with the most votes
-     * EFFECTS: returns true if there is another candidate with the most votes in the constituency
+     * EFFECTS: returns true if there is another candidate tied for the most votes in the constituency
      */
     public boolean checkWinningCandidateTie(Candidate winningCandidate){
-        return false;
+        for (Candidate i: listCandidates){
+            if (!i.equals(winningCandidate) && i.getTotalCandidateVR() == winningCandidate.getTotalCandidateVR()){
+                return true;
+            }
+        } return false;
+    }
 
 }
