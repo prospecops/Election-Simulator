@@ -5,17 +5,22 @@ import java.util.Scanner;
 import model.Election;
 import model.ElectionRunner;
 
+// represents the menu for running the election and viewing election results
 public class RunElectionMenu {
-    private Election currElection;
-    private Scanner input;
+    private Election currElection;        // current election being worked on
+    private Scanner input;                // user input scanner
 
-
+    /*
+     * EFFECTS: initializes the RunElectionMenu with the current election and user input
+     */
     public RunElectionMenu(Election currElection, Scanner input) {
         this.currElection = currElection;
         this.input = input;
     }
 
-    // Displays the "Configure Constituencies Menu" options
+    /*
+     * EFFECTS: displays the "Run Election Menu" options and processes user input
+     */
     public void displayRunElectionMenu() {
         boolean keepGoing = true;
 
@@ -23,7 +28,6 @@ public class RunElectionMenu {
             System.out.println("\nRun Election Menu, Please select from the following options:");
             System.out.println("\tr -> run the election");
             System.out.println("\tb -> go back to the previous menu");
-
 
             String userInput = input.nextLine().toLowerCase().trim();
 
@@ -35,7 +39,9 @@ public class RunElectionMenu {
         }
     }
 
-    // Processes the user's input for the "Configure Constituencies Menu"
+    /*
+     * EFFECTS: processes the user's input for the "Run Election Menu"
+     */
     private void processMenuInput(String userInput) {
         if (userInput.equals("r")) {
             runElection();
@@ -44,9 +50,10 @@ public class RunElectionMenu {
         }
     }
 
-
-        // MODIFIES: this
-    // EFFECTS: adds a constituency to the current election
+    /*
+     * MODIFIES: this
+     * EFFECTS: runs the election and displays a "View Results Menu" afterward
+     */
     public void runElection() {
         ElectionRunner electionRunner = new ElectionRunner(currElection);
         electionRunner.runElection();
@@ -67,10 +74,12 @@ public class RunElectionMenu {
         }
     }
     
-    // Processes the user's input for the "Configure Constituencies Menu"
+    /*
+     * EFFECTS: processes the user's input for the "View Results Menu"
+     */
     private void processViewResultsMenuInput(String userInput) {
         if (userInput.equals("v")) {
-            System.out.println(currElection.getElectionResults());;
+            System.out.println(currElection.getElectionResults());
         } else {
             System.out.println("Selection not valid...");
         }

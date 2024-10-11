@@ -5,16 +5,23 @@ import model.Election;
 
 import java.util.Scanner;
 
+// represents the menu for handling political parties, allowing the user to add, view,
+// and select political parties for the current election
 public class PoliticalPartyMenu {
-    private Scanner input;
-    private Election currElection;
+    private Scanner input;                        // user input scanner
+    private Election currElection;                // current election being worked on
 
+    /*
+     * EFFECTS: initializes the PoliticalPartyMenu with the current election and user input
+     */
     public PoliticalPartyMenu(Election currElection, Scanner input) {
         this.currElection = currElection;
         this.input = input;
     }
 
-    // Displays the "Configure Political Parties Menu" options
+    /*
+     * EFFECTS: displays the "Configure Political Parties Menu" options and processes user input
+     */
     public void displayConfigurePoliticalPartiesMenu() {
         boolean keepGoing = true;
 
@@ -34,7 +41,9 @@ public class PoliticalPartyMenu {
         }
     }
 
-    // Processes the user's input for the "Configure Political Parties Menu"
+    /*
+     * EFFECTS: processes the user's input for the "Configure Political Parties Menu"
+     */
     private void processMenuInput(String userInput) {
         if (userInput.equals("a")) {
             addPoliticalParty();
@@ -45,8 +54,10 @@ public class PoliticalPartyMenu {
         }
     }
 
-    // MODIFIES: this
-    // EFFECTS: adds a political party to the current election
+    /*
+     * MODIFIES: this
+     * EFFECTS: adds a political party to the current election
+     */
     public void addPoliticalParty() {
         boolean keepGoing = true;
 
@@ -75,13 +86,17 @@ public class PoliticalPartyMenu {
         }
     }
 
-    // EFFECTS: displays the list of political parties in the current election
+    /*
+     * EFFECTS: displays the list of political parties in the current election
+     */
     public void viewPoliticalParties() {
         System.out.println(currElection.getListPoliticalPartyNames());
     }
 
-    // MODIFIES: this
-    // EFFECTS: selects a political party based on user input
+    /*
+     * MODIFIES: this
+     * EFFECTS: selects a political party based on user input from the list of parties
+     */
     public PoliticalParty selectPoliticalParty() {
         boolean keepGoing = true;
         PoliticalParty politicalPartyByIndex = null;

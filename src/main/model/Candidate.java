@@ -3,13 +3,13 @@ package model;
 // Represents a candidate having a candidateName, political party affiliation,
 // total votes recevied by the candidate and their winning status and constituency.
 public class Candidate {
-    private String candidateName;                                       //add comments
-    private PoliticalParty candidatePoliticalParty;
-    private int totalCandidateVR;
-    private String winningStatus;
-    private Constituency candidateConstituency;
-    private static final String ELECTION_WINNER = "Winner";
-    private static final String ELECTION_NOT_WINNER = "Not Winner";
+    private String candidateName;                                       // candidatename
+    private PoliticalParty candidatePoliticalParty;                     // political party
+    private int totalCandidateVR;                                       // candidates votes received
+    private String winningStatus;                                       // winning status
+    private Constituency candidateConstituency;                         // candidate constitutency
+    private static final String ELECTION_WINNER = "Winner";             // static for election winner
+    private static final String ELECTION_NOT_WINNER = "Not Winner";     // static for not election winner
 
     /*
      * REQUIRES: candidateName has non-Zero length
@@ -51,7 +51,9 @@ public class Candidate {
         this.winningStatus = ELECTION_WINNER;
     }
 
-    
+    /*
+     * EFFECTS: checks if candidate is present in constituency and returns true, else false
+     */
     public boolean checkPartyPresenseInConstituency() {
         return getCandidateConstituency().checkPoliticalPartyInConstituency(candidatePoliticalParty);
     }
@@ -81,7 +83,9 @@ public class Candidate {
         }
     }
 
-    // EFFECTS: returns a formatted string with candidate information
+    /*
+     * EFFECTS: returns a formatted string with candidate information
+     */
     public String getCandidateInfo() {
         return "Candidate info:\n"
                 + "Candidate name: " + getCandidateName() + "\n"
@@ -90,7 +94,4 @@ public class Candidate {
                 + "Candidate votes received: " + totalCandidateVR + "\n"
                 + "Candidate winning status: " + winningStatus;
     }
-    
-    
-
 }

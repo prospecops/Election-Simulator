@@ -9,12 +9,17 @@ public class ConstituencyMenu {
     private Election currElection;
     private Scanner input;
 
+    /*
+     * EFFECTS: creates a ConstituencyMenu
+     */
     public ConstituencyMenu(Election currElection, Scanner input) {
         this.currElection = currElection;
         this.input = input;
     }
 
-    // Displays the "Configure Constituencies Menu" options
+    /*
+     * EFFECTS: displays the "Configure Constituencies Menu" options and processes user input
+     */
     public void displayConfigureConstituenciesMenu() {
         boolean keepGoing = true;
 
@@ -27,14 +32,16 @@ public class ConstituencyMenu {
             String userInput = input.nextLine().toLowerCase().trim();
 
             if (userInput.equals("b")) {
-                keepGoing = false; // Exit the menu
+                keepGoing = false; // exit the menu
             } else {
                 processMenuInput(userInput);
             }
         }
     }
 
-    // Processes the user's input for the "Configure Constituencies Menu"
+    /*
+     * EFFECTS: processes the user's input and calls appropriate method prints invalid selection if needed
+     */
     private void processMenuInput(String userInput) {
         if (userInput.equals("a")) {
             addConstituency();
@@ -44,10 +51,11 @@ public class ConstituencyMenu {
             System.out.println("Selection not valid...");
         }
     }
-    
 
-    // MODIFIES: this
-    // EFFECTS: adds a constituency to the current election
+    /*
+     * MODIFIES: this
+     * EFFECTS: adds a constituency to the current election or lets user go back
+     */
     public void addConstituency() {
         boolean keepGoing = true;
 
@@ -76,13 +84,17 @@ public class ConstituencyMenu {
         }
     }
 
-    // EFFECTS: displays the list of constituencies in the current election
+    /*
+     * EFFECTS: displays the list of constituencies in the current election
+     */
     public void viewConstituencies() {
         System.out.println(currElection.getListConstituenciesNames());
     }
 
-    // MODIFIES: this
-    // EFFECTS: selects a constituency based on user input
+    /*
+     * MODIFIES: this
+     * EFFECTS: selects a constituency based on user input or lets user go back
+     */
     public Constituency selectConstituency() {
         boolean keepGoing = true;
         Constituency constituencyByIndex = null;

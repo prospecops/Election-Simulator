@@ -7,16 +7,22 @@ import model.PoliticalParty;
 
 import java.util.Scanner;
 
+// represents a candidate menu that has an election and input from the user
 public class CandidateMenu {
     private Election currElection;
     private Scanner input;
 
+    /*
+     * EFFECTS: creates a candidate menu
+     */
     public CandidateMenu(Election currElection, Scanner input) {
         this.currElection = currElection;
         this.input = input;
     }
 
-    // Displays the "Configure Candidates Menu" options
+    /*
+     * EFFECTS: displays the "Configure Candidates Menu" options and processes user input
+     */
     public void displayConfigureCandidatesMenu() {
         boolean keepGoing = true;
 
@@ -30,14 +36,16 @@ public class CandidateMenu {
             String userInput = input.nextLine().toLowerCase().trim();
 
             if (userInput.equals("b")) {
-                keepGoing = false; // Exit the menu
+                keepGoing = false; // exit the menu
             } else {
                 processMenuInput(userInput);
             }
         }
     }
 
-    // Processes the user's input for the "Configure Candidates Menu"
+    /*
+     * EFFECTS: processes user input and calls appropriate method prints invalid selection if needed
+     */
     private void processMenuInput(String userInput) {
         if (userInput.equals("a")) {
             addCandidate();
@@ -50,8 +58,10 @@ public class CandidateMenu {
         }
     }
 
-    // MODIFIES: this
-    // EFFECTS: adds a candidate to the current election
+    /*
+     * MODIFIES: this
+     * EFFECTS: guides user through adding a candidate to the current election or lets them go back
+     */
     public void addCandidate() {
         boolean keepGoing = true;
 
@@ -82,6 +92,9 @@ public class CandidateMenu {
         }
     }
 
+    /*
+     * EFFECTS: gets candidate name from user input or returns null if user chooses to go back
+     */
     private String getCandidateName() {
         System.out.println("\tb -> go back to the election menu");
         System.out.println("\tEnter the name of the candidate you would like to create for election "
@@ -94,6 +107,10 @@ public class CandidateMenu {
         return candidateName;
     }
 
+    /*
+     * MODIFIES: this
+     * EFFECTS: creates a new candidate and adds to the current election
+     */
     private void createAndAddCandidate(String candidateName, PoliticalParty selectedPoliticalParty,
                                        Constituency selectedConstituency, Integer votesReceived) {
         Candidate newCandidate = new Candidate(candidateName, selectedPoliticalParty, selectedConstituency);
@@ -101,26 +118,34 @@ public class CandidateMenu {
         newCandidate.setTotalCandidateVR(votesReceived);
     }
 
-    // EFFECTS: selects a political party for the candidate
+    /*
+     * EFFECTS: selects a political party for candidate from the menu returns selected party or null
+     */
     private PoliticalParty selectPoliticalParty() {
         PoliticalPartyMenu politicalPartyMenu = new PoliticalPartyMenu(currElection, input);
         return politicalPartyMenu.selectPoliticalParty();
     }
 
-    // EFFECTS: selects a constituency for the candidate
+    /*
+     * EFFECTS: selects a constituency for candidate from the menu returns selected constituency or null
+     */
     private Constituency selectConstituency() {
         ConstituencyMenu constituencyMenu = new ConstituencyMenu(currElection, input);
         return constituencyMenu.selectConstituency();
     }
 
-    // EFFECTS: returns the valid number of votes received for the candidate, or null if invalid
+    /*
+     * EFFECTS: gets votes received for candidate returns number of votes or null if invalid
+     */
     private Integer candidatesVotesReceived() {
         VotingMenu votingMenu = new VotingMenu(currElection, input);
         return votingMenu.displayVotingMenu();
     }
 
-    // MODIFIES: this
-    // EFFECTS: adds the candidate to the election
+    /*
+     * MODIFIES: this
+     * EFFECTS: adds candidate to election or informs if already added or party already present
+     */
     private void addCandidateHelper(Candidate newCandidate) {
         if (newCandidate.checkPartyPresenseInConstituency()) {
             System.out.println("Political party " + newCandidate.getCandidatePoliticalParty()
@@ -135,12 +160,16 @@ public class CandidateMenu {
         System.out.println(currElection.getListCandidateNames());
     }
 
-    // EFFECTS: displays the list of candidates in the current election
+    /*
+     * EFFECTS: displays list of candidates in current election
+     */
     public void viewCandidates() {
         System.out.println(currElection.getListCandidateNames());
     }
 
-    // EFFECTS: displays the info of the candidate
+    /*
+     * EFFECTS: allows user to view info for a specific candidate by selecting their index
+     */
     public void viewCandidatesInfo() {
         boolean keepGoing = true;
 

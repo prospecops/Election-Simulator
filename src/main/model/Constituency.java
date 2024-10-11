@@ -7,10 +7,10 @@ import java.util.List;
 // and listCandidates in the constituency.
 public class Constituency {
 
-    private String constituencyName;                                    //add comments
-    private Candidate constituencyWinner;
-    private List<Candidate> listCandidates;
-    private List<PoliticalParty> listConstituencyPoliticalPartys;
+    private String constituencyName;                                // constitutency name
+    private Candidate constituencyWinner;                           // constitutency winner
+    private List<Candidate> listCandidates;                         // list of candidates
+    private List<PoliticalParty> listConstituencyPoliticalPartys;   // list political partys in constitutency
     
     /*
      * REQUIRES: constituencieName has non-zero length
@@ -22,7 +22,12 @@ public class Constituency {
         this.listCandidates = new ArrayList<>();
         this.listConstituencyPoliticalPartys = new ArrayList<>();
     }
-
+    
+    /*
+     * REQUIRES: political party is initializes
+     * MODIFIES: this
+     * EFFECTS: adds political party to list of constituencys political partys
+     */
     public void addTolistConstituencyPoliticalPartys(PoliticalParty politicalParty) {
         this.listConstituencyPoliticalPartys.add(politicalParty);
     }
@@ -49,10 +54,19 @@ public class Constituency {
         return listConstituencyPoliticalPartys; 
     }
 
+    /*
+     * REQUIRES: EFFECTS: returns true if list of constitutency political partys contains political party
+     */
     public boolean checkPoliticalPartyInConstituency(PoliticalParty politicalParty) {
         return listConstituencyPoliticalPartys.contains(politicalParty);
     }
 
+    /*
+     * REQUIRES: Candidate is initialized
+     * EFFECTS: gets the candidates political party and passes it to method that checks if its already in constituency
+     *          if its not then it returns false, else it adds it to the list of constitutency political partys
+     *          and returns true
+     */
     public boolean addPoliticalPartyToConstituencyHelper(Candidate candidate) {
         PoliticalParty politicalParty = candidate.getCandidatePoliticalParty();
         if (checkPoliticalPartyInConstituency(politicalParty)) {
@@ -95,7 +109,6 @@ public class Constituency {
      * MODIFIES: this
      * EFFECTS: calls method to add constituency to the winning political partys lise of constituencys won
      */
-
     public void addConstituencyToWinningPolliticalPartyHelper(Candidate winningCandidate) {
         PoliticalParty winningParty = winningCandidate.getCandidatePoliticalParty();
         winningParty.addWinningConstituency(winningCandidate.getCandidateConstituency());

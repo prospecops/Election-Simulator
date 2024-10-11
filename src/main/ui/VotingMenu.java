@@ -4,16 +4,23 @@ import java.util.Scanner;
 
 import model.Election;
 
+// represents the menu for adding votes to a candidate in the current election
 public class VotingMenu {
-    private Election currElection;
-    private Scanner input;
+    private Election currElection;        // current election being worked on
+    private Scanner input;                // user input scanner
 
-    public  VotingMenu(Election currElection, Scanner input) {
+    /*
+     * EFFECTS: initializes the VotingMenu with the current election and user input
+     */
+    public VotingMenu(Election currElection, Scanner input) {
         this.currElection = currElection;
         this.input = input;
     }
 
-    // Displays the "Configure Constituencies Menu" options
+    /*
+     * EFFECTS: displays the voting menu, prompts the user to enter the number of votes to add to a candidate,
+     * and returns the number of votes if valid or null if the user chooses to go back
+     */
     public Integer displayVotingMenu() {
         boolean keepGoing = true;
 
@@ -32,10 +39,10 @@ public class VotingMenu {
         return null;
     }
 
-    // Processes the user's input for the "Configure Constituencies Menu"
+    /*
+     * EFFECTS: processes the user's input and returns the valid number of votes or null if invalid
+     */
     public Integer processMenuInput(String userInput) {
         return currElection.checkValidVotesReceivedQuantity(userInput);
     }
-
-
 }
