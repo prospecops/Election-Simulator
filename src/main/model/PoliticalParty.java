@@ -12,6 +12,7 @@ public class PoliticalParty {
     private int numWinningCandidates;                           // number of winning party candidates
     private int totalPartyVR;                                   // total party votes received
     private int totalPartyCV;                                   // total party confidence votes
+    private List<Constituency> constituencysWon;                  // list of constituencys won by political party
 
     /*
      * REQUIRES: partyName has non-zero in length
@@ -25,16 +26,7 @@ public class PoliticalParty {
         numWinningCandidates = 0;
         totalPartyVR = 0;
         totalPartyCV = 0;
-    }
-
-    /*
-     * REQUIRES: candidate and constituency are initialized and listCompetingCandidates does not
-     * contain candidate listCompetingConstituencies does not contain constituency
-     * MODIFIES: this
-     * EFFECTS: adds candidate to listPartyCandidates and constituency to listCompetingConstituencies
-     */
-    public void addPartyCandidate(Candidate candidate, Constituency constituency){
-        // TODO: Initialization logic goes here 
+        constituencysWon = new ArrayList<>();
     }
 
     /*
@@ -43,8 +35,8 @@ public class PoliticalParty {
      * MODIFIES: this
      * EFFECTS: removes candidate from listPartyCandidates and constituency from listCompetingConstituencies
      */
-    public void removePartyCandidate(Candidate candidate, Constituency constituency){
-        // TODO: Initialization logic goes here 
+    public void addWinningConstituency(Constituency winningConstituency){
+        constituencysWon.add(winningConstituency);
     }
 
     // getters
@@ -68,15 +60,8 @@ public class PoliticalParty {
         return listPartyCandidates;
     }
 
-    public void setNumWinningCandidates(int numWinningCandidates){
-        // TODO: Initialization logic goes here
+    public void setNumWinningCandidates(){
+        this.numWinningCandidates = constituencysWon.size();
     }
 
-    public void setTotalPartyVR(int totalPartyVR){
-        // TODO: Initialization logic goes here
-    }
-
-    public void setTotalPartyCV(int totalPartyCV){
-        // TODO: Initialization logic goes here
-    }
 }
