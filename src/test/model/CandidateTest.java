@@ -1,4 +1,3 @@
-package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -8,6 +7,10 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import model.Candidate;
+import model.Constituency;
+import model.PoliticalParty;
 
 public class CandidateTest {
     private Candidate testCandidate1;
@@ -32,7 +35,7 @@ public class CandidateTest {
         assertEquals(testCandidate1.getCandidateName(), "Paul Ratchford");
         assertEquals(testCandidate1.getCandidatePoliticalParty(), testPoliticalParty1);
         assertEquals(testCandidate1.getTotalCandidateVR(), 0);
-        assertEquals(testCandidate1.getCandidateWinningStatus(), "Pending");
+        assertEquals(testCandidate1.getCandidateWinningStatus(), "Not Winner");
         assertEquals(testCandidate1.getCandidateConstituency(), testConstituency1);
     }
 
@@ -74,6 +77,12 @@ public class CandidateTest {
         assertEquals(Integer.MAX_VALUE, testCandidate1.getTotalCandidateVR());
     }
 
+    @Test 
+    void setElectionWinner(){
+        testCandidate1.setElectionWinner();
+        assertEquals(testCandidate1.getCandidateWinningStatus(), "Winner");
+    }
+
 
     @Test
     void testGetCandidateInfo() {
@@ -82,7 +91,7 @@ public class CandidateTest {
                               "Candidate Political party: Liberal\n" +
                               "Candidate constituency: UBC\n" +
                               "Candidate votes received: 0\n" +
-                              "Candidate winning status: Pending";
+                              "Candidate winning status: Not Winner";
 
         assertEquals(expectedInfo, testCandidate1.getCandidateInfo());
 
@@ -92,7 +101,7 @@ public class CandidateTest {
                              "Candidate Political party: Liberal\n" +
                              "Candidate constituency: UBC\n" +
                              "Candidate votes received: 100\n" +
-                             "Candidate winning status: Pending";
+                             "Candidate winning status: Not Winner";
 
         assertEquals(updatedInfo, testCandidate1.getCandidateInfo());
     }
