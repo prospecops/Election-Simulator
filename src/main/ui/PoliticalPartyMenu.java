@@ -51,7 +51,8 @@ public class PoliticalPartyMenu {
         boolean keepGoing = true;
 
         while (keepGoing) {
-            System.out.println("\nEnter the name of the Political Party you would like to create for election " + currElection.getElectionName());
+            System.out.println("\nEnter the name of the Political Party you would like to create for election " + 
+            currElection.getElectionName());
             System.out.println("\tb -> go back to the election menu");
             String userInput = input.nextLine().trim();
 
@@ -61,10 +62,12 @@ public class PoliticalPartyMenu {
                 PoliticalParty newPoliticalParty = new PoliticalParty(userInput);
 
                 if (currElection.addPoliticalParty(newPoliticalParty)) {
-                    System.out.println("You have created Political Party " + newPoliticalParty.getPoliticalPartyName() + " and added it to the election " + currElection.getElectionName());
+                    System.out.println("You have created Political Party " + newPoliticalParty.getPoliticalPartyName() 
+                    + " and added it to the election " + currElection.getElectionName());
                     keepGoing = false;
                 } else {
-                    System.out.println("The Political Party " + newPoliticalParty.getPoliticalPartyName() + " already exists in " + currElection.getElectionName());
+                    System.out.println("The Political Party " + newPoliticalParty.getPoliticalPartyName() + 
+                    " already exists in " + currElection.getElectionName());
                 }
             }
 
@@ -86,7 +89,8 @@ public class PoliticalPartyMenu {
 
         while (keepGoing) {
             System.out.println("\tb -> go back to the election menu");
-            System.out.println("\tEnter the number corresponding to the Political Party for this candidate " + currElection.getElectionName());
+            System.out.println("\tEnter the number corresponding to the Political Party for this candidate " 
+            + currElection.getElectionName());
             System.out.println(currElection.getListPoliticalPartyNames());
 
             userInput = input.nextLine().trim();

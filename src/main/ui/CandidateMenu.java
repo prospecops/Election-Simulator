@@ -57,7 +57,8 @@ public class CandidateMenu {
 
         while (keepGoing) {
             System.out.println("\tb -> go back to the election menu");
-            System.out.println("\tEnter the name of the candidate you would like to create for election " + currElection.getElectionName());
+            System.out.println("\tEnter the name of the candidate you would like to create for election " 
+            + currElection.getElectionName());
             String candidateName = input.nextLine().trim();
 
             if (candidateName.equalsIgnoreCase("b")) {
@@ -113,7 +114,8 @@ public class CandidateMenu {
         } else if (currElection.addCandidate(newCandidate)) {
             System.out.println("You have created candidate " + newCandidate.getCandidateName());
         } else {
-            System.out.println("The candidate " + newCandidate.getCandidateName() + " already exists in " + currElection.getElectionName());
+            System.out.println("The candidate " + newCandidate.getCandidateName() + " already exists in " 
+            + currElection.getElectionName());
         }
 
         System.out.println(currElection.getListCandidateNames());

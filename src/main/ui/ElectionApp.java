@@ -17,12 +17,12 @@ public class ElectionApp {
     private void runElection() {
         boolean keepGoing = true;
         init();
+        welcomeMessage();
         
         electionSimulationMenu = new ElectionSimulationMenu(ElectionSimulation.getSimulationInstance(), input);
     
         while (keepGoing) {
             mainMenu();
-            welcomeMessage();
             String userInput = input.nextLine().toLowerCase().trim();
     
             if (userInput.equalsIgnoreCase("q")) {
