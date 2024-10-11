@@ -112,4 +112,13 @@ public class CandidateTest {
 
         testConstituency1.addPoliticalPartyToConstituencyHelper(testCandidate1);
 
-        assertTrue(testCandidate1.checkPartyPresenseInConsti
+        assertTrue(testCandidate1.checkPartyPresenseInConstituency());
+
+        assertFalse(testCandidate2.checkPartyPresenseInConstituency());
+
+        testConstituency1.addPoliticalPartyToConstituencyHelper(testCandidate2);
+
+        assertTrue(testCandidate2.checkPartyPresenseInConstituency());
+}
+
+}

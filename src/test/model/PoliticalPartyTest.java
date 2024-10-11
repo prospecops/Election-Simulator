@@ -28,4 +28,42 @@ public class PoliticalPartyTest {
 
     @Test
     void testConstructor() {
-        assertEquals("Conservative", testPolit
+        assertEquals("Conservative", testPoliticalParty.getPoliticalPartyName());
+        assertEquals(testListPartyCandidates, testPoliticalParty.getListPartyCandidates());
+        assertEquals(0, testPoliticalParty.getNumWinningCandidates());
+        assertEquals(0, testPoliticalParty.getTotalPartyVR());
+    }
+
+    @Test
+    void testAddWinningConstituency() {
+        testPoliticalParty.addWinningConstituency(testConstituency1);
+        testPoliticalParty.addWinningConstituency(testConstituency2);
+
+        testPoliticalParty.setNumWinningCandidates();
+        assertEquals(2, testPoliticalParty.getNumWinningCandidates());
+    }
+
+    @Test
+    void testSetNumWinningCandidates() {
+        assertEquals(0, testPoliticalParty.getNumWinningCandidates());
+
+        testPoliticalParty.addWinningConstituency(testConstituency1);
+        testPoliticalParty.setNumWinningCandidates();
+        assertEquals(1, testPoliticalParty.getNumWinningCandidates());
+
+        testPoliticalParty.addWinningConstituency(testConstituency2);
+        testPoliticalParty.setNumWinningCandidates();
+        assertEquals(2, testPoliticalParty.getNumWinningCandidates());
+    }
+
+    @Test
+    void testGetTotalPartyVR() {
+        assertEquals(0, testPoliticalParty.getTotalPartyVR());
+    }
+
+    @Test
+    void testGetListPartyCandidates() {
+        assertTrue(testPoliticalParty.getListPartyCandidates().isEmpty());
+    }
+
+}
