@@ -22,6 +22,7 @@ public class ElectionApp {
     
         while (keepGoing) {
             mainMenu();
+            welcomeMessage();
             String userInput = input.nextLine().toLowerCase().trim();
     
             if (userInput.equalsIgnoreCase("q")) {
@@ -121,6 +122,7 @@ public class ElectionApp {
         System.out.println("\tc -> configure the constituencies");
         System.out.println("\tp -> configure the Political Parties");
         System.out.println("\tca -> configure candidates");
+        System.out.println("\tr -> run election");
         System.out.println("\tb -> go back to the previous menu");
     }
 
@@ -131,6 +133,8 @@ public class ElectionApp {
             configurePoliticalPartiesMenu();
         } else if (userInput.equals("ca")) {
             configureCandidatesMenu();
+        } else if (userInput.equals("r")){
+            runElectionMenu();
         } else {
             System.out.println("Selection not valid...");
         }
@@ -150,6 +154,11 @@ public class ElectionApp {
         CandidateMenu candidateMenu = new CandidateMenu(currElection, input);
         candidateMenu.displayConfigureCandidatesMenu();
     }
+    private void runElectionMenu() {
+        RunElectionMenu runElectionMenu = new RunElectionMenu(currElection, input);
+        runElectionMenu.displayRunElectionMenu();
+    }
+
 
     private void init() {
         input = new Scanner(System.in);

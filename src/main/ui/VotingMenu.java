@@ -33,7 +33,7 @@ public class VotingMenu {
 
     // Processes the user's input for the "Configure Constituencies Menu"
     public Integer processMenuInput(String userInput) {
-        return currElection.checkTotalCandidateVR(userInput);
+        return currElection.checkValidVotesReceivedQuantity(userInput);
     }
 
 

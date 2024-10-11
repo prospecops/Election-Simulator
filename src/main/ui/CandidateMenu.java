@@ -79,7 +79,7 @@ public class CandidateMenu {
                 System.out.println("Invalid votes. Try again.");
                 return;
             }
-
+            
             Candidate newCandidate = new Candidate(candidateName, selectedPoliticalParty, selectedConstituency);
             addCandidateHelper(newCandidate);
             newCandidate.setTotalCandidateVR(votesReceived);
@@ -101,16 +101,17 @@ public class CandidateMenu {
     // EFFECTS: returns the valid number of votes received for the candidate, or null if invalid
     private Integer candidatesVotesReceived() {
         VotingMenu votingMenu = new VotingMenu(currElection, input);
-        return votingMenu.displayVotingMenu(); // Should return Integer vote count or null
+        return votingMenu.displayVotingMenu();
     }
 
     // MODIFIES: this
     // EFFECTS: adds the candidate to the election
     private void addCandidateHelper(Candidate newCandidate) {
         if (newCandidate.checkPartyPresenseInConstituency()){
-            System.out.println( "Political party " +newCandidate.getCandidatePoliticalParty().getPoliticalPartyName() + " already has candidate in constituency");
+            System.out.println( "Political party " + newCandidate.getCandidatePoliticalParty().getPoliticalPartyName() 
+            + " already has candidate in constituency");
         } else if (currElection.addCandidate(newCandidate)) {
-            System.out.println("You have created candidate " + newCandidate.getCandidateName() + " and added them to the election " + currElection.getElectionName());
+            System.out.println("You have created candidate " + newCandidate.getCandidateName());
         } else {
             System.out.println("The candidate " + newCandidate.getCandidateName() + " already exists in " + currElection.getElectionName());
         }
