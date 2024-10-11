@@ -66,6 +66,7 @@ public class RunElectionMenu {
             }
         }
     }
+    
     // Processes the user's input for the "Configure Constituencies Menu"
     private void processViewResultsMenuInput(String userInput) {
         if (userInput.equals("v")) {

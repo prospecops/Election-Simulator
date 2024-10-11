@@ -1,3 +1,4 @@
+package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -8,10 +9,6 @@ import static org.junit.jupiter.api.Assertions.assertFalse;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import model.Candidate;
-import model.Constituency;
-import model.PoliticalParty;
-
 public class CandidateTest {
     private Candidate testCandidate1;
     private Candidate testCandidate2;
@@ -21,7 +18,7 @@ public class CandidateTest {
     private Constituency testConstituency1;
 
     @BeforeEach
-    void runBefore(){
+    void runBefore() {         
         testPoliticalParty1 = new PoliticalParty("Liberal");
         testPoliticalParty2 = new PoliticalParty("NDP");
         testConstituency1 = new Constituency("UBC");
@@ -31,7 +28,7 @@ public class CandidateTest {
     }
 
     @Test
-    void testConstructor(){
+    void testConstructor() {
         assertEquals(testCandidate1.getCandidateName(), "Paul Ratchford");
         assertEquals(testCandidate1.getCandidatePoliticalParty(), testPoliticalParty1);
         assertEquals(testCandidate1.getTotalCandidateVR(), 0);
@@ -40,7 +37,7 @@ public class CandidateTest {
     }
 
     @Test
-    void testSetTotalCandidateVR(){
+    void testSetTotalCandidateVR() {
         assertEquals(0, testCandidate1.getTotalCandidateVR());
 
         assertFalse(testCandidate1.setTotalCandidateVR(""));
@@ -78,7 +75,7 @@ public class CandidateTest {
     }
 
     @Test 
-    void setElectionWinner(){
+    void setElectionWinner() {
         testCandidate1.setElectionWinner();
         assertEquals(testCandidate1.getCandidateWinningStatus(), "Winner");
     }
@@ -86,25 +83,26 @@ public class CandidateTest {
 
     @Test
     void testGetCandidateInfo() {
-        String expectedInfo = "Candidate info:\n" +
-                              "Candidate name: Paul Ratchford\n" +
-                              "Candidate Political party: Liberal\n" +
-                              "Candidate constituency: UBC\n" +
-                              "Candidate votes received: 0\n" +
-                              "Candidate winning status: Not Winner";
-
+        String expectedInfo = "Candidate info:\n"
+                + "Candidate name: Paul Ratchford\n"
+                + "Candidate Political party: Liberal\n"
+                + "Candidate constituency: UBC\n"
+                + "Candidate votes received: 0\n"
+                + "Candidate winning status: Not Winner";
+    
         assertEquals(expectedInfo, testCandidate1.getCandidateInfo());
-
+    
         testCandidate1.setTotalCandidateVR(100);
-        String updatedInfo = "Candidate info:\n" +
-                             "Candidate name: Paul Ratchford\n" +
-                             "Candidate Political party: Liberal\n" +
-                             "Candidate constituency: UBC\n" +
-                             "Candidate votes received: 100\n" +
-                             "Candidate winning status: Not Winner";
-
+        String updatedInfo = "Candidate info:\n"
+                + "Candidate name: Paul Ratchford\n"
+                + "Candidate Political party: Liberal\n"
+                + "Candidate constituency: UBC\n"
+                + "Candidate votes received: 100\n"
+                + "Candidate winning status: Not Winner";
+    
         assertEquals(updatedInfo, testCandidate1.getCandidateInfo());
     }
+    
 
     @Test
     void testCheckPartyPresenseInConstituency() {
@@ -119,6 +117,5 @@ public class CandidateTest {
         testConstituency1.addPoliticalPartyToConstituencyHelper(testCandidate2);
 
         assertTrue(testCandidate2.checkPartyPresenseInConstituency());
-}
-
+    }
 }

@@ -37,7 +37,8 @@ public class ElectionApp {
 
     private void mainMenu() {
         System.out.println("\nMain Menu, Please select from the following options:");
-        System.out.println("\ts -> enter s to create a new election simulation (you will lose all your existing elections)");
+        System.out.println("\ts -> enter s to create a new election simulation " 
+                +  "(you will lose all your existing elections)");
         System.out.println("\tv -> enter v to view the elections menu in the simulator");
         System.out.println("\tq -> enter q to quit the simulator");
     }
@@ -133,7 +134,7 @@ public class ElectionApp {
             configurePoliticalPartiesMenu();
         } else if (userInput.equals("ca")) {
             configureCandidatesMenu();
-        } else if (userInput.equals("r")){
+        } else if (userInput.equals("r")) {
             runElectionMenu();
         } else {
             System.out.println("Selection not valid...");
@@ -141,9 +142,9 @@ public class ElectionApp {
     }
 
     private void configureConstituenciesMenu() {
-    ConstituencyMenu constituencyMenu = new ConstituencyMenu(currElection, input);
-    constituencyMenu.displayConfigureConstituenciesMenu();
-}
+        ConstituencyMenu constituencyMenu = new ConstituencyMenu(currElection, input);
+        constituencyMenu.displayConfigureConstituenciesMenu();
+    }
 
     private void configurePoliticalPartiesMenu() {
         PoliticalPartyMenu politicalPartyMenu = new PoliticalPartyMenu(currElection, input);
@@ -154,6 +155,7 @@ public class ElectionApp {
         CandidateMenu candidateMenu = new CandidateMenu(currElection, input);
         candidateMenu.displayConfigureCandidatesMenu();
     }
+    
     private void runElectionMenu() {
         RunElectionMenu runElectionMenu = new RunElectionMenu(currElection, input);
         runElectionMenu.displayRunElectionMenu();

@@ -19,7 +19,7 @@ public class PoliticalParty {
      * total votes received for party is set to 0, total confidence votes is set to 0,
      * list of candidates is an empty list.
      */
-    public PoliticalParty(String partyName){
+    public PoliticalParty(String partyName) {
         this.partyName = partyName;
         listPartyCandidates = new ArrayList<>();
         numWinningCandidates = 0;
@@ -33,28 +33,28 @@ public class PoliticalParty {
      * MODIFIES: this
      * EFFECTS: removes candidate from listPartyCandidates and constituency from listCompetingConstituencies
      */
-    public void addWinningConstituency(Constituency winningConstituency){
+    public void addWinningConstituency(Constituency winningConstituency) {
         constituencysWon.add(winningConstituency);
     }
 
     // getters
-    public String getPoliticalPartyName(){
+    public String getPoliticalPartyName() {
         return partyName;
     }
 
-    public int getNumWinningCandidates(){
+    public int getNumWinningCandidates() {
         return numWinningCandidates;
     }
 
-    public int getTotalPartyVR(){
+    public int getTotalPartyVR() {
         return totalPartyVR;
     }
 
-    public List<Candidate> getListPartyCandidates(){
+    public List<Candidate> getListPartyCandidates() {
         return listPartyCandidates;
     }
 
-    public void setNumWinningCandidates(){
+    public void setNumWinningCandidates() {
         this.numWinningCandidates = constituencysWon.size();
     }
 

@@ -1,4 +1,5 @@
 package model;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -27,7 +28,7 @@ public class Election {
     *          votes received is set to 0, list of constituencies and list of political parties are empty lists,
     *          party with confidence is not set to any party and list of candidates in election is empty.
     */
-    public Election(String electionName){
+    public Election(String electionName) {
         this.electionName = electionName;
         totalElectionVR = 0;
         listConstituencies = new ArrayList<>();
@@ -38,19 +39,19 @@ public class Election {
     }
     
     //getters
-    public String getElectionName(){
+    public String getElectionName() {
         return electionName;
     }
     
-    public int getTotalElectionVR(){
+    public int getTotalElectionVR() {
         return totalElectionVR;
     }
 
-    public List<Constituency> getListConstituencies(){
+    public List<Constituency> getListConstituencies() {
         return listConstituencies;
     }
     
-    public List<PoliticalParty> getListPoliticalParties(){
+    public List<PoliticalParty> getListPoliticalParties() {
         return listPoliticalParties;
     }
 
@@ -58,39 +59,40 @@ public class Election {
         return listElectionCandidates;
     }
     
-    public PoliticalParty getWinningPoliticalParty(){
+    public PoliticalParty getWinningPoliticalParty() {
         return winningPoliticalParty;
     }
 
-    public String getElectionStatus(){
+    public String getElectionStatus() {
         return this.electionStatus;
     }
 
     //setters
-    public void setTotalElectionVR(int totalVotes){
+    public void setTotalElectionVR(int totalVotes) {
         totalElectionVR = totalVotes;
     }
 
-    public void setElectionStatus(String electionStatus){
+    public void setElectionStatus(String electionStatus) {
         this.electionStatus = electionStatus;
     }
     
-    public void setWinningParty(PoliticalParty winningPoliticalParty){
+    public void setWinningParty(PoliticalParty winningPoliticalParty) {
         this.winningPoliticalParty = winningPoliticalParty;
     }
+
     /*
     * REQUIRES: constituency is initialized
     * MODIFIES: this
     * EFFECTS: adds constituency to list of constituency if another constituency with the same name is not
     *          already added and returns true, other returns false
     */
-    public boolean addConstituency(Constituency Constituency){
-        for (Constituency i: listConstituencies){
-            if (i.getConstituencieName().equals(Constituency.getConstituencieName())){
+    public boolean addConstituency(Constituency constituency) {
+        for (Constituency i: listConstituencies) {
+            if (i.getConstituencieName().equals(constituency.getConstituencieName())) {
                 return false;
             }
         } 
-        listConstituencies.add(Constituency);
+        listConstituencies.add(constituency);
         return true;
     }
     
@@ -117,12 +119,13 @@ public class Election {
     *          calls helper functions to add candidate to constituency
     */
     public boolean addCandidate(Candidate candidate) {
-        if (checkCandidateSimilarNameExists(candidate)){
+        if (checkCandidateSimilarNameExists(candidate)) {
             return false;
         } else {
             listElectionCandidates.add(candidate);
             candidate.getCandidateConstituency().addCandidateToConstituency(candidate);
-        } return true; 
+        } 
+        return true; 
     }
     
     /*
@@ -130,7 +133,7 @@ public class Election {
     * MODIFIES: this
     * EFFECTS: removes constituency from listConstituency
     */
-    public void removeConstituency(Constituency constituency){
+    public void removeConstituency(Constituency constituency) {
         listConstituencies.remove(constituency);
     }
     
@@ -139,7 +142,7 @@ public class Election {
     * MODIFIES: this
     * EFFECTS: removes politicalParty from list of PoliticalParties
     */
-    public void removePoliticalParty(PoliticalParty politicalParty){
+    public void removePoliticalParty(PoliticalParty politicalParty) {
         listPoliticalParties.remove(politicalParty);
     }
     
@@ -214,15 +217,15 @@ public class Election {
     * EFFECTS: returns a list of the constituency names in the election with a number at the beginning indicating their
     *          index (e.g. ["0 - Kits", "1 - Point Grey"]) or empty list with message if no constituencies added
     */
-    public List<String> getListConstituenciesNames(){
+    public List<String> getListConstituenciesNames() {
         List<String> listConstituencieNames = new ArrayList<>();
         int counter = 0;
         
-        for (Constituency i: getListConstituencies()){
+        for (Constituency i: getListConstituencies()) {
             listConstituencieNames.add(Integer.toString(counter) + " - " + i.getConstituencieName());
             counter++;
         }
-        if (counter == 0){
+        if (counter == 0) {
             listConstituencieNames.add("No constituency added to election");
         }
         return listConstituencieNames;
@@ -233,15 +236,15 @@ public class Election {
     * EFFECTS: returns a list of the candidate names in the election with a number at the beginning indicating 
     *          their index (e.g. ["0 - Truddeau", "1 - Poliviere"]) or empty list with message if no candidate added
     */
-    public List<String> getListCandidateNames(){
+    public List<String> getListCandidateNames() {
         List<String> listCandidateNames = new ArrayList<>();
         int counter = 0;
         
-        for (Candidate i: getListCandidates()){
-            listCandidateNames.add( Integer.toString(counter) + " - " + i.getCandidateName());
+        for (Candidate i: getListCandidates()) {
+            listCandidateNames.add(Integer.toString(counter) + " - " + i.getCandidateName());
             counter++;
         }
-        if (counter == 0){
+        if (counter == 0) {
             listCandidateNames.add("No candidate added to election");
         }
         return listCandidateNames;
@@ -251,15 +254,15 @@ public class Election {
     * EFFECTS: returns a list of the political party names in the election with a number at the beginning indicating 
     *          their index (e.g. ["0 - NDP", "1 - Liberal"]) or empty list with message if no political party added
     */
-    public List<String> getListPoliticalPartyNames(){
+    public List<String> getListPoliticalPartyNames() {
         List<String> listPoliticalPartyNames = new ArrayList<>();
         int counter = 0;
         
-        for (PoliticalParty i: getListPoliticalParties()){
+        for (PoliticalParty i: getListPoliticalParties()) {
             listPoliticalPartyNames.add(Integer.toString(counter) + " - " + i.getPoliticalPartyName());
             counter++;
         }
-        if (counter == 0){
+        if (counter == 0) {
             listPoliticalPartyNames.add("No political party added to election");
         }
         return listPoliticalPartyNames;
@@ -269,13 +272,13 @@ public class Election {
     * EFFECTS: returns a list of the constituency names in the election with no number at the beginning
     *           indicating their index, or a a list with a message if no constituencys added
     */
-    public List<String> getUnIndexedListConstituenciesNames(){
+    public List<String> getUnIndexedListConstituenciesNames() {
         List<String> listConstituencieNames = new ArrayList<>();
         
-        for (Constituency i: getListConstituencies()){
+        for (Constituency i: getListConstituencies()) {
             listConstituencieNames.add(i.getConstituencieName());
         }
-        if (listConstituencieNames.size() == 0){
+        if (listConstituencieNames.size() == 0) {
             listConstituencieNames.add("No constituency added to election");
         }
         return listConstituencieNames;
@@ -285,13 +288,13 @@ public class Election {
     * EFFECTS: returns a list of the political party names in the election with no number at the beginning
     *           indicating their index, or a a list with a message if no political partys added
     */
-    public List<String> getUnIndexedListPoliticalPartyNames(){
+    public List<String> getUnIndexedListPoliticalPartyNames() {
         List<String> listPoliticalPartyNames = new ArrayList<>();
         
-        for (PoliticalParty i: getListPoliticalParties()){
+        for (PoliticalParty i: getListPoliticalParties()) {
             listPoliticalPartyNames.add(i.getPoliticalPartyName());
         }
-        if (listPoliticalPartyNames.size() == 0){
+        if (listPoliticalPartyNames.size() == 0) {
             listPoliticalPartyNames.add("No political party added to election");
         }
         return listPoliticalPartyNames;
@@ -301,13 +304,13 @@ public class Election {
     * EFFECTS: returns a list of the condidate names in the election with no number at the beginning
     *           indicating their index, or a a list with a message if no candidates added
     */
-    public List<String> getUnIndexedListCandidateNames(){
+    public List<String> getUnIndexedListCandidateNames() {
         List<String> listCandidateNames = new ArrayList<>();
 
-        for (Candidate i: getListCandidates()){
+        for (Candidate i: getListCandidates()) {
             listCandidateNames.add(i.getCandidateName());
         }
-        if (listCandidateNames.size() == 0){
+        if (listCandidateNames.size() == 0) {
             listCandidateNames.add("No candidate added to election");
         }
         return listCandidateNames;
@@ -317,19 +320,20 @@ public class Election {
      * REQUIRES: requires candidate is initialized
      * EFFECTS: return true is candidate with the same name exists in listElectionCandidates
      */
-    public boolean checkCandidateSimilarNameExists(Candidate candidate){
+    public boolean checkCandidateSimilarNameExists(Candidate candidate) {
         for (Candidate c : listElectionCandidates) {
             if (c.getCandidateName().equals(candidate.getCandidateName())) {
                 return true; 
             }
-        } return false;
+        } 
+        return false;
     }
 
     /*
      * REQUIRES: votes received is string
      * EFFECTS: returns the quantity of votes if the votesReceived is a valid string representation of an integer
      */
-    public Integer checkValidVotesReceivedQuantity(String votesReceived){
+    public Integer checkValidVotesReceivedQuantity(String votesReceived) {
         try {
             int num = Integer.valueOf(votesReceived);
             
@@ -344,35 +348,36 @@ public class Election {
     }
 
     /*
-     * EFFECTS: returns a detailed message based on the election status
-     */
-    public String winningPartyGetter(){
-        if (electionStatus == ELECTION_TIE){
+    * EFFECTS: returns a detailed message based on the election status
+    */
+    public String winningPartyGetter() {
+        if (electionStatus == ELECTION_TIE) {
             return "There was a tie in the election, no winner";
-        } else if (electionStatus == PBOYCOTT){
+        } else if (electionStatus == PBOYCOTT) {
             return "The election was boycott by Political partys (no political partys in election)";
-        } else if (electionStatus == VBOYCOTT){
+        } else if (electionStatus == VBOYCOTT) {
             return "The election was boycott by Voters (no votes were cast)";
-        } else if (electionStatus == WINNER){
-            return winningPoliticalParty.getPoliticalPartyName() + " won the most constituencys " + 
-            Integer.toString(winningPoliticalParty.getNumWinningCandidates()) + " out of "
-             + Integer.toString(listConstituencies.size());
-        } else{
+        } else if (electionStatus == WINNER) {
+            return winningPoliticalParty.getPoliticalPartyName()
+                + " won the most constituencys "
+                + Integer.toString(winningPoliticalParty.getNumWinningCandidates())
+                + " out of "
+                + Integer.toString(listConstituencies.size());
+        } else {
             return "there was a critical error if you see this message";
         }
     }
 
     /*
-     * EFFECTS: returns a detailed info card with election details
-     */
-    public String getElectionResults(){
-        return "Election info:\n" +
-               "Election name: " + electionName + "\n" +
-               "Winning Party:" + winningPartyGetter() + "\n" +
-               "Political Partys " + (getUnIndexedListPoliticalPartyNames()) + "\n" +
-               "Constituencys: " + (getUnIndexedListConstituenciesNames()) + "\n" +
-               "Candidates: " + (getUnIndexedListCandidateNames()) + "\n" +
-               "Total votes Cast: " + Integer.toString(totalElectionVR) + "\n";
+    * EFFECTS: returns a detailed info card with election details
+    */
+    public String getElectionResults() {
+        return "Election info:\n"
+            + "Election name: " + electionName + "\n"
+            + "Winning Party: " + winningPartyGetter() + "\n"
+            + "Political Partys: " + getUnIndexedListPoliticalPartyNames() + "\n"
+            + "Constituencys: " + getUnIndexedListConstituenciesNames() + "\n"
+            + "Candidates: " + getUnIndexedListCandidateNames() + "\n"
+            + "Total votes Cast: " + Integer.toString(totalElectionVR) + "\n";
     }
-
 }

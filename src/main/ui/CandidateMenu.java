@@ -16,7 +16,7 @@ public class CandidateMenu {
         this.input = input;
     }
 
-        // Displays the "Configure Candidates Menu" options
+    // Displays the "Configure Candidates Menu" options
     public void displayConfigureCandidatesMenu() {
         boolean keepGoing = true;
 
@@ -56,12 +56,8 @@ public class CandidateMenu {
         boolean keepGoing = true;
 
         while (keepGoing) {
-            System.out.println("\tb -> go back to the election menu");
-            System.out.println("\tEnter the name of the candidate you would like to create for election " 
-            + currElection.getElectionName());
-            String candidateName = input.nextLine().trim();
-
-            if (candidateName.equalsIgnoreCase("b")) {
+            String candidateName = getCandidateName();
+            if (candidateName == null) {
                 return;
             }
 
@@ -80,12 +76,29 @@ public class CandidateMenu {
                 System.out.println("Invalid votes. Try again.");
                 return;
             }
-            
-            Candidate newCandidate = new Candidate(candidateName, selectedPoliticalParty, selectedConstituency);
-            addCandidateHelper(newCandidate);
-            newCandidate.setTotalCandidateVR(votesReceived);
+
+            createAndAddCandidate(candidateName, selectedPoliticalParty, selectedConstituency, votesReceived);
             keepGoing = false;
         }
+    }
+
+    private String getCandidateName() {
+        System.out.println("\tb -> go back to the election menu");
+        System.out.println("\tEnter the name of the candidate you would like to create for election "
+                + currElection.getElectionName());
+        String candidateName = input.nextLine().trim();
+
+        if (candidateName.equalsIgnoreCase("b")) {
+            return null;
+        }
+        return candidateName;
+    }
+
+    private void createAndAddCandidate(String candidateName, PoliticalParty selectedPoliticalParty,
+                                       Constituency selectedConstituency, Integer votesReceived) {
+        Candidate newCandidate = new Candidate(candidateName, selectedPoliticalParty, selectedConstituency);
+        addCandidateHelper(newCandidate);
+        newCandidate.setTotalCandidateVR(votesReceived);
     }
 
     // EFFECTS: selects a political party for the candidate
@@ -99,6 +112,7 @@ public class CandidateMenu {
         ConstituencyMenu constituencyMenu = new ConstituencyMenu(currElection, input);
         return constituencyMenu.selectConstituency();
     }
+
     // EFFECTS: returns the valid number of votes received for the candidate, or null if invalid
     private Integer candidatesVotesReceived() {
         VotingMenu votingMenu = new VotingMenu(currElection, input);
@@ -108,14 +122,14 @@ public class CandidateMenu {
     // MODIFIES: this
     // EFFECTS: adds the candidate to the election
     private void addCandidateHelper(Candidate newCandidate) {
-        if (newCandidate.checkPartyPresenseInConstituency()){
-            System.out.println( "Political party " + newCandidate.getCandidatePoliticalParty().getPoliticalPartyName() 
-            + " already has candidate in constituency");
+        if (newCandidate.checkPartyPresenseInConstituency()) {
+            System.out.println("Political party " + newCandidate.getCandidatePoliticalParty()
+                    .getPoliticalPartyName() + " already has candidate in constituency");
         } else if (currElection.addCandidate(newCandidate)) {
             System.out.println("You have created candidate " + newCandidate.getCandidateName());
         } else {
-            System.out.println("The candidate " + newCandidate.getCandidateName() + " already exists in " 
-            + currElection.getElectionName());
+            System.out.println("The candidate " + newCandidate.getCandidateName()
+                    + " already exists in " + currElection.getElectionName());
         }
 
         System.out.println(currElection.getListCandidateNames());
@@ -139,7 +153,7 @@ public class CandidateMenu {
 
             if (userInput.equals("b")) {
                 keepGoing = false;
-            } else if (candidateIndex == null){
+            } else if (candidateIndex == null) {
                 System.out.println("You have selected an incorrect candidate number");
             } else {
                 System.out.println(candidateIndex.getCandidateInfo());

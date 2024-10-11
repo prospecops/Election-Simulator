@@ -17,7 +17,7 @@ public class Candidate {
      * not affiliated with any party, total votes received by candidate is 0, winnning status
      * is not set and constituency is not set.
      */
-    public Candidate(String candidateName, PoliticalParty candidatePoliticalParty, Constituency candidateConstituency){
+    public Candidate(String candidateName, PoliticalParty candidatePoliticalParty, Constituency candidateConstituency) {
         this.candidateName = candidateName;
         this.candidatePoliticalParty = candidatePoliticalParty;
         this.candidateConstituency = candidateConstituency;
@@ -27,44 +27,46 @@ public class Candidate {
     }
 
     // getters
-    public String getCandidateName(){
+    public String getCandidateName() {
         return candidateName;
     }
 
-    public PoliticalParty getCandidatePoliticalParty(){
+    public PoliticalParty getCandidatePoliticalParty() {
         return candidatePoliticalParty;
     }
 
-    public int getTotalCandidateVR(){
+    public int getTotalCandidateVR() {
         return totalCandidateVR;
     }
 
-    public String getCandidateWinningStatus(){
+    public String getCandidateWinningStatus() {
         return winningStatus;
     }
 
-    public Constituency getCandidateConstituency(){
+    public Constituency getCandidateConstituency() {
         return candidateConstituency;
     }
 
-    public void setElectionWinner(){
+    public void setElectionWinner() {
         this.winningStatus = ELECTION_WINNER;
     }
 
-    public void setTotalCandidateVR(int candidateVR){
-        this.totalCandidateVR = candidateVR;
-    }
     
-    public boolean checkPartyPresenseInConstituency(){
+    public boolean checkPartyPresenseInConstituency() {
         return getCandidateConstituency().checkPoliticalPartyInConstituency(candidatePoliticalParty);
     }
+
     
+    public void setTotalCandidateVR(int candidateVR) {
+        this.totalCandidateVR = candidateVR;
+    }
+
     /*
      * REQUIRES: votes received is >= 0
      * MODIFIES: this
      * EFFECTS: updates the total votes received for the candidate and return true if successful.
      */
-    public boolean setTotalCandidateVR(String votesReceived){
+    public boolean setTotalCandidateVR(String votesReceived) {
         try {
             int num = Integer.valueOf(votesReceived);
             
@@ -81,12 +83,14 @@ public class Candidate {
 
     // EFFECTS: returns a formatted string with candidate information
     public String getCandidateInfo() {
-        return "Candidate info:\n" +
-               "Candidate name: " + candidateName + "\n" +
-               "Candidate Political party: " + (candidatePoliticalParty.getPoliticalPartyName()) + "\n" +
-               "Candidate constituency: " + (candidateConstituency.getConstituencieName()) + "\n" +
-               "Candidate votes received: " + totalCandidateVR + "\n" +
-               "Candidate winning status: " + (winningStatus);
+        return "Candidate info:\n"
+                + "Candidate name: " + getCandidateName() + "\n"
+                + "Candidate Political party: " + candidatePoliticalParty.getPoliticalPartyName() + "\n"
+                + "Candidate constituency: " + candidateConstituency.getConstituencieName() + "\n"
+                + "Candidate votes received: " + totalCandidateVR + "\n"
+                + "Candidate winning status: " + winningStatus;
     }
+    
+    
 
 }

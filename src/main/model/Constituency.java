@@ -11,52 +11,53 @@ public class Constituency {
     private Candidate constituencyWinner;
     private List<Candidate> listCandidates;
     private List<PoliticalParty> listConstituencyPoliticalPartys;
+    
     /*
      * REQUIRES: constituencieName has non-zero length
      * EFFECTS: name of constituency is set to constituencyName, constituencywinner is null and listCandidates is empty
      */
-     public Constituency(String constituencyName){
+    public Constituency(String constituencyName) {
         this.constituencyName = constituencyName;
         this.constituencyWinner = null;
         this.listCandidates = new ArrayList<>();
         this.listConstituencyPoliticalPartys = new ArrayList<>();
-     }
+    }
 
-     public void addTolistConstituencyPoliticalPartys(PoliticalParty politicalParty){
+    public void addTolistConstituencyPoliticalPartys(PoliticalParty politicalParty) {
         this.listConstituencyPoliticalPartys.add(politicalParty);
-     }
+    }
 
      //getters
-     public String getConstituencieName(){
+    public String getConstituencieName() {
         return constituencyName;
-     }
+    }
 
-     public Candidate getConstituencyWinner(){
+    public Candidate getConstituencyWinner() {
         return constituencyWinner;
-     }
+    }
 
      //setters
-     public void setConstituencyWinner(Candidate winningCandidate){
+    public void setConstituencyWinner(Candidate winningCandidate) { 
         this.constituencyWinner = winningCandidate;
-     }
+    }
 
-    public List<Candidate> getConstituencyCandidates(){
+    public List<Candidate> getConstituencyCandidates() {
         return listCandidates;
     }
 
-    public List<PoliticalParty> getConstituencyPoliticalPartys(){
-        return listConstituencyPoliticalPartys;
+    public List<PoliticalParty> getConstituencyPoliticalPartys() {
+        return listConstituencyPoliticalPartys; 
     }
 
-    public boolean checkPoliticalPartyInConstituency(PoliticalParty politicalParty){
+    public boolean checkPoliticalPartyInConstituency(PoliticalParty politicalParty) {
         return listConstituencyPoliticalPartys.contains(politicalParty);
     }
 
-    public boolean addPoliticalPartyToConstituencyHelper(Candidate candidate){
+    public boolean addPoliticalPartyToConstituencyHelper(Candidate candidate) {
         PoliticalParty politicalParty = candidate.getCandidatePoliticalParty();
-        if (checkPoliticalPartyInConstituency(politicalParty)){
+        if (checkPoliticalPartyInConstituency(politicalParty)) {
             return false;
-        } else{
+        } else {
             addTolistConstituencyPoliticalPartys(politicalParty);
             return true;
         }
@@ -67,7 +68,7 @@ public class Constituency {
      * MODIFIES: this
      * EFFECTS: adds the candidate to the constituency
      */
-    public void addCandidateToConstituency(Candidate candidate){
+    public void addCandidateToConstituency(Candidate candidate) {
         listCandidates.add(candidate);
         listConstituencyPoliticalPartys.add(candidate.getCandidatePoliticalParty());
         addPoliticalPartyToConstituencyHelper(candidate);
@@ -95,7 +96,7 @@ public class Constituency {
      * EFFECTS: calls method to add constituency to the winning political partys lise of constituencys won
      */
 
-    public void addConstituencyToWinningPolliticalPartyHelper(Candidate winningCandidate){
+    public void addConstituencyToWinningPolliticalPartyHelper(Candidate winningCandidate) {
         PoliticalParty winningParty = winningCandidate.getCandidatePoliticalParty();
         winningParty.addWinningConstituency(winningCandidate.getCandidateConstituency());
     }
@@ -104,27 +105,29 @@ public class Constituency {
      * EFFECTS: Returns the candidate with the most votes in the constituency, or null, if no candidates in
      *  constituency or have more than 0 votes
      */
-    public Candidate getConstituencyWinnerHelper(){
-        int curr_max = 0;
+    public Candidate getConstituencyWinnerHelper() {
+        int currentVotes = 0;
         Candidate winningCandidate = null;
-        for (Candidate i : listCandidates){
-            if (i.getTotalCandidateVR() > curr_max){
-                curr_max = i.getTotalCandidateVR();
+        for (Candidate i : listCandidates) {
+            if (i.getTotalCandidateVR() > currentVotes) {
+                currentVotes = i.getTotalCandidateVR();
                 winningCandidate = i;
             } 
-        } return winningCandidate;
+        } 
+        return winningCandidate;
     } 
 
     /*
      * REQUIRES: Winning candidate to be the candidate with the most votes
      * EFFECTS: returns true if there is another candidate tied for the most votes in the constituency
      */
-    public boolean checkWinningCandidateTie(Candidate winningCandidate){
-        for (Candidate i: listCandidates){
-            if (!i.equals(winningCandidate) && i.getTotalCandidateVR() == winningCandidate.getTotalCandidateVR()){
+    public boolean checkWinningCandidateTie(Candidate winningCandidate) {
+        for (Candidate i: listCandidates) {
+            if (!i.equals(winningCandidate) && i.getTotalCandidateVR() == winningCandidate.getTotalCandidateVR()) {
                 return true;
             }
-        } return false;
+        } 
+        return false;
     }
 
 }

@@ -42,8 +42,8 @@ public class ElectionSimulationMenu {
         String electionName = input.nextLine();
         Election election = new Election(electionName);
         electionSimulation.addElection(election);
-        System.out.println("You have named your election scenario: " + election.getElectionName() + 
-        " and added it to the election simulation " + electionSimulation.getSimulationName());
+        System.out.println("You have named your election scenario: " + election.getElectionName() 
+                + " and added it to the election simulation " + electionSimulation.getSimulationName());
         System.out.println("Please see the updated list of election scenarios:");
         System.out.println(electionSimulation.getListElectionsNames());
     }
@@ -60,8 +60,8 @@ public class ElectionSimulationMenu {
             System.out.println("Invalid selection, please enter a number corresponding to an election scenario");
         } else {
             electionSimulation.removeElection(electionToRemove);
-            System.out.println("The election: " + electionToRemove.getElectionName() + 
-            " has been removed from the simulation, please see your updated list of elections below:");
+            System.out.println("The election: " + electionToRemove.getElectionName() 
+                    + " has been removed from the simulation, please see your updated list of elections below:");
             System.out.println(electionSimulation.getListElectionsNames());
         }
     }

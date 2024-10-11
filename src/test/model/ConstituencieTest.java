@@ -1,3 +1,4 @@
+package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -10,10 +11,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
-
-import model.Candidate;
-import model.Constituency;
-import model.PoliticalParty;
 
 import org.junit.jupiter.api.BeforeEach;
 
@@ -36,7 +33,7 @@ public class ConstituencieTest {
 
 
     @BeforeEach
-    void runBefore(){
+    void runBefore() {
         testPoliticalParty1 = new PoliticalParty("NDP");
         testPoliticalParty2 = new PoliticalParty("Conservative");
         testPoliticalParty3 = new PoliticalParty("Liberal");
@@ -54,14 +51,14 @@ public class ConstituencieTest {
     }
 
     @Test
-    void testConstructor(){
+    void testConstructor() {
         assertEquals(testConstituency1.getConstituencieName(), "Point Grey");
         assertEquals(testConstituency1.getConstituencyCandidates(), listConstituencyCandidates);
         assertNull(testConstituency1.getConstituencyWinner());
     }
 
     @Test
-    void testAddCandidateConstituency(){
+    void testAddCandidateConstituency() {
         assertEquals(testConstituency1.getConstituencyCandidates(), listConstituencyCandidates);
 
         testConstituency1.addCandidateToConstituency(testCandidate1);
@@ -129,24 +126,24 @@ public class ConstituencieTest {
 
         testConstituency1.setConstituencyWinner(testCandidate2);
         assertEquals(testConstituency1.getConstituencyWinner(), testCandidate2);
-}
+    }
 
-@Test
-void testGetConstituencyWinnerHelper() {
-    assertNull(testConstituency1.getConstituencyWinnerHelper());
+    @Test
+    void testGetConstituencyWinnerHelper() {
+        assertNull(testConstituency1.getConstituencyWinnerHelper());
 
-    testCandidate1.setTotalCandidateVR(100);
-    testConstituency1.addCandidateToConstituency(testCandidate1);
-    assertEquals(testCandidate1, testConstituency1.getConstituencyWinnerHelper());
+        testCandidate1.setTotalCandidateVR(100);
+        testConstituency1.addCandidateToConstituency(testCandidate1);
+        assertEquals(testCandidate1, testConstituency1.getConstituencyWinnerHelper());
 
-    testCandidate2.setTotalCandidateVR(200);
-    testConstituency1.addCandidateToConstituency(testCandidate2);
-    assertEquals(testCandidate2, testConstituency1.getConstituencyWinnerHelper());
+        testCandidate2.setTotalCandidateVR(200);
+        testConstituency1.addCandidateToConstituency(testCandidate2);
+        assertEquals(testCandidate2, testConstituency1.getConstituencyWinnerHelper());
 
-    testCandidate3.setTotalCandidateVR(300);
-    testConstituency1.addCandidateToConstituency(testCandidate3);
-    assertEquals(testCandidate3, testConstituency1.getConstituencyWinnerHelper());
-}
+        testCandidate3.setTotalCandidateVR(300);
+        testConstituency1.addCandidateToConstituency(testCandidate3);
+        assertEquals(testCandidate3, testConstituency1.getConstituencyWinnerHelper());
+    }
 
     @Test
     void testCheckWinningCandidateTie() {
@@ -183,7 +180,4 @@ void testGetConstituencyWinnerHelper() {
         testConstituency1.setConstituencyWinnerHelper();
         assertEquals(testCandidate3, testConstituency1.getConstituencyWinner());
     }
-
-
-
-    }
+}

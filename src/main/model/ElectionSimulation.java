@@ -13,7 +13,7 @@ public class ElectionSimulation {
      * REQUIRES: simulationName has non-zero length
      * EFFECTS: listElections is an empty list
      */
-    private ElectionSimulation(String simulationName){
+    private ElectionSimulation(String simulationName) {
         this.simulationName = simulationName;
         listElections = new ArrayList<>();
     }
@@ -23,8 +23,8 @@ public class ElectionSimulation {
      * MODIFIES: this
      * EFFECTS: creates instance of electionSimulation if it's not instantiated before returning it
      */
-    public static synchronized ElectionSimulation getInstance(String simulationName){
-        if (electionSimulation == null){
+    public static synchronized ElectionSimulation getInstance(String simulationName) {
+        if (electionSimulation == null) {
             electionSimulation = new ElectionSimulation(simulationName);
         } 
         return electionSimulation;
@@ -35,7 +35,7 @@ public class ElectionSimulation {
      * MODIFIES: this
      * EFFECTS: adds election to the electionSimulation
      */
-    public void addElection(Election election){
+    public void addElection(Election election) {
         listElections.add(election);
     }
 
@@ -44,23 +44,24 @@ public class ElectionSimulation {
      * MODIFIES: this
      * EFFECTS: removes election from listElections
      */
-    public void removeElection(Election election){
+    public void removeElection(Election election) {
         listElections.remove(election);
     }
 
 
     // getters
-    public String getSimulationName(){
+    public String getSimulationName() {
         return simulationName;
     }
 
-    public List<Election> getListElections(){
+    public List<Election> getListElections() {
         return listElections;
     }
 
     /*
      * MODIFIES: this
-     * EFFECTS: removes the election specifiec at the index from the list of elections, returns null if input is invalid or not within range
+     * EFFECTS: removes the election specifiec at the index from the list of elections,
+     *          returns null if input is invalid or not within range
      */
     public Election getElectionByIndex(String index) {
         try {
@@ -77,20 +78,21 @@ public class ElectionSimulation {
     }
 
     /*
-     * EFFECTS: returns a list of the election names in the simulation with a number at the beginning indicating their index.
+     * EFFECTS: returns a list of the election names in the simulation 
+     *          with a number at the beginning indicating their index.
      */
-    public List<String> getListElectionsNames(){
+    public List<String> getListElectionsNames() {
         List<String> listElectionNames = new ArrayList<>();
         int counter = 0;
 
-        for (Election i: getListElections()){
-            listElectionNames.add( Integer.toString(counter) + " - " + i.getElectionName());
+        for (Election i: getListElections()) {
+            listElectionNames.add(Integer.toString(counter) + " - " + i.getElectionName());
             counter++;
         }
         return listElectionNames;
     }
 
-    public static ElectionSimulation getSimulationInstance(){
+    public static ElectionSimulation getSimulationInstance() {
         return electionSimulation;
     }
 

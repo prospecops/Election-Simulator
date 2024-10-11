@@ -1,3 +1,4 @@
+package model;
 
 import static org.junit.Assert.assertNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -9,11 +10,6 @@ import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import model.Candidate;
-import model.Constituency;
-import model.Election;
-import model.PoliticalParty;
 
 public class ElectionTest {
     private Election testElection;
@@ -35,7 +31,7 @@ public class ElectionTest {
 
 
     @BeforeEach
-    void setUp(){
+    void setUp() {
         testElection = new Election("Canada 2025");
         
         testPoliticalParty1 = new PoliticalParty("NDP");
@@ -56,7 +52,7 @@ public class ElectionTest {
     }
 
     @Test
-    void testConstructor(){
+    void testConstructor() {
         assertEquals(testElection.getElectionName(), "Canada 2025");
 
         assertEquals(testElection.getTotalElectionVR(), 0);
@@ -94,7 +90,7 @@ public class ElectionTest {
 
     
     @Test
-    void testRemoveCandidate(){
+    void testRemoveCandidate() {
         testElection.addCandidate(testCandidate1);
         testElection.addCandidate(testCandidate2);
         testElection.addCandidate(testCandidate3);
@@ -184,7 +180,7 @@ public class ElectionTest {
     }
     
     @Test
-    void testRemovePoliticalParty(){
+    void testRemovePoliticalParty() {
         testElection.addPoliticalParty(testPoliticalParty1);
         testElection.addPoliticalParty(testPoliticalParty2);
         testElection.addPoliticalParty(testPoliticalParty3);
@@ -247,34 +243,34 @@ public class ElectionTest {
     
     
 
-@Test
-void testAddConstituency() {
-    assertEquals(testElection.getListConstituencies(), testListConstituencies);
+    @Test
+    void testAddConstituency() {
+        assertEquals(testElection.getListConstituencies(), testListConstituencies);
 
-    boolean added = testElection.addConstituency(testConstituency1);
-    assertTrue(added);
-    testListConstituencies.add(testConstituency1);
-    assertEquals(testElection.getListConstituencies(), testListConstituencies);
+        boolean added = testElection.addConstituency(testConstituency1);
+        assertTrue(added);
+        testListConstituencies.add(testConstituency1);
+        assertEquals(testElection.getListConstituencies(), testListConstituencies);
 
-    added = testElection.addConstituency(testConstituency2);
-    assertTrue(added);
-    testListConstituencies.add(testConstituency2);
-    assertEquals(testElection.getListConstituencies(), testListConstituencies);
+        added = testElection.addConstituency(testConstituency2);
+        assertTrue(added);
+        testListConstituencies.add(testConstituency2);
+        assertEquals(testElection.getListConstituencies(), testListConstituencies);
 
-    added = testElection.addConstituency(testConstituency3);
-    assertTrue(added);
-    testListConstituencies.add(testConstituency3);
-    assertEquals(testElection.getListConstituencies(), testListConstituencies);
+        added = testElection.addConstituency(testConstituency3);
+        assertTrue(added);
+        testListConstituencies.add(testConstituency3);
+        assertEquals(testElection.getListConstituencies(), testListConstituencies);
 
-    added = testElection.addConstituency(testConstituency1);
-    assertFalse(added);
-    assertEquals(testElection.getListConstituencies(), testListConstituencies);
-}
+        added = testElection.addConstituency(testConstituency1);
+        assertFalse(added);
+        assertEquals(testElection.getListConstituencies(), testListConstituencies);
+    }
 
 
 
     @Test
-    void testRemoveConstituency(){
+    void testRemoveConstituency() {
         testElection.addConstituency(testConstituency1);
         testElection.addConstituency(testConstituency2);
         testElection.addConstituency(testConstituency3);
@@ -396,7 +392,7 @@ void testAddConstituency() {
         assertEquals(expectedNames, testElection.getUnIndexedListCandidateNames());
     }
 
-     @Test
+    @Test
     void testGetUnIndexedListPoliticalPartyNames() {
         List<String> expectedNames = new ArrayList<>();
         expectedNames.add("No political party added to election");
@@ -419,49 +415,43 @@ void testAddConstituency() {
     void testWinningPartyGetter() {
         testElection.setElectionStatus("Tie");
         assertEquals("There was a tie in the election, no winner", testElection.winningPartyGetter());
-    
         testElection.setElectionStatus("Party Boycott");
-        assertEquals("The election was boycott by Political partys (no political partys in election)", testElection.winningPartyGetter());
-    
+        assertEquals(
+                "The election was boycott by Political partys (no political partys in election)", 
+                testElection.winningPartyGetter());
         testElection.setElectionStatus("Voter Boycott");
         assertEquals("The election was boycott by Voters (no votes were cast)", testElection.winningPartyGetter());
-    
         testElection.addPoliticalParty(testPoliticalParty1);
         testElection.addPoliticalParty(testPoliticalParty2);
-        testElection.addPoliticalParty(testPoliticalParty3);
 
         testElection.addConstituency(testConstituency1);
         testElection.addConstituency(testConstituency2);
-        testElection.addConstituency(testConstituency3);
+
 
         testElection.setElectionStatus("Winner");
         testElection.setWinningParty(testPoliticalParty1);
         
         testPoliticalParty1.addWinningConstituency(testConstituency1);
         testPoliticalParty1.addWinningConstituency(testConstituency2);
-        testPoliticalParty3.addWinningConstituency(testConstituency3);
 
         testPoliticalParty1.setNumWinningCandidates();
         testPoliticalParty2.setNumWinningCandidates();
         testPoliticalParty3.setNumWinningCandidates();
-
-
         assertEquals("NDP won the most constituencys 2 out of 3", testElection.winningPartyGetter());
-    
         testElection.setElectionStatus("Unknown Status");
         assertEquals("there was a critical error if you see this message", testElection.winningPartyGetter());
     }
     
     @Test
     void testGetElectionResults() {
-        String expectedResults = "Election info:\n" +
-                                 "Election name: Canada 2025\n" +
-                                 "Winning Party:There was a tie in the election, no winner\n" +
-                                 "Political Partys []\n" +
-                                 "Constituencys: []\n" +
-                                 "Candidates: []\n" +
-                                 "Total votes Cast: 0\n";
-        
+        String expectedResults = "Election info:\n"
+                + "Election name: Canada 2025\n"
+                + "Winning Party:There was a tie in the election, no winner\n"
+                + "Political Partys []\n"
+                + "Constituencys: []\n"
+                + "Candidates: []\n"
+                + "Total votes Cast: 0\n";
+    
         testElection.addPoliticalParty(testPoliticalParty1);
         testElection.addConstituency(testConstituency1);
         testElection.addCandidate(testCandidate1);
@@ -469,20 +459,18 @@ void testAddConstituency() {
         testElection.setWinningParty(testPoliticalParty1);
         testElection.setTotalElectionVR(500);
     
-        expectedResults = "Election info:\n" +
-                         "Election name: Canada 2025\n" +
-                         "Winning Party:NDP won the most constituencys 0 out of 1\n" +
-                         "Political Partys [NDP]\n" +
-                         "Constituencys: [Point Grey]\n" +
-                         "Candidates: [Paul Ratchford]\n" +
-                         "Total votes Cast: 500\n";
+        expectedResults = "Election info:\n"
+                + "Election name: Canada 2025\n"
+                + "Winning Party:NDP won the most constituencys 0 out of 1\n"
+                + "Political Partys [NDP]\n"
+                + "Constituencys: [Point Grey]\n"
+                + "Candidates: [Paul Ratchford]\n"
+                + "Total votes Cast: 500\n";
     
         assertEquals(expectedResults, testElection.getElectionResults());
-        
-        // Assert that the winning party and election status are correctly set
+    
         assertEquals(testPoliticalParty1, testElection.getWinningPoliticalParty());
         assertEquals("Winner", testElection.getElectionStatus());
     }
-
             
 }

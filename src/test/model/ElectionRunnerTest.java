@@ -1,12 +1,7 @@
+package model;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import model.Candidate;
-import model.Constituency;
-import model.Election;
-import model.ElectionRunner;
-import model.PoliticalParty;
 
 import static org.junit.Assert.assertNull;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -190,7 +185,7 @@ public class ElectionRunnerTest {
 
         testElection.getListPoliticalParties().clear();
         assertTrue(electionRunner.noPoliticalPartyChecker());
-}
+    }
 
     @Test
     void testPoliticalPartyWinnerCheckerWithMajority() {
@@ -249,7 +244,7 @@ public class ElectionRunnerTest {
 
         PoliticalParty winningParty = electionRunner.politicalPartyWinnerChecker();
         assertFalse(electionRunner.electionTieChecker(winningParty));
-}
+    }
 
     @Test
     void testElectionTieCheckerWithTie() {

@@ -53,7 +53,7 @@ public class ConstituencyMenu {
 
         while (keepGoing) {
             System.out.println("\nEnter the name of the constituency you would like to create for election " 
-            + currElection.getElectionName());
+                    + currElection.getElectionName());
             System.out.println("\tb -> go back to the election menu");
             String userInput = input.nextLine().trim();
 
@@ -64,11 +64,11 @@ public class ConstituencyMenu {
 
                 if (currElection.addConstituency(newConstituency)) {
                     System.out.println("You have created constituency " + newConstituency.getConstituencieName() 
-                    + " and added it to the election " + currElection.getElectionName());
+                            + " and added it to the election " + currElection.getElectionName());
                     keepGoing = false;
                 } else {
                     System.out.println("The constituency " + newConstituency.getConstituencieName() 
-                    + " already exists in " + currElection.getElectionName());
+                            + " already exists in " + currElection.getElectionName());
                 }
             }
 
@@ -91,7 +91,7 @@ public class ConstituencyMenu {
         while (keepGoing) {
             System.out.println("\tb -> go back to the election menu");
             System.out.println("\tEnter the number corresponding to the Constituency for this candidate " 
-            + currElection.getElectionName());
+                    + currElection.getElectionName());
             System.out.println(currElection.getListConstituenciesNames());
 
             userInput = input.nextLine().trim();

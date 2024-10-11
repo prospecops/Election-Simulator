@@ -8,7 +8,7 @@ public class VotingMenu {
     private Election currElection;
     private Scanner input;
 
-    public  VotingMenu(Election currElection, Scanner input){
+    public  VotingMenu(Election currElection, Scanner input) {
         this.currElection = currElection;
         this.input = input;
     }
@@ -28,7 +28,8 @@ public class VotingMenu {
             } else {
                 return processMenuInput(userInput);
             }
-        } return null;
+        } 
+        return null;
     }
 
     // Processes the user's input for the "Configure Constituencies Menu"
