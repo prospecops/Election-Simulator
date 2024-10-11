@@ -3,11 +3,14 @@ package model;
 // Represents an election runner which can carry out the calculcation logic on a election
 public class ElectionRunner {
 
-    private Election election;                              // the election object
-    private static final String ELECTION_TIE = "Tie";       // election tie
-    private static final String WINNER = "Winner";          // tie in election
-    private static final String PBOYCOTT = "Party Boycott"; // election is boycott by political partys
-    private static final String VBOYCOTT = "Voter Boycott"; // election is boycott by voters
+    private Election election;                                      // the election object
+    private static final String ELECTION_TIE = "Tie";               // election tie
+    private static final String WINNER = "Winner";                  // tie in election
+    private static final String PBOYCOTT = "Party Boycott";         // election is boycott by political partys
+    private static final String VBOYCOTT = "Voter Boycott";         // election is boycott by voters
+    private static final String NOCONSTITUENCY = "No Constituency"; // There are no constituencys
+    private static final String NOCANDIDATES = "No Candidates";     // There are no candidates
+
 
     /*
      * REQUIRES: an election that has been initialized
@@ -69,13 +72,17 @@ public class ElectionRunner {
     /*
      * MODIFIES: this
      * EFFECTS: sets the winner of the political party if there is a winner or null and set election status to
-     *          PBOYCOTT if noPOliticalPartyChecker is True, VBOYCOTT if no votes were cast, ELECTION_TIE if 
+     *          PBOYCOTT if noPoliticalPartyChecker is True, VBOYCOTT if no votes were cast, ELECTION_TIE if 
      *          the winning Political Partys are tied or WINNER if a political party received a plurality or majority.
      */
     public void calculateElectionWinner() {
         PoliticalParty currWinner = politicalPartyWinnerChecker();
-        if (noPoliticalPartyChecker()) {
+        if (election.getListPoliticalParties().size() == 0) {
             election.setElectionStatus(PBOYCOTT);
+        } else if (election.getListConstituencies().size() == 0) {
+            election.setElectionStatus(NOCONSTITUENCY);
+        } else if (election.getListCandidates().size() == 0) {
+            election.setElectionStatus(NOCANDIDATES);
         } else if (currWinner == null) {
             election.setElectionStatus(VBOYCOTT);
         } else if (electionTieChecker(currWinner)) {
@@ -84,13 +91,6 @@ public class ElectionRunner {
             election.setWinningParty(currWinner);
             election.setElectionStatus(WINNER);
         }
-    }
-
-    /*
-     * EFFECTS: returns true if there are no political partys in list of political partys, otherwise false
-     */
-    public boolean noPoliticalPartyChecker() {
-        return election.getListPoliticalParties().size() == 0;
     }
 
     /*

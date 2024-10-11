@@ -8,19 +8,21 @@ import java.util.List;
 // with confidence (confidence is when a party receives a majority of confidence votes) and list of Candidates.
 // 
 public class Election {
-    private String electionName;                            // name of the election
-    private int totalElectionVR;                            // total election votes received
-    private List<Constituency> listConstituencies;          // list of constituencies in election
-    private List<PoliticalParty> listPoliticalParties;      // list of political parties in election
-    private List<Candidate> listElectionCandidates;         // list of candidates in election
-    private PoliticalParty winningPoliticalParty;           // winning political party
-    private String electionStatus;                          // Status of the election
-    private static final String ELECTION_TIE = "Tie";       // election tie
-    private static final String WINNER = "Winner";          // tie in election
-    private static final String PENDING = "Pending";        // election is pending
-    private static final String PBOYCOTT = "Party Boycott"; // election is boycott by political partys
-    private static final String VBOYCOTT = "Voter Boycott"; // election is boycott by voters
-    
+    private String electionName;                                    // name of the election
+    private int totalElectionVR;                                    // total election votes received
+    private List<Constituency> listConstituencies;                  // list of constituencies in election
+    private List<PoliticalParty> listPoliticalParties;              // list of political parties in election
+    private List<Candidate> listElectionCandidates;                 // list of candidates in election
+    private PoliticalParty winningPoliticalParty;                   // winning political party
+    private String electionStatus;                                  // Status of the election
+    private static final String ELECTION_TIE = "Tie";               // election tie
+    private static final String WINNER = "Winner";                  // tie in election
+    private static final String PENDING = "Pending";                // election is pending
+    private static final String PBOYCOTT = "Party Boycott";         // election is boycott by political partys
+    private static final String VBOYCOTT = "Voter Boycott";         // election is boycott by voters
+    private static final String NOCONSTITUENCY = "No Constituency"; // There are no constituency in election
+    private static final String NOCANDIDATES = "No Candidates";     // There are no candidates
+
     
     /*
     * REQUIRES: electionName has non-zero length
@@ -357,6 +359,10 @@ public class Election {
             return "The election was boycott by Political partys (no political partys in election)";
         } else if (electionStatus == VBOYCOTT) {
             return "The election was boycott by Voters (no votes were cast)";
+        } else if (electionStatus == NOCANDIDATES) {
+            return "There were no candidates in the election, winner undetermined";
+        } else if (electionStatus == NOCONSTITUENCY){ 
+            return "There were no constituencys in the election, winner undetermined";
         } else if (electionStatus == WINNER) {
             return winningPoliticalParty.getPoliticalPartyName()
                 + " won the most constituencys "
