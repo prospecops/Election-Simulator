@@ -126,7 +126,7 @@ public class ElectionRunnerTest {
         assertEquals(1, testPoliticalParty3.getNumWinningCandidates());
     }
 
-        @Test
+    @Test
     void testCalculateElectionWinnerWithTie() {
         testCandidate1.setTotalCandidateVR(100);
         testCandidate2.setTotalCandidateVR(100);
@@ -181,7 +181,7 @@ public class ElectionRunnerTest {
         assertNull(testElection.getWinningPoliticalParty());
     }
     
-        @Test
+    @Test
     void testCalculateElectionWinnerWithNoConstituencies() {
         testElection.getListConstituencies().clear();
         testElection.addCandidate(testCandidate1);

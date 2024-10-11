@@ -412,25 +412,30 @@ public class ElectionTest {
     }
 
     @Test
-    void testWinningPartyGetter() {
+    void testWinningPartyGetterTieAndBoycottCases() {
         testElection.setElectionStatus("Tie");
         assertEquals("There was a tie in the election, no winner", testElection.winningPartyGetter());
     
         testElection.setElectionStatus("Party Boycott");
         assertEquals(
-            "The election was boycott by Political partys (no political partys in election)", 
-            testElection.winningPartyGetter()
+                "The election was boycott by Political partys (no political partys in election)",
+                testElection.winningPartyGetter()
         );
     
         testElection.setElectionStatus("Voter Boycott");
         assertEquals("The election was boycott by Voters (no votes were cast)", testElection.winningPartyGetter());
     
         testElection.setElectionStatus("No Candidates");
-        assertEquals("There were no candidates in the election, winner undetermined", testElection.winningPartyGetter());
+        assertEquals("There were no candidates in the election, winner undetermined",
+                testElection.winningPartyGetter());
     
         testElection.setElectionStatus("No Constituency");
-        assertEquals("There were no constituencys in the election, winner undetermined", testElection.winningPartyGetter());
+        assertEquals("There were no constituencys in the election, winner undetermined",
+                testElection.winningPartyGetter());
+    }
     
+    @Test
+    void testWinningPartyGetterWinnerAndErrorCases() {
         testElection.addPoliticalParty(testPoliticalParty1);
         testElection.addPoliticalParty(testPoliticalParty2);
     
@@ -447,13 +452,11 @@ public class ElectionTest {
         testPoliticalParty2.setNumWinningCandidates();
         testPoliticalParty3.setNumWinningCandidates();
     
-        assertEquals("NDP won the most constituencys 2 out of 2", testElection.winningPartyGetter());
+        assertEquals("NDP won the most constituencys 2 out of 2",testElection.winningPartyGetter());
     
         testElection.setElectionStatus("Unknown Status");
         assertEquals("there was a critical error if you see this message", testElection.winningPartyGetter());
-    }
-    
-        
+    }                
     
     @Test
     void testGetElectionResults() {

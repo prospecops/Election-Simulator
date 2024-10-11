@@ -361,7 +361,7 @@ public class Election {
             return "The election was boycott by Voters (no votes were cast)";
         } else if (electionStatus == NOCANDIDATES) {
             return "There were no candidates in the election, winner undetermined";
-        } else if (electionStatus == NOCONSTITUENCY){ 
+        } else if (electionStatus == NOCONSTITUENCY) { 
             return "There were no constituencys in the election, winner undetermined";
         } else if (electionStatus == WINNER) {
             return winningPoliticalParty.getPoliticalPartyName()
