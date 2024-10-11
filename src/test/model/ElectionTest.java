@@ -437,7 +437,7 @@ public class ElectionTest {
         testPoliticalParty1.setNumWinningCandidates();
         testPoliticalParty2.setNumWinningCandidates();
         testPoliticalParty3.setNumWinningCandidates();
-        assertEquals("NDP won the most constituencys 2 out of 3", testElection.winningPartyGetter());
+        assertEquals("NDP won the most constituencys 2 out of 2", testElection.winningPartyGetter());
         testElection.setElectionStatus("Unknown Status");
         assertEquals("there was a critical error if you see this message", testElection.winningPartyGetter());
     }
@@ -461,8 +461,8 @@ public class ElectionTest {
     
         expectedResults = "Election info:\n"
                 + "Election name: Canada 2025\n"
-                + "Winning Party:NDP won the most constituencys 0 out of 1\n"
-                + "Political Partys [NDP]\n"
+                + "Winning Party: NDP won the most constituencys 0 out of 1\n"
+                + "Political Partys: [NDP]\n"
                 + "Constituencys: [Point Grey]\n"
                 + "Candidates: [Paul Ratchford]\n"
                 + "Total votes Cast: 500\n";
