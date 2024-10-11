@@ -55,9 +55,6 @@ public class RunElectionMenu {
         while (keepGoing) {
             System.out.println("\nView Results Menu, Please select from the following options:");
             System.out.println("\tv -> view the election results");
-            System.out.println("\tvp -> view the political parties results");
-            System.out.println("\tvc -> view the constituency results");
-            System.out.println("\tvca -> view the candidate results");
             System.out.println("\tb -> go back to the election menu");
 
             String userInput = input.nextLine().toLowerCase().trim();
