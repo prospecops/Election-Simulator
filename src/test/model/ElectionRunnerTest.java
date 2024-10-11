@@ -126,11 +126,12 @@ public class ElectionRunnerTest {
         assertEquals(1, testPoliticalParty3.getNumWinningCandidates());
     }
 
-    @Test
+        @Test
     void testCalculateElectionWinnerWithTie() {
         testCandidate1.setTotalCandidateVR(100);
         testCandidate2.setTotalCandidateVR(100);
         testCandidate3.setTotalCandidateVR(50);
+        
         electionRunner.calculateConstituencyWinningCandidate();
         electionRunner.calculatePoliticalPartyWinningCandidates();
         electionRunner.calculateElectionWinner();
@@ -171,6 +172,7 @@ public class ElectionRunnerTest {
     @Test
     void testCalculateElectionWinnerWithPartyBoycott() {
         testElection.getListPoliticalParties().clear();
+        
         electionRunner.calculateConstituencyWinningCandidate();
         electionRunner.calculatePoliticalPartyWinningCandidates();
         electionRunner.calculateElectionWinner();
@@ -178,14 +180,30 @@ public class ElectionRunnerTest {
         assertEquals("Party Boycott", testElection.getElectionStatus());
         assertNull(testElection.getWinningPoliticalParty());
     }
+    
+        @Test
+    void testCalculateElectionWinnerWithNoConstituencies() {
+        testElection.getListConstituencies().clear();
+        testElection.addCandidate(testCandidate1);
+
+        electionRunner.calculateElectionWinner();
+
+        assertEquals("No Constituency", testElection.getElectionStatus());
+        assertNull(testElection.getWinningPoliticalParty());
+    }
 
     @Test
-    void testNoPoliticalPartyChecker() {
-        assertFalse(electionRunner.noPoliticalPartyChecker());
+    void testCalculateElectionWinnerWithNoCandidates() {
+        testElection.getListCandidates().clear();
+        testElection.addConstituency(testConstituency1);
 
-        testElection.getListPoliticalParties().clear();
-        assertTrue(electionRunner.noPoliticalPartyChecker());
+        electionRunner.calculateElectionWinner();
+
+        assertEquals("No Candidates", testElection.getElectionStatus());
+        assertNull(testElection.getWinningPoliticalParty());
     }
+
+
 
     @Test
     void testPoliticalPartyWinnerCheckerWithMajority() {
