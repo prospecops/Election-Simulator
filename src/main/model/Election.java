@@ -75,7 +75,7 @@ public class Election {
         this.electionStatus = electionStatus;
     }
     
-    public void setwinningParty(PoliticalParty winningPoliticalParty){
+    public void setWinningParty(PoliticalParty winningPoliticalParty){
         this.winningPoliticalParty = winningPoliticalParty;
     }
     /*
