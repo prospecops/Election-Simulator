@@ -56,4 +56,8 @@ election in fall of 2025, but also due to the likeliness of an early election.
 
 - As a user, I want to be able to view the elections results after it has been run
 
+- As a user I want to have the option to be able to save my election simulation to a file if I choose to
+
+- As a user I want to be able to load my election simulation from file and resume exactly where I left off at 
+
 
