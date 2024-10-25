@@ -6,12 +6,12 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import persistence.writeable;
+import persistence.Writeable;
 
 // Represents an election having an election name, total number of 
 // registered voters, total votes received, list of constituencies, list of political parties, party
 // with confidence (confidence is when a party receives a majority of confidence votes) and list of Candidates.
-public class Election implements writeable {
+public class Election implements Writeable {
     private String electionName;                                    // name of the election
     private int totalElectionVR;                                    // total election votes received
     private List<Constituency> listConstituencies;                  // list of constituencies in election

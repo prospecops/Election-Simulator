@@ -5,12 +5,12 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import persistence.writeable;
+import persistence.Writeable;
 
 import java.util.ArrayList;
 
 // Represents all elections that have been generated for a simulation.
-public class ElectionSimulation implements writeable {
+public class ElectionSimulation implements Writeable {
     private List<Election> listElections;                   // list of all elections created
     private String simulationName;                          // the simulation name
     private static ElectionSimulation electionSimulation;   // instance of the simulation

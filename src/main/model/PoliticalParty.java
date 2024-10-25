@@ -5,14 +5,14 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import persistence.writeable;
+import persistence.Writeable;
 
 import java.util.ArrayList;
 
 
 // Represents a political party having a partyName, list of candidates, number of winning
 // candidates, total votes received for party and total confidence votes received.
-public class PoliticalParty implements writeable {
+public class PoliticalParty implements Writeable {
     private String partyName;                                   // name of the party
     private List<Candidate> listPartyCandidates;                // list of party candidates
     private int numWinningCandidates;                           // number of winning party candidates
