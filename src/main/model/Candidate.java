@@ -1,8 +1,12 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.writeable;
+
 // Represents a candidate having a candidateName, political party affiliation,
 // total votes recevied by the candidate and their winning status and constituency.
-public class Candidate {
+public class Candidate implements writeable {
     private String candidateName;                                       // candidatename
     private PoliticalParty candidatePoliticalParty;                     // political party
     private int totalCandidateVR;                                       // candidates votes received
@@ -26,6 +30,14 @@ public class Candidate {
         winningStatus = ELECTION_NOT_WINNER;
     }
 
+    public Candidate(String name, PoliticalParty party, Constituency constituency, int votes, String status) {
+        this.candidateName = name;
+        this. candidatePoliticalParty = party;
+        this.candidateConstituency = constituency;
+        this.totalCandidateVR = votes;
+        this.winningStatus = status;
+    }
+
     // getters
     public String getCandidateName() {
         return candidateName;
@@ -47,8 +59,13 @@ public class Candidate {
         return candidateConstituency;
     }
 
+    // setters
     public void setElectionWinner() {
         this.winningStatus = ELECTION_WINNER;
+    }
+
+    public void setElectionNotWinner() {
+        this.winningStatus = ELECTION_NOT_WINNER;
     }
 
     /*
@@ -93,5 +110,15 @@ public class Candidate {
                 + "Candidate constituency: " + candidateConstituency.getConstituencieName() + "\n"
                 + "Candidate votes received: " + totalCandidateVR + "\n"
                 + "Candidate winning status: " + winningStatus;
+    }
+
+    /*
+     * EFFECTS: puts candidates name, constituency, political party, candidates votes received and winnign status
+     *          returns a JSON object.
+     */
+    @Override
+    public JSONObject toJson() {
+        // TODO: Implement method
+        return null;
     }
 }
