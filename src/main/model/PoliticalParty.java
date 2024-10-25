@@ -17,8 +17,7 @@ public class PoliticalParty implements writeable {
     private List<Candidate> listPartyCandidates;                // list of party candidates
     private int numWinningCandidates;                           // number of winning party candidates
     private int totalPartyVR;                                   // total party votes received
-    // public static int totalPartyVR;
-    private List<Constituency> constituencysWon;                  // list of constituencys won by political party
+    private List<Constituency> constituencysWon;                 // list of constituencys won by political party
 
     /*
     * REQUIRES: partyName has non-zero in length
@@ -70,6 +69,10 @@ public class PoliticalParty implements writeable {
     public int getTotalPartyVR() {
         return totalPartyVR;
     }
+    
+    public List<Constituency> getListConstituencyWon() {
+        return constituencysWon;
+    }
 
     public List<Candidate> getListPartyCandidates() {
         return listPartyCandidates;
@@ -80,7 +83,7 @@ public class PoliticalParty implements writeable {
     }
 
     public void setNumWinningCandidates(int winningCandidates) {
-        this.numWinningCandidates = constituencysWon.size();
+        this.numWinningCandidates = winningCandidates;
     }
 
     public void clearConstituencysWon() {
@@ -106,30 +109,43 @@ public class PoliticalParty implements writeable {
     }
 
     /*
-    * EFFECTS: puts political party name, num winning candidates, total party votes, party candidates 
-    *           party constituencies won. returns json object
-    */
+     * EFFECTS: puts political party name, num winning candidates, total party votes, party candidates 
+     *           party constituencies won. returns json object
+     */
     @Override
     public JSONObject toJson() {
-        // TODO: Implement method
-        return null;
-    }
+        JSONObject json = new JSONObject();
+        json.put("political party name", partyName);
+        json.put("number winning candidates", numWinningCandidates);
+        json.put("total party votes received", getTotalPartyVR());
+        json.put("party candidates", partyCandidatesToJson());
+        json.put("party constituencies won", partyConstituenciesWonToJson());
+
+        return json;
+    } 
 
     /*
     * EFFECTS: returns party candidates names in this election as a JSON array
     */
     private JSONArray partyCandidatesToJson() {
-        // TODO: Implement method
-        return null;
+        JSONArray jsonArray = new JSONArray();
+
+        for (Candidate partyCandidate: listPartyCandidates) {
+            jsonArray.put(partyCandidate.getCandidateName());
+        }
+        return jsonArray;
     }
 
     /*
     * EFFECTS: returns partys constituencies won names in this election as a JSON array
     */
     private JSONArray partyConstituenciesWonToJson() {
-        // TODO: Implement method
-        return null;
-    }
+        JSONArray jsonArray = new JSONArray();
 
+        for (Constituency partyConstituencyWon: constituencysWon) {
+            jsonArray.put(partyConstituencyWon.getConstituencieName());
+        }
+        return jsonArray;
+    }
 
 }
