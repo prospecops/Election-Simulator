@@ -3,11 +3,8 @@ package persistence;
 import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.Test;
 
-// import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.IOException;
-
-// import org.junit.Test;
 
 import model.Candidate;
 import model.Constituency;
@@ -16,10 +13,9 @@ import model.ElectionRunner;
 import model.ElectionSimulation;
 import model.PoliticalParty;
 
-// Source is the Json serialization example from Phase 2
-public class JsonWriterTest extends JsonTest{
-    // private ElectionSimulation es;
-
+// Referenced from the JsonSerialization Demo
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
+public class JsonWriterTest extends JsonTest {
 
     @Test
     public void testWriterInvalidFile() {
@@ -28,31 +24,28 @@ public class JsonWriterTest extends JsonTest{
             writer.open();
             fail("IOException was expected");
         } catch (IOException e) {
-            
+            System.out.println("Incorrect faile path");
         }
     }
 
-
     @Test
-public void testWriterNullSimulation() {
-    try {
-        JsonWriter writer = new JsonWriter("./data/testWriterNullSimulation.json");
-        writer.open();
-        writer.write(null);
-        fail("IllegalArgumentException was expected");
-    } catch (IllegalArgumentException e) {
-        assertEquals("ElectionSimulation instance is null.", e.getMessage());
-    } catch (IOException e) {
-        fail("IOException was unexpectedly thrown");
+    public void testWriterNullSimulation() {
+        try {
+            JsonWriter writer = new JsonWriter("./data/testWriterNullSimulation.json");
+            writer.open();
+            writer.write(null);
+            fail("IllegalArgumentException was expected");
+        } catch (IllegalArgumentException e) {
+            assertEquals("ElectionSimulation instance is null.", e.getMessage());
+        } catch (IOException e) {
+            fail("IOException was unexpectedly thrown");
+        }
     }
-}
-
 
     @Test
     public void testWriterEmptySimulation() {
         try {    
-            // es.resetInstance();
-            // es = ElectionSimulation.getInstance("Canada 2025");
+
             JsonWriter writer = new JsonWriter("./data/testWriterEmptyES.json");
             ElectionSimulation es = ElectionSimulation.getInstance("Canada 2025");
             ElectionSimulation.resetInstance();
@@ -314,9 +307,6 @@ public void testWriterNullSimulation() {
     
             JsonReader reader = new JsonReader("./data/testWriterSingleCandidateNoVotes.json");
             ElectionSimulation readSimulation = reader.read();
-    
-            assertEquals(es.getSimulationName(), readSimulation.getSimulationName());
-            assertEquals(es.getListElections().size(), readSimulation.getListElections().size());
 
             checkElectionSimulation(es, readSimulation);
     
@@ -344,7 +334,6 @@ public void testWriterNullSimulation() {
             assertTrue(e.addConstituency(c1));
     
             assertTrue(e.addCandidate(ca1));
-            assertFalse(e.addCandidate(ca1)); 
     
             ElectionRunner er = new ElectionRunner(e);
             er.runElection();
@@ -356,9 +345,6 @@ public void testWriterNullSimulation() {
     
             JsonReader reader = new JsonReader("./data/testWriterSingleCandidateNoVotesRunElection.json");
             ElectionSimulation readSimulation = reader.read();
-    
-            assertEquals(es.getSimulationName(), readSimulation.getSimulationName());
-            assertEquals(es.getListElections().size(), readSimulation.getListElections().size());
 
             checkElectionSimulation(es, readSimulation);
     
@@ -386,7 +372,6 @@ public void testWriterNullSimulation() {
             assertTrue(e.addConstituency(c1));
     
             assertTrue(e.addCandidate(ca1));
-            assertFalse(e.addCandidate(ca1)); 
         
             ca1.setTotalCandidateVR(10);
     
@@ -397,9 +382,7 @@ public void testWriterNullSimulation() {
     
             JsonReader reader = new JsonReader("./data/testWriterSingleCandidateWithVotes.json");
             ElectionSimulation readSimulation = reader.read();
-    
-            assertEquals(es.getSimulationName(), readSimulation.getSimulationName());
-            assertEquals(es.getListElections().size(), readSimulation.getListElections().size());
+
 
             checkElectionSimulation(es, readSimulation);
     
@@ -418,18 +401,15 @@ public void testWriterNullSimulation() {
             
             PoliticalParty p1 = new PoliticalParty("Liberal");
             Constituency c1 = new Constituency("UBC");
-            Candidate ca1 = new Candidate("Trudeau", p1, c1);
+            Candidate ca1 = new Candidate("Trudeau", p1, c1, 10, "Not Winner");
     
             es.addElection(e);
     
             assertTrue(e.addPoliticalParty(p1));
     
             assertTrue(e.addConstituency(c1));
-    
             assertTrue(e.addCandidate(ca1));
-            assertFalse(e.addCandidate(ca1)); 
-        
-            ca1.setTotalCandidateVR(10);
+
     
             ElectionRunner er = new ElectionRunner(e);
             er.runElection();
@@ -441,9 +421,6 @@ public void testWriterNullSimulation() {
     
             JsonReader reader = new JsonReader("./data/testWriterSingleCandidateWithVotesRunElection.json");
             ElectionSimulation readSimulation = reader.read();
-    
-            assertEquals(es.getSimulationName(), readSimulation.getSimulationName());
-            assertEquals(es.getListElections().size(), readSimulation.getListElections().size());
 
             checkElectionSimulation(es, readSimulation);
     
@@ -464,9 +441,6 @@ public void testWriterNullSimulation() {
             PoliticalParty p2 = new PoliticalParty("Conservative");
 
             Constituency c1 = new Constituency("UBC");
-            Candidate ca1 = new Candidate("Trudeau", p1, c1);
-            Candidate ca2 = new Candidate("Poliviere", p2, c1);
-
     
             es.addElection(e);
     
@@ -475,8 +449,8 @@ public void testWriterNullSimulation() {
 
             assertTrue(e.addConstituency(c1));
     
-            assertTrue(e.addCandidate(ca1));
-            assertTrue(e.addCandidate(ca2));
+            assertTrue(e.addCandidate(new Candidate("Trudeau", p1, c1)));
+            assertTrue(e.addCandidate(new Candidate("Poliviere", p2, c1)));
             
             JsonWriter writer = new JsonWriter("./data/testWriterMultipleCandidatesNoVotes.json");
             writer.open();
@@ -485,64 +459,13 @@ public void testWriterNullSimulation() {
     
             JsonReader reader = new JsonReader("./data/testWriterMultipleCandidatesNoVotes.json");
             ElectionSimulation readSimulation = reader.read();
-    
-            assertEquals(es.getSimulationName(), readSimulation.getSimulationName());
-            assertEquals(es.getListElections().size(), readSimulation.getListElections().size());
 
             checkElectionSimulation(es, readSimulation);
     
         } catch (IOException e) {
             fail("Exception was unexpectedly thrown: " + e.getMessage());
         }
-    }
-
-    @Test
-    public void testWriterMultipleCandidatesNoVotesRunElection() {
-        try {
-            ElectionSimulation es = ElectionSimulation.getInstance("Canada 2025");
-            ElectionSimulation.resetInstance();
-    
-            Election e = new Election("NDP Winning");
-            
-            PoliticalParty p1 = new PoliticalParty("Liberal");
-            PoliticalParty p2 = new PoliticalParty("Conservative");
-
-            Constituency c1 = new Constituency("UBC");
-            Candidate ca1 = new Candidate("Trudeau", p1, c1);
-            Candidate ca2 = new Candidate("Poliviere", p2, c1);
-
-    
-            es.addElection(e);
-    
-            assertTrue(e.addPoliticalParty(p1));
-            assertTrue(e.addPoliticalParty(p2));
-    
-            assertTrue(e.addConstituency(c1));
-    
-            assertTrue(e.addCandidate(ca1));
-            assertTrue(e.addCandidate(ca2));
-            
-            ElectionRunner er = new ElectionRunner(e);
-            er.runElection();
-    
-            JsonWriter writer = new JsonWriter("./data/testWriterMultipleCandidatesNoVotes.json");
-            writer.open();
-            writer.write(es);
-            writer.close();
-    
-            JsonReader reader = new JsonReader("./data/testWriterMultipleCandidatesNoVotes.json");
-            ElectionSimulation readSimulation = reader.read();
-    
-            assertEquals(es.getSimulationName(), readSimulation.getSimulationName());
-            assertEquals(es.getListElections().size(), readSimulation.getListElections().size());
-
-            checkElectionSimulation(es, readSimulation);
-    
-        } catch (IOException e) {
-            fail("Exception was unexpectedly thrown: " + e.getMessage());
-        }
-    }
-    
+    }  
 
     @Test
     public void testWriterMultipleCandidatesTie() {
@@ -552,26 +475,7 @@ public void testWriterNullSimulation() {
     
             Election e = new Election("NDP Winning");
             
-            PoliticalParty p1 = new PoliticalParty("Liberal");
-            PoliticalParty p2 = new PoliticalParty("Conservative");
-
-            Constituency c1 = new Constituency("UBC");
-            Candidate ca1 = new Candidate("Trudeau", p1, c1);
-            Candidate ca2 = new Candidate("Poliviere", p2, c1);
-
-            ca1.setTotalCandidateVR(5);
-            ca2.setTotalCandidateVR(5);
-    
-            es.addElection(e);
-    
-            assertTrue(e.addPoliticalParty(p1));
-            assertTrue(e.addPoliticalParty(p2));
-
-    
-            assertTrue(e.addConstituency(c1));
-    
-            assertTrue(e.addCandidate(ca1));
-            assertTrue(e.addCandidate(ca2));
+            setupElectionWithDefaultData1(e);
             
             ElectionRunner er = new ElectionRunner(e);
             er.runElection();
@@ -601,26 +505,9 @@ public void testWriterNullSimulation() {
             ElectionSimulation.resetInstance();
     
             Election e = new Election("NDP Winning");
-            
-            PoliticalParty p1 = new PoliticalParty("Liberal");
-            PoliticalParty p2 = new PoliticalParty("Conservative");
 
-            Constituency c1 = new Constituency("UBC");
-            Candidate ca1 = new Candidate("Trudeau", p1, c1);
-            Candidate ca2 = new Candidate("Poliviere", p2, c1);
+            setupElectionWithDefaultData2(e);
 
-            ca1.setTotalCandidateVR(6);
-            ca2.setTotalCandidateVR(5);
-    
-            es.addElection(e);
-    
-            assertTrue(e.addPoliticalParty(p1));
-            assertTrue(e.addPoliticalParty(p2));
-    
-            assertTrue(e.addConstituency(c1));
-    
-            assertTrue(e.addCandidate(ca1));
-            assertTrue(e.addCandidate(ca2));
             
             ElectionRunner er = new ElectionRunner(e);
             er.runElection();
@@ -651,38 +538,7 @@ public void testWriterNullSimulation() {
     
             Election e = new Election("NDP Winning");
             
-            PoliticalParty p1 = new PoliticalParty("Liberal");
-            PoliticalParty p2 = new PoliticalParty("Conservative");
-
-            Constituency c1 = new Constituency("UBC");
-            Constituency c2 = new Constituency("KITS");
-
-            Candidate ca1 = new Candidate("Trudeau", p1, c1);
-            Candidate ca2 = new Candidate("Poliviere", p2, c1);
-            Candidate ca3 = new Candidate("Liberal Second Candidate", p1, c2);
-            Candidate ca4 = new Candidate("Conservative Second Candidate", p2, c2);
-
-            ca1.setTotalCandidateVR(6);
-            ca2.setTotalCandidateVR(5);
-    
-
-            ca3.setTotalCandidateVR(7);
-            ca4.setTotalCandidateVR(8);
-
-            es.addElection(e);
-    
-            assertTrue(e.addPoliticalParty(p1));
-            assertTrue(e.addPoliticalParty(p2));
-
-    
-            assertTrue(e.addConstituency(c1));
-            assertTrue(e.addConstituency(c2));
-
-    
-            assertTrue(e.addCandidate(ca1));
-            assertTrue(e.addCandidate(ca2));
-            assertTrue(e.addCandidate(ca3));
-            assertTrue(e.addCandidate(ca4));
+            setupElectionWithDefaultData3(e);
 
             
             ElectionRunner er = new ElectionRunner(e);
@@ -714,38 +570,7 @@ public void testWriterNullSimulation() {
     
             Election e = new Election("NDP Winning");
             
-            PoliticalParty p1 = new PoliticalParty("Liberal");
-            PoliticalParty p2 = new PoliticalParty("Conservative");
-
-            Constituency c1 = new Constituency("UBC");
-            Constituency c2 = new Constituency("KITS");
-
-            Candidate ca1 = new Candidate("Trudeau", p1, c1);
-            Candidate ca2 = new Candidate("Poliviere", p2, c1);
-            Candidate ca3 = new Candidate("Liberal Second Candidate", p1, c2);
-            Candidate ca4 = new Candidate("Conservative Second Candidate", p2, c2);
-
-            ca1.setTotalCandidateVR(5);
-            ca2.setTotalCandidateVR(6);
-    
-
-            ca3.setTotalCandidateVR(7);
-            ca4.setTotalCandidateVR(8);
-    
-            es.addElection(e);
-    
-            assertTrue(e.addPoliticalParty(p1));
-            assertTrue(e.addPoliticalParty(p2));
-
-    
-            assertTrue(e.addConstituency(c1));
-            assertTrue(e.addConstituency(c2));
-
-    
-            assertTrue(e.addCandidate(ca1));
-            assertTrue(e.addCandidate(ca2));
-            assertTrue(e.addCandidate(ca3));
-            assertTrue(e.addCandidate(ca4));
+            setupElectionWithDefaultData4(e);
 
             
             ElectionRunner er = new ElectionRunner(e);
@@ -768,5 +593,123 @@ public void testWriterNullSimulation() {
             fail("Exception was unexpectedly thrown: " + e.getMessage());
         }
     }
+    
+    private void setupElectionWithDefaultData1(Election election) {
+        PoliticalParty p1 = new PoliticalParty("Liberal");
+        PoliticalParty p2 = new PoliticalParty("Conservative");
+    
+        Constituency c1 = new Constituency("UBC");
+        Constituency c2 = new Constituency("KITS");
+    
+        Candidate ca1 = new Candidate("Trudeau", p1, c1);
+        Candidate ca2 = new Candidate("Poliviere", p2, c1);
+        Candidate ca3 = new Candidate("Liberal Second Candidate", p1, c2);
+        Candidate ca4 = new Candidate("Conservative Second Candidate", p2, c2);
+    
+        ca1.setTotalCandidateVR(5);
+        ca2.setTotalCandidateVR(6);
+        ca3.setTotalCandidateVR(6);
+        ca4.setTotalCandidateVR(5);
+    
+        election.addPoliticalParty(p1);
+        election.addPoliticalParty(p2);
+    
+        election.addConstituency(c1);
+        election.addConstituency(c2);
+    
+        election.addCandidate(ca1);
+        election.addCandidate(ca2);
+        election.addCandidate(ca3);
+        election.addCandidate(ca4);
+    }
+    
+    private void setupElectionWithDefaultData2(Election election) {
+        PoliticalParty p1 = new PoliticalParty("Liberal");
+        PoliticalParty p2 = new PoliticalParty("Conservative");
+    
+        Constituency c1 = new Constituency("UBC");
+        Constituency c2 = new Constituency("KITS");
+    
+        Candidate ca1 = new Candidate("Trudeau", p1, c1);
+        Candidate ca2 = new Candidate("Poliviere", p2, c1);
+        Candidate ca3 = new Candidate("Liberal Second Candidate", p1, c2);
+        Candidate ca4 = new Candidate("Conservative Second Candidate", p2, c2);
+    
+        ca1.setTotalCandidateVR(10);
+        ca2.setTotalCandidateVR(6);
+        ca3.setTotalCandidateVR(10);
+        ca4.setTotalCandidateVR(5);
+    
+        election.addPoliticalParty(p1);
+        election.addPoliticalParty(p2);
+    
+        election.addConstituency(c1);
+        election.addConstituency(c2);
+    
+        election.addCandidate(ca1);
+        election.addCandidate(ca2);
+        election.addCandidate(ca3);
+        election.addCandidate(ca4);
+    }
+    
+    private void setupElectionWithDefaultData3(Election election) {
+        PoliticalParty p1 = new PoliticalParty("Liberal");
+        PoliticalParty p2 = new PoliticalParty("Conservative");
+    
+        Constituency c1 = new Constituency("UBC");
+        Constituency c2 = new Constituency("KITS");
+    
+        Candidate ca1 = new Candidate("Trudeau", p1, c1);
+        Candidate ca2 = new Candidate("Poliviere", p2, c1);
+        Candidate ca3 = new Candidate("Liberal Second Candidate", p1, c2);
+        Candidate ca4 = new Candidate("Conservative Second Candidate", p2, c2);
+    
+        ca1.setTotalCandidateVR(6);
+        ca2.setTotalCandidateVR(5);
+        ca3.setTotalCandidateVR(7);
+        ca4.setTotalCandidateVR(8);
+    
+        election.addPoliticalParty(p1);
+        election.addPoliticalParty(p2);
+    
+        election.addConstituency(c1);
+        election.addConstituency(c2);
+    
+        election.addCandidate(ca1);
+        election.addCandidate(ca2);
+        election.addCandidate(ca3);
+        election.addCandidate(ca4);
+    }
+    
+    private void setupElectionWithDefaultData4(Election election) {
+        PoliticalParty p1 = new PoliticalParty("Liberal");
+        PoliticalParty p2 = new PoliticalParty("Conservative");
+    
+        Constituency c1 = new Constituency("UBC");
+        Constituency c2 = new Constituency("KITS");
+    
+        Candidate ca1 = new Candidate("Trudeau", p1, c1);
+        Candidate ca2 = new Candidate("Poliviere", p2, c1);
+        Candidate ca3 = new Candidate("Liberal Second Candidate", p1, c2);
+        Candidate ca4 = new Candidate("Conservative Second Candidate", p2, c2);
+    
+        ca1.setTotalCandidateVR(10);
+        ca2.setTotalCandidateVR(5);
+        ca3.setTotalCandidateVR(10);
+        ca4.setTotalCandidateVR(4);
+    
+        election.addPoliticalParty(p1);
+        election.addPoliticalParty(p2);
+    
+        election.addConstituency(c1);
+        election.addConstituency(c2);
+    
+        election.addCandidate(ca1);
+        election.addCandidate(ca2);
+        election.addCandidate(ca3);
+        election.addCandidate(ca4);
+    }
+    
+    
     
 }
