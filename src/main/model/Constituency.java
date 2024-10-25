@@ -3,9 +3,14 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.writeable;
+
 // Represents a constituency having a constituency name, the Winning Candidate (if there's a clear winner)
 // and listCandidates in the constituency.
-public class Constituency {
+public class Constituency implements writeable {
 
     private String constituencyName;                                // constitutency name
     private Candidate constituencyWinner;                           // constitutency winner
@@ -22,6 +27,12 @@ public class Constituency {
         this.listCandidates = new ArrayList<>();
         this.listConstituencyPoliticalPartys = new ArrayList<>();
     }
+
+//     public Constituency(String constituencyName) {
+//     this.constituencyName = constituencyName;
+//     // this.constituencyWinner = constituencyWinner;
+// }
+
     
     /*
      * REQUIRES: political party is initializes
@@ -64,7 +75,7 @@ public class Constituency {
     /*
      * REQUIRES: Candidate is initialized
      * EFFECTS: gets the candidates political party and passes it to method that checks if its already in constituency
-     *          if its not then it returns false, else it adds it to the list of constitutency political partys
+     *          if it is then it returns false, else it adds it to the list of constitutency political partys
      *          and returns true
      */
     public boolean addPoliticalPartyToConstituencyHelper(Candidate candidate) {
@@ -72,7 +83,7 @@ public class Constituency {
         if (checkPoliticalPartyInConstituency(politicalParty)) {
             return false;
         } else {
-            addTolistConstituencyPoliticalPartys(politicalParty);
+            listConstituencyPoliticalPartys.add(politicalParty);
             return true;
         }
     }
@@ -84,8 +95,10 @@ public class Constituency {
      */
     public void addCandidateToConstituency(Candidate candidate) {
         listCandidates.add(candidate);
-        listConstituencyPoliticalPartys.add(candidate.getCandidatePoliticalParty());
-        addPoliticalPartyToConstituencyHelper(candidate);
+        // if (!listCandidates.contains(candidate)) {
+        // }
+        // listConstituencyPoliticalPartys.add(candidate.getCandidatePoliticalParty());
+        // addPoliticalPartyToConstituencyHelper(candidate);
     }
 
     /*
@@ -107,7 +120,7 @@ public class Constituency {
     /*
      * REQUIRES: WinningCandidate
      * MODIFIES: this
-     * EFFECTS: calls method to add constituency to the winning political partys lise of constituencys won
+     * EFFECTS: calls method to add constituency to the winning political partys list of constituencys won
      */
     public void addConstituencyToWinningPolliticalPartyHelper(Candidate winningCandidate) {
         PoliticalParty winningParty = winningCandidate.getCandidatePoliticalParty();
@@ -143,4 +156,28 @@ public class Constituency {
         return false;
     }
 
+    /*
+    * EFFECTS: returns json object
+    */
+    @Override
+    public JSONObject toJson() {
+        // TODO: Implement method
+        return null;
+    }
+
+    /*
+    * EFFECTS: returns constituency candidates in this election as a JSON array
+    */
+    private JSONArray constituencyCandidatesToJson() {
+        // TODO: Implement method
+        return null;
+    }
+
+    /*
+    * EFFECTS: returns constituencies political partys in this election as a JSON array
+    */
+    private JSONArray constituencyPoliticalPartysToJson() {
+        // TODO: Implement method
+        return null;
+    }
 }
