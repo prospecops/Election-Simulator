@@ -5,6 +5,7 @@ public class ElectionRunner {
 
     private Election election;                                      // the election object
     private static final String ELECTION_TIE = "Tie";               // election tie
+    private static final String CONSTITUENCY_TIE = "All seat tied"; // election tie
     private static final String WINNER = "Winner";                  // tie in election
     private static final String PBOYCOTT = "Party Boycott";         // election is boycott by political partys
     private static final String VBOYCOTT = "Voter Boycott";         // election is boycott by voters
@@ -31,27 +32,61 @@ public class ElectionRunner {
      *          candidates the election winner and the total votes cast in the election
      */
     public void runElection() {
+        resetElectionState();
         calculateConstituencyWinningCandidate();
         calculatePoliticalPartyWinningCandidates();
-        calculateElectionWinner();
         calculateTotalVotesCast();
+        calculateElectionWinner();
     }
+
+    /*
+     * MODIFIES: this
+     * Effects: resets the candidates, political parties and constituencies to their state before runElection was called
+     */
+    public void resetElectionState() {
+        for (PoliticalParty party: election.getListPoliticalParties()) {
+            party.clearConstituencysWon();
+            party.setNumWinningCandidates(0);
+            party.setTotalPartyVR(0);
+        }
+    
+        for (Constituency constituency : election.getListConstituencies()) {
+            constituency.setConstituencyWinner(null);;
+        }
+
+        for (Candidate candidate: election.getListCandidates()) {
+            candidate.setElectionNotWinner();
+        }
+    
+        // election.setTotalElectionVR(0);
+    
+        election.setElectionStatus("Pending");
+        election.setWinningParty(null);
+    }
+
 
     /*
      * MODIFIES: this
      * EFFECTS: calculates the total votes cast and calls a setter method for the the election passing this value
      */
     public void calculateTotalVotesCast() {
+        for (PoliticalParty party : election.getListPoliticalParties()) {
+            party.setTotalPartyVR(0);
+        }
+        
         int totalVotes = 0;
         for (Candidate i: election.getListCandidates()) {
-            totalVotes += i.getTotalCandidateVR();
+            int candidateVotes = i.getTotalCandidateVR();
+            totalVotes += candidateVotes;
+            i.getCandidatePoliticalParty().increaseTotalPartyVR(candidateVotes);
         }
         election.setTotalElectionVR(totalVotes);
     } 
 
     /*
      * MODIFIES: this
-     * EFFECTS: calls setConstituencyWinnerHelper() on each constituency in list Constituencys
+     * EFFECTS: calls setConstituencyWinnerHelper() on each constituency in list Constituencys and clears lsit of 
+     * constituencys won first from list of political parts list of constituencies
      */
     public void calculateConstituencyWinningCandidate() {
         for (Constituency i: election.getListConstituencies()) {
@@ -77,6 +112,7 @@ public class ElectionRunner {
      */
     public void calculateElectionWinner() {
         PoliticalParty currWinner = politicalPartyWinnerChecker();
+    
         if (election.getListPoliticalParties().size() == 0) {
             election.setElectionStatus(PBOYCOTT);
         } else if (election.getListConstituencies().size() == 0) {
@@ -84,7 +120,11 @@ public class ElectionRunner {
         } else if (election.getListCandidates().size() == 0) {
             election.setElectionStatus(NOCANDIDATES);
         } else if (currWinner == null) {
-            election.setElectionStatus(VBOYCOTT);
+            if (election.getTotalElectionVR() > 0) {
+                election.setElectionStatus(CONSTITUENCY_TIE);
+            } else {
+                election.setElectionStatus(VBOYCOTT);
+            }
         } else if (electionTieChecker(currWinner)) {
             election.setElectionStatus(ELECTION_TIE);
         } else {
@@ -92,6 +132,7 @@ public class ElectionRunner {
             election.setElectionStatus(WINNER);
         }
     }
+    
 
     /*
      * EFFECTS: returns the first political party that won the most constituencys, otherwise null
