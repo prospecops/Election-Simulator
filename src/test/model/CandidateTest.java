@@ -1,17 +1,14 @@
 package model;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-
-
-
+import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 
 public class CandidateTest {
     private Candidate testCandidate1;
     private Candidate testCandidate2;
+    private Candidate testCandidate3;
 
     private PoliticalParty testPoliticalParty1;
     private PoliticalParty testPoliticalParty2;
@@ -25,6 +22,7 @@ public class CandidateTest {
     
         testCandidate1 = new Candidate("Paul Ratchford", testPoliticalParty1, testConstituency1);
         testCandidate2 = new Candidate("New Candidate", testPoliticalParty2, testConstituency1);
+        testCandidate3 = new Candidate("Singh", testPoliticalParty1, testConstituency1, 0, "Not Winner");
     }
 
     @Test
@@ -34,6 +32,12 @@ public class CandidateTest {
         assertEquals(testCandidate1.getTotalCandidateVR(), 0);
         assertEquals(testCandidate1.getCandidateWinningStatus(), "Not Winner");
         assertEquals(testCandidate1.getCandidateConstituency(), testConstituency1);
+
+        assertEquals(testCandidate3.getCandidateName(), "Singh");
+        assertEquals(testCandidate3.getCandidatePoliticalParty(), testPoliticalParty1);
+        assertEquals(testCandidate3.getTotalCandidateVR(), 0);
+        assertEquals(testCandidate3.getCandidateWinningStatus(), "Not Winner");
+        assertEquals(testCandidate3.getCandidateConstituency(), testConstituency1);
     }
 
     @Test
@@ -78,6 +82,8 @@ public class CandidateTest {
     void setElectionWinner() {
         testCandidate1.setElectionWinner();
         assertEquals(testCandidate1.getCandidateWinningStatus(), "Winner");
+        testCandidate1.setElectionNotWinner();
+        assertEquals(testCandidate1.getCandidateWinningStatus(), "Not Winner");
     }
 
 
