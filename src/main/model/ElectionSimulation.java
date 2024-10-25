@@ -110,16 +110,27 @@ public class ElectionSimulation implements writeable {
         electionSimulation = null;
     }
 
+    /*
+     * EFFECTS: puts the simulation name and calls method to put elections into json object. returns json object
+     */
     @Override
     public JSONObject toJson() {
-        // TODO: Implement method
-        return null;
+        JSONObject json = new JSONObject();
+        json.put("simulation name", simulationName);
+        json.put("election", electionsToJson());
+        return json;
     }
-    
+
+    /*
+     * EFFECTS: returns elections in this simulation as a JSON array
+     */
     private JSONArray electionsToJson() {
-        // TODO: Implement method
-        return null;
+        JSONArray jsonArray = new JSONArray();
+
+        for (Election election: listElections) {
+            jsonArray.put(election.toJson());
+        }
+        return jsonArray;
     }
-    
 
 }
