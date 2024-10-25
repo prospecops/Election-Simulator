@@ -6,11 +6,11 @@ import java.util.List;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-import persistence.writeable;
+import persistence.Writeable;
 
 // Represents a constituency having a constituency name, the Winning Candidate (if there's a clear winner)
 // and listCandidates in the constituency.
-public class Constituency implements writeable {
+public class Constituency implements Writeable {
 
     private String constituencyName;                                // constitutency name
     private Candidate constituencyWinner;                           // constitutency winner

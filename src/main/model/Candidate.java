@@ -2,11 +2,11 @@ package model;
 
 import org.json.JSONObject;
 
-import persistence.writeable;
+import persistence.Writeable;
 
 // Represents a candidate having a candidateName, political party affiliation,
 // total votes recevied by the candidate and their winning status and constituency.
-public class Candidate implements writeable {
+public class Candidate implements Writeable {
     private String candidateName;                                       // candidatename
     private PoliticalParty candidatePoliticalParty;                     // political party
     private int totalCandidateVR;                                       // candidates votes received
