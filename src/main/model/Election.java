@@ -397,38 +397,62 @@ public class Election implements writeable {
             + "Total votes Cast: " + Integer.toString(totalElectionVR) + "\n";
     }
 
-/*
- * EFFECTS: puts the election name, votes received, election status, constituencies, political partys
- *          candidates and winning political party. returns json object
- */
-@Override
-public JSONObject toJson() {
-    // TODO: Implement method
-    return null;
-}
+    /*
+     * EFFECTS: puts the election name, votes received, election status, constituencies, political partys
+     *          candidates and winning political party. returns json object
+     */
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("election name", electionName);
+        json.put("total election votes received", totalElectionVR);
+        json.put("election status", electionStatus);
+        json.put("constituencies", constituenciesToJson());
+        json.put("political partys", politicalPartysToJson());
+        json.put("candidates", candidatesToJson());
+        if (winningPoliticalParty != null) {
+            json.put("winning political party", winningPoliticalParty.getPoliticalPartyName());
+        } else {
+            json.put("winning political party", JSONObject.NULL);
+        }
+    
+        return json;
+    }
+    
 
-/*
- * EFFECTS: returns constituencies in this simulation as a JSON array
- */
-private JSONArray constituenciesToJson() {
-    // TODO: Implement method
-    return null;
-}
+    /*
+     * EFFECTS: returns constituencies in this simulation as a JSON array
+     */
+    private JSONArray constituenciesToJson() {
+        JSONArray jsonArray = new JSONArray();
 
-/*
- * EFFECTS: returns political partys in this simulation as a JSON array
- */
-private JSONArray politicalPartysToJson() {
-    // TODO: Implement method
-    return null;
-}
+        for (Constituency constituency: listConstituencies) {
+            jsonArray.put(constituency.toJson());
+        }
+        return jsonArray;
+    }
 
-/*
- * EFFECTS: returns candidates in this simulation as a JSON array
- */
-private JSONArray candidatesToJson() {
-    // TODO: Implement method
-    return null;
-}
+    /*
+     * EFFECTS: returns political partys in this simulation as a JSON array
+     */
+    private JSONArray politicalPartysToJson() {
+        JSONArray jsonArray = new JSONArray();
 
+        for (PoliticalParty politicalParty: listPoliticalParties) {
+            jsonArray.put(politicalParty.toJson());
+        }
+        return jsonArray;
+    }
+    
+    /*
+     * EFFECTS: returns candidates in this simulation as a JSON array
+     */
+    private JSONArray candidatesToJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (Candidate candidate: listElectionCandidates) {
+            jsonArray.put(candidate.toJson());
+        }
+        return jsonArray;
+    }
 }
