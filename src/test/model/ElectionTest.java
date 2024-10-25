@@ -1,15 +1,12 @@
 package model;
 
-import static org.junit.Assert.assertNull;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 
 public class ElectionTest {
     private Election testElection;
@@ -433,6 +430,34 @@ public class ElectionTest {
         assertEquals("There were no constituencys in the election, winner undetermined",
                 testElection.winningPartyGetter());
     }
+
+        @Test
+    void testConstituencyTieScenario() {
+        testElection.addPoliticalParty(testPoliticalParty1);
+        testElection.addPoliticalParty(testPoliticalParty2);
+
+        testElection.addConstituency(testConstituency1);
+        testElection.addConstituency(testConstituency2);
+
+        Candidate testCandidate4 = new Candidate("Second NDP Candidate", testPoliticalParty1, testConstituency2);
+
+        testElection.addCandidate(testCandidate1);
+        testElection.addCandidate(testCandidate2);
+        testElection.addCandidate(testCandidate3);
+        testElection.addCandidate(testCandidate4);
+
+        testCandidate1.setTotalCandidateVR(15);
+        testCandidate2.setTotalCandidateVR(20);
+        testCandidate4.setTotalCandidateVR(8);
+
+        testPoliticalParty1.addWinningConstituency(testConstituency1);
+        testPoliticalParty2.addWinningConstituency(testConstituency2);
+
+        testElection.setElectionStatus("All seat tied");
+
+        assertEquals("All constituencys were tied", testElection.winningPartyGetter());
+    }
+
     
     @Test
     void testWinningPartyGetterWinnerAndErrorCases() {
