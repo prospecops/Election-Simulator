@@ -1,10 +1,16 @@
 package model;
 
 import java.util.List;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.writeable;
+
 import java.util.ArrayList;
 
 // Represents all elections that have been generated for a simulation.
-public class ElectionSimulation {
+public class ElectionSimulation implements writeable {
     private List<Election> listElections;                   // list of all elections created
     private String simulationName;                          // the simulation name
     private static ElectionSimulation electionSimulation;   // instance of the simulation
@@ -13,7 +19,7 @@ public class ElectionSimulation {
      * REQUIRES: simulationName has non-zero length
      * EFFECTS: listElections is an empty list
      */
-    private ElectionSimulation(String simulationName) {
+    public ElectionSimulation(String simulationName) {
         this.simulationName = simulationName;
         listElections = new ArrayList<>();
     }
@@ -103,5 +109,17 @@ public class ElectionSimulation {
     public static void resetInstance() {
         electionSimulation = null;
     }
+
+    @Override
+    public JSONObject toJson() {
+        // TODO: Implement method
+        return null;
+    }
+    
+    private JSONArray electionsToJson() {
+        // TODO: Implement method
+        return null;
+    }
+    
 
 }
