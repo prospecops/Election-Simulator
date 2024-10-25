@@ -114,8 +114,8 @@ public class CandidateMenu {
     private void createAndAddCandidate(String candidateName, PoliticalParty selectedPoliticalParty,
                                        Constituency selectedConstituency, Integer votesReceived) {
         Candidate newCandidate = new Candidate(candidateName, selectedPoliticalParty, selectedConstituency);
-        addCandidateHelper(newCandidate);
         newCandidate.setTotalCandidateVR(votesReceived);
+        addCandidateHelper(newCandidate, selectedPoliticalParty, selectedConstituency);
     }
 
     /*
@@ -146,18 +146,20 @@ public class CandidateMenu {
      * MODIFIES: this
      * EFFECTS: adds candidate to election or informs if already added or party already present
      */
-    private void addCandidateHelper(Candidate newCandidate) {
-        if (newCandidate.checkPartyPresenseInConstituency()) {
-            System.out.println("Political party " + newCandidate.getCandidatePoliticalParty()
-                    .getPoliticalPartyName() + " already has candidate in constituency");
-        } else if (currElection.addCandidate(newCandidate)) {
-            System.out.println("You have created candidate " + newCandidate.getCandidateName());
-        } else {
+    private void addCandidateHelper(Candidate newCandidate, PoliticalParty candidatePoliticalParty, Constituency candidateConstituency) {
+        if (candidateConstituency.checkPoliticalPartyInConstituency(candidatePoliticalParty)) {
+            System.out.println("Political party " + newCandidate.getCandidatePoliticalParty().getPoliticalPartyName()
+                    + " already has candidate in constituency");
+        } else if (currElection.checkCandidateSimilarNameExists(newCandidate)) {
             System.out.println("The candidate " + newCandidate.getCandidateName()
                     + " already exists in " + currElection.getElectionName());
+        } else {currElection.addCandidate(newCandidate);
+             {
+            System.out.println("You have created candidate " + newCandidate.getCandidateName());
         }
 
         System.out.println(currElection.getListCandidateNames());
+    }
     }
 
     /*
