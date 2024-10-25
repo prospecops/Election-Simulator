@@ -28,11 +28,6 @@ public class Constituency implements writeable {
         this.listConstituencyPoliticalPartys = new ArrayList<>();
     }
 
-//     public Constituency(String constituencyName) {
-//     this.constituencyName = constituencyName;
-//     // this.constituencyWinner = constituencyWinner;
-// }
-
     
     /*
      * REQUIRES: political party is initializes
@@ -95,10 +90,6 @@ public class Constituency implements writeable {
      */
     public void addCandidateToConstituency(Candidate candidate) {
         listCandidates.add(candidate);
-        // if (!listCandidates.contains(candidate)) {
-        // }
-        // listConstituencyPoliticalPartys.add(candidate.getCandidatePoliticalParty());
-        // addPoliticalPartyToConstituencyHelper(candidate);
     }
 
     /*
@@ -157,27 +148,45 @@ public class Constituency implements writeable {
     }
 
     /*
-    * EFFECTS: returns json object
-    */
+     * EFFECTS: puts constituency name, candidates, political partys and winner. returns json object
+     */
     @Override
     public JSONObject toJson() {
-        // TODO: Implement method
-        return null;
+        JSONObject json = new JSONObject();
+        json.put("constituency name", constituencyName);
+        json.put("constituency candidates", constituencyCandidatesToJson());
+        json.put("constituency political partys", constituencyPoliticalPartysToJson());
+        if (constituencyWinner != null) {
+            json.put("constituency winner", constituencyWinner.getCandidateName());
+        } else {
+            json.put("constituency winner", JSONObject.NULL);
+        }
+        return json;
     }
 
+
     /*
-    * EFFECTS: returns constituency candidates in this election as a JSON array
-    */
+     * EFFECTS: returns constituency candidates in this election as a  JSON array
+     */
     private JSONArray constituencyCandidatesToJson() {
-        // TODO: Implement method
-        return null;
+        JSONArray jsonArray = new JSONArray();
+
+        for (Candidate constituencyCandidate: listCandidates) {
+            jsonArray.put(constituencyCandidate.getCandidateName());
+        }
+        return jsonArray;
     }
 
     /*
-    * EFFECTS: returns constituencies political partys in this election as a JSON array
-    */
+     * EFFECTS: returns constituencies political partys in this election as a JSON array
+     */
     private JSONArray constituencyPoliticalPartysToJson() {
-        // TODO: Implement method
-        return null;
+        JSONArray jsonArray = new JSONArray();
+
+        for (PoliticalParty constituencyPoliticalParty: listConstituencyPoliticalPartys) {
+            jsonArray.put(constituencyPoliticalParty.getPoliticalPartyName());
+        }
+        return jsonArray;
     }
+
 }
