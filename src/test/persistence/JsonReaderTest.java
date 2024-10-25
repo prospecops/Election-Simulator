@@ -145,11 +145,8 @@ public class JsonReaderTest extends JsonTest {
             PoliticalParty p2 = new PoliticalParty("Conservative");
             
             Constituency c1 = new Constituency("UBC");
-            Candidate ca1 = new Candidate("Trudeau", p1, c1);
-            Candidate ca2 = new Candidate("Poliviere", p2, c1);
-            
-            ca1.setTotalCandidateVR(5);
-            ca2.setTotalCandidateVR(5);
+            Candidate ca1 = new Candidate("Trudeau", p1, c1, 5, "Not Winner");
+            Candidate ca2 = new Candidate("Poliviere", p2, c1, 5, "Not Winner");
             
             e.addPoliticalParty(p1);
             e.addPoliticalParty(p2);
@@ -184,11 +181,8 @@ public class JsonReaderTest extends JsonTest {
             PoliticalParty p2 = new PoliticalParty("Conservative");
             
             Constituency c1 = new Constituency("UBC");
-            Candidate ca1 = new Candidate("Trudeau", p1, c1);
-            Candidate ca2 = new Candidate("Poliviere", p2, c1);
-            
-            ca1.setTotalCandidateVR(6);
-            ca2.setTotalCandidateVR(5);
+            Candidate ca1 = new Candidate("Trudeau", p1, c1, 6, "Winner");
+            Candidate ca2 = new Candidate("Poliviere", p2, c1, 5, "Not Winner");
             
             e.addPoliticalParty(p1);
             e.addPoliticalParty(p2);
@@ -198,7 +192,6 @@ public class JsonReaderTest extends JsonTest {
             e.addCandidate(ca1);
             e.addCandidate(ca2);
             
-            e.setWinningParty(p1);
             es.addElection(e);
             
             ElectionRunner er = new ElectionRunner(e);
