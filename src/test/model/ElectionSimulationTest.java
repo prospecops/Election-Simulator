@@ -1,9 +1,8 @@
 package model;
 
+import static org.junit.jupiter.api.Assertions.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import static org.junit.jupiter.api.Assertions.*;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -30,8 +29,6 @@ public class ElectionSimulationTest {
 
     @Test
     public void testConstructor() {
-        // testElectionSimulation = ElectionSimulation.getInstance("Liberal Party Simulation");
-
         assertEquals(testElectionSimulation.getSimulationName(), "Liberal Party Simulation");
         assertEquals(testElectionSimulation.getListElections(), testElectionsList);
     }
@@ -118,7 +115,8 @@ public class ElectionSimulationTest {
 
 
         // create new instance of simulation, original instance of simualtion name field is unchanged
-        ElectionSimulation testElectionSimulation2 = ElectionSimulation.getInstance("Conservative Party Simulation");
+        ElectionSimulation testElectionSimulation2 = 
+                ElectionSimulation.getInstance("Conservative Party Simulation");
         assertEquals(ElectionSimulation.getSimulationInstance(), ElectionSimulation.getSimulationInstance());
         assertNotEquals(testElectionSimulation, testElectionSimulation2);
         assertEquals(testElectionSimulation.getSimulationName(), "Liberal Party Simulation");
