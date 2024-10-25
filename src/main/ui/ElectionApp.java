@@ -8,9 +8,9 @@ import java.util.Scanner;
 // represents the main application for the MapleVotes election simulator
 // source - code structure to scan user input and display menus attributed to TellerExample provided with phase1.
 public class ElectionApp {
-    private Election currElection;                     // the current election being worked on
-    private Scanner input;                             // user input scanner
-    private ElectionSimulationMenu electionSimulationMenu; // handles menu for election simulation
+    private Election currElection;                              // the current election being worked on
+    private Scanner input;                                      // user input scanner
+    private ElectionSimulationMenu electionSimulationMenu;      // handles menu for election simulation
     
     /*
     * EFFECTS: creates a new election app and runs the election simulation
@@ -91,50 +91,58 @@ public class ElectionApp {
         }
     }
 
+
     /*
-     * EFFECTS: handles the election configuration menu menu and processes user input
-     */
-/*
- * EFFECTS: handles the election simulation menu and processes user input
- */
-private void mainMenu() {
-    boolean keepGoing = true;
+    * EFFECTS: handles the election simulation menu and processes user input
+    */
+    private void mainMenu() {
+        boolean keepGoing = true;
 
-    while (keepGoing) {
-        displayMainMenuOptions();
+        while (keepGoing) {
+            displayMainMenuOptions();
 
-        System.out.print("\n\u001B[36mEnter your choice:\u001B[0m ");
-        String userInput = input.nextLine().toLowerCase().trim();
+            System.out.print("\n\u001B[36mEnter your choice:\u001B[0m ");
+            String userInput = input.nextLine().toLowerCase().trim();
 
-        System.out.println("\n\u001B[32m═══════════════════════════════════════════════════\u001B[0m");
+            System.out.println("\n\u001B[32m═══════════════════════════════════════════════════\u001B[0m");
 
-        if (userInput.equalsIgnoreCase("6")) {
-            keepGoing = false;
-        } else {
-            processElectionSimulationMenuInput(userInput);
+            if (userInput.equalsIgnoreCase("6")) {
+                keepGoing = false;
+            } else {
+                processElectionSimulationMenuInput(userInput);
+            }
         }
     }
-}
 
 
-/*
- * EFFECTS: displays the election simulation menu options in two columns
- */
-private void displayMainMenuOptions() {
-    System.out.println("\n\u001B[34m╔════════════════════════════════════════════════╗");
-    System.out.println("║            \u001B[1mMAIN MENU\u001B[0m\u001B[34m                     ║");
-    System.out.println("╚════════════════════════════════════════════════╝\u001B[0m");
+    /*
+    * EFFECTS: displays the election simulation menu options in two columns
+    */
+    private void displayMainMenuOptions() {
+        System.out.println("\n\u001B[34m╔════════════════════════════════════════════════╗");
+        System.out.println("║                \u001B[1mMAIN MENU\u001B[0m\u001B[34m                       ║");
+        System.out.println("╚════════════════════════════════════════════════╝\u001B[0m");
 
-    System.out.println("\nPlease select from the following options:");
+        System.out.println("\nPlease select from the following options:");
 
-    // Use two-column formatting for better alignment
-    System.out.printf("  \u001B[33m[0]\u001B[0m -> Create and add a new election     \u001B[33m[4]\u001B[0m -> Save the simulation\n");
-    System.out.printf("  \u001B[33m[1]\u001B[0m -> List all elections                \u001B[33m[5]\u001B[0m -> Load the simulation from file\n");
-    System.out.printf("  \u001B[33m[2]\u001B[0m -> Remove an election                \u001B[33m[6]\u001B[0m -> Go back to Election Simulation Menu\n");
-    System.out.printf("  \u001B[33m[3]\u001B[0m -> Configure an election\n");
+        // Use two-column formatting for better alignment
+        System.out.printf(
+                "  \u001B[33m[0]\u001B[0m -> Create and add a new election     "
+                + "\u001B[33m[4]\u001B[0m -> Save the simulation\n"
+        );
+        System.out.printf(
+                "  \u001B[33m[1]\u001B[0m -> List all elections                "
+                + "\u001B[33m[5]\u001B[0m -> Load the simulation from file\n"
+        );
+        System.out.printf(
+                "  \u001B[33m[2]\u001B[0m -> Remove an election                "
+                + "\u001B[33m[6]\u001B[0m -> Go back to Election Simulation Menu\n"
+        );
+        System.out.printf("  \u001B[33m[3]\u001B[0m -> Configure an election\n");
 
-    System.out.println("\n\u001B[32m═══════════════════════════════════════════════════\u001B[0m");
-}
+        System.out.println("\n\u001B[32m═══════════════════════════════════════════════════\u001B[0m");
+    }
+
 
     
 
@@ -152,7 +160,7 @@ private void displayMainMenuOptions() {
             electionSimulationMenu.removeElection();
         } else if (userInput.equals("4")) {
             electionSimulationMenu.saveElectionSimulation();
-        }else if (userInput.equals("5")) {
+        } else if (userInput.equals("5")) {
             electionSimulationMenu.loadElectionSimulation();
         } else {
             System.out.println("Selection not valid...");
@@ -193,19 +201,24 @@ private void displayMainMenuOptions() {
     * EFFECTS: displays configuration options for the selected election with a header and subheader
     */
     private void configureElectionMenuOptions() {
-        // Header
         System.out.println("\n\u001B[34m╔════════════════════════════════════════════════╗");
-        System.out.println("║            \u001B[1mELECTION CONFIGURATION MENU\u001B[0m\u001B[34m            ║");
+        System.out.println("║            \u001B[1mELECTION CONFIGURATION MENU\u001B[0m\u001B[34m         ║");
         System.out.println("╚════════════════════════════════════════════════╝\u001B[0m");
-        
-        // Subheader with the name of the election
+
         System.out.printf("\n\u001B[36mCurrent Election: %s\u001B[0m\n", currElection.getElectionName());
-        
-        // Two-column layout with aligned options
-        System.out.printf("  \u001B[33m[c]\u001B[0m  -> Configure Constituencies    \u001B[33m[ca]\u001B[0m -> Configure Candidates\n");
-        System.out.printf("  \u001B[33m[p]\u001B[0m  -> Configure Political Parties \u001B[33m[r]\u001B[0m  -> Run Election\n");
+
+        System.out.printf(
+                "  \u001B[33m[c]\u001B[0m  -> Configure Constituencies    " 
+                + "\u001B[33m[ca]\u001B[0m -> Configure Candidates\n"
+        );
+        System.out.printf(
+                "  \u001B[33m[p]\u001B[0m  -> Configure Political Parties " 
+                + "\u001B[33m[r]\u001B[0m  -> Run Election\n"
+        );
+
         System.out.println("  \u001B[33m[b]\u001B[0m  -> Go back to the previous menu");
     }
+
 
 
 

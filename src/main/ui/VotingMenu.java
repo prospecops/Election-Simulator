@@ -26,7 +26,7 @@ public class VotingMenu {
 
         while (keepGoing) {
             System.out.println("\nPlease enter the amount of votes to add to candidate ");
-            System.out.println("\tb -> go back to the previous menu");
+            System.out.println("  \u001B[33m[b]\u001B[0m -> Go back to the previous menu");
 
             String userInput = input.nextLine().trim();
 
