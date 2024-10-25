@@ -118,7 +118,12 @@ public class Candidate implements writeable {
      */
     @Override
     public JSONObject toJson() {
-        // TODO: Implement method
-        return null;
+        JSONObject json = new JSONObject();
+        json.put("candidate name", candidateName);
+        json.put("constituency", candidateConstituency.getConstituencieName()); 
+        json.put("political party", candidatePoliticalParty.getPoliticalPartyName());
+        json.put("total candidate votes received", totalCandidateVR);
+        json.put("winning status", winningStatus);
+        return json;
     }
 }
