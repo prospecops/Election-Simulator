@@ -17,7 +17,6 @@ public class ElectionRunnerTest {
     private Candidate testCandidate2;
     private Candidate testCandidate3;
     private Candidate testCandidate4;
-    private Candidate testCandidate5;
 
 
 
@@ -41,7 +40,6 @@ public class ElectionRunnerTest {
         testCandidate2 = new Candidate("Pierre Poilievre", testPoliticalParty2, testConstituency2);
         testCandidate3 = new Candidate("Jagmeet Singh", testPoliticalParty3, testConstituency3);
         testCandidate4 = new Candidate("Extra lIberal", testPoliticalParty1, testConstituency2);
-        testCandidate5 = new Candidate("Extra Conservative", testPoliticalParty2, testConstituency1);
 
 
         testElection.addPoliticalParty(testPoliticalParty1);
@@ -56,9 +54,6 @@ public class ElectionRunnerTest {
         testElection.addCandidate(testCandidate2);
         testElection.addCandidate(testCandidate3);
         testElection.addCandidate(testCandidate4);
-        testElection.addCandidate(testCandidate5);
-
-
 
         electionRunner = new ElectionRunner(testElection);
     }
@@ -287,12 +282,15 @@ public class ElectionRunnerTest {
     
     @Test
     void testElectionTieCheckerWithTieMultipleConstituencies() {
+        Candidate testCandidate5 = new Candidate("Extra Conservative", testPoliticalParty2, testConstituency1);
+        testElection.addCandidate(testCandidate5);
+
         testCandidate1.setTotalCandidateVR(200); 
         testCandidate2.setTotalCandidateVR(200); 
         testCandidate4.setTotalCandidateVR(200);
         testCandidate5.setTotalCandidateVR(200);
 
         electionRunner.runElection();
-        assertEquals ("All seat tied", electionRunner.getElection().getElectionStatus());
+        assertEquals("All seat tied", electionRunner.getElection().getElectionStatus());
     }
 }

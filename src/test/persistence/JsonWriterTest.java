@@ -475,6 +475,8 @@ public class JsonWriterTest extends JsonTest {
     
             Election e = new Election("NDP Winning");
             
+            es.addElection(e);
+
             setupElectionWithDefaultData1(e);
             
             ElectionRunner er = new ElectionRunner(e);
@@ -506,8 +508,9 @@ public class JsonWriterTest extends JsonTest {
     
             Election e = new Election("NDP Winning");
 
-            setupElectionWithDefaultData2(e);
+            es.addElection(e);
 
+            setupElectionWithDefaultData2(e);
             
             ElectionRunner er = new ElectionRunner(e);
             er.runElection();
@@ -538,8 +541,9 @@ public class JsonWriterTest extends JsonTest {
     
             Election e = new Election("NDP Winning");
             
-            setupElectionWithDefaultData3(e);
+            es.addElection(e);
 
+            setupElectionWithDefaultData3(e);
             
             ElectionRunner er = new ElectionRunner(e);
             er.runElection();
@@ -570,8 +574,9 @@ public class JsonWriterTest extends JsonTest {
     
             Election e = new Election("NDP Winning");
             
-            setupElectionWithDefaultData4(e);
+            es.addElection(e);
 
+            setupElectionWithDefaultData4(e);
             
             ElectionRunner er = new ElectionRunner(e);
             er.runElection();
@@ -709,7 +714,5 @@ public class JsonWriterTest extends JsonTest {
         election.addCandidate(ca3);
         election.addCandidate(ca4);
     }
-    
-    
     
 }
