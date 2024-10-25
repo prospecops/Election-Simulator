@@ -1,6 +1,6 @@
 package persistence;
-import org.json.JSONObject;
 
+import org.json.JSONObject;
 import model.ElectionSimulation;
 import java.io.*;
 
@@ -12,7 +12,7 @@ public class JsonWriter {
     private PrintWriter writer;
     private String destination;
 
-    public JsonWriter(String destination){
+    public JsonWriter(String destination) {
         this.destination = destination;
     }
 
