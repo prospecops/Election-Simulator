@@ -1,0 +1,29 @@
+{
+    "election": [{
+        "election status": "Voter Boycott",
+        "candidates": [{
+            "constituency": "UBC",
+            "winning status": "Not Winner",
+            "total candidate votes received": 0,
+            "political party": "Liberal",
+            "candidate name": "Trudeau"
+        }],
+        "constituencies": [{
+            "constituency candidates": ["Trudeau"],
+            "constituency name": "UBC",
+            "constituency winner": null,
+            "constituency political partys": ["Liberal"]
+        }],
+        "election name": "NDP Winning",
+        "political partys": [{
+            "political party name": "Liberal",
+            "party constituencies won": [],
+            "number winning candidates": 0,
+            "total party votes received": 0,
+            "party candidates": ["Trudeau"]
+        }],
+        "winning political party": null,
+        "total election votes received": 0
+    }],
+    "simulation name": "Canada 2025"
+}

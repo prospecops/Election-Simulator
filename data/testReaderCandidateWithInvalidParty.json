@@ -1,0 +1,23 @@
+{
+    "election": [{
+        "election status": "Pending",
+        "candidates": [{
+            "candidate name": "Trudeau",
+            "political party": "Nonexistent Party",
+            "constituency": "UBC",
+            "total candidate votes received": 10,
+            "winning status": "Not Winner"
+        }],
+        "constituencies": [{
+            "constituency candidates": ["Trudeau"],
+            "constituency name": "UBC",
+            "constituency winner": null,
+            "constituency political partys": []
+        }],
+        "election name": "NDP Winning",
+        "political partys": [],
+        "winning political party": null,
+        "total election votes received": 10
+    }],
+    "simulation name": "Canada 2025"
+}

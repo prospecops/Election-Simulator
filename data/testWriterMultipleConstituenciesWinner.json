@@ -1,0 +1,90 @@
+{
+    "election": [{
+        "election status": "Winner",
+        "candidates": [
+            {
+                "constituency": "UBC",
+                "winning status": "Winner",
+                "total candidate votes received": 10,
+                "political party": "Liberal",
+                "candidate name": "Trudeau"
+            },
+            {
+                "constituency": "UBC",
+                "winning status": "Not Winner",
+                "total candidate votes received": 5,
+                "political party": "Conservative",
+                "candidate name": "Poliviere"
+            },
+            {
+                "constituency": "KITS",
+                "winning status": "Winner",
+                "total candidate votes received": 10,
+                "political party": "Liberal",
+                "candidate name": "Liberal Second Candidate"
+            },
+            {
+                "constituency": "KITS",
+                "winning status": "Not Winner",
+                "total candidate votes received": 4,
+                "political party": "Conservative",
+                "candidate name": "Conservative Second Candidate"
+            }
+        ],
+        "constituencies": [
+            {
+                "constituency candidates": [
+                    "Trudeau",
+                    "Poliviere"
+                ],
+                "constituency name": "UBC",
+                "constituency winner": "Trudeau",
+                "constituency political partys": [
+                    "Liberal",
+                    "Conservative"
+                ]
+            },
+            {
+                "constituency candidates": [
+                    "Liberal Second Candidate",
+                    "Conservative Second Candidate"
+                ],
+                "constituency name": "KITS",
+                "constituency winner": "Liberal Second Candidate",
+                "constituency political partys": [
+                    "Liberal",
+                    "Conservative"
+                ]
+            }
+        ],
+        "election name": "NDP Winning",
+        "political partys": [
+            {
+                "political party name": "Liberal",
+                "party constituencies won": [
+                    "UBC",
+                    "KITS"
+                ],
+                "number winning candidates": 2,
+                "total party votes received": 20,
+                "party candidates": [
+                    "Trudeau",
+                    "Liberal Second Candidate"
+                ]
+            },
+            {
+                "political party name": "Conservative",
+                "party constituencies won": [],
+                "number winning candidates": 0,
+                "total party votes received": 9,
+                "party candidates": [
+                    "Poliviere",
+                    "Conservative Second Candidate"
+                ]
+            }
+        ],
+        "winning political party": "Liberal",
+        "total election votes received": 29
+    }],
+    "simulation name": "Canada 2025"
+}

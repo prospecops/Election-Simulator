@@ -1,0 +1,47 @@
+{
+    "election": [{
+        "election status": "Winner",
+        "candidates": [
+            {
+                "constituency": "UBC",
+                "winning status": "Winner",
+                "total candidate votes received": 6,
+                "political party": "Liberal",
+                "candidate name": "Trudeau"
+            },
+            {
+                "constituency": "UBC",
+                "winning status": "Not Winner",
+                "total candidate votes received": 5,
+                "political party": "Conservative",
+                "candidate name": "Poliviere"
+            }
+        ],
+        "constituencies": [{
+            "constituency candidates": ["Trudeau", "Poliviere"],
+            "constituency name": "UBC",
+            "constituency winner": "Trudeau",
+            "constituency political partys": ["Liberal", "Conservative"]
+        }],
+        "election name": "NDP Winning",
+        "political partys": [
+            {
+                "political party name": "Liberal",
+                "party constituencies won": ["UBC"],
+                "number winning candidates": 1,
+                "total party votes received": 6,
+                "party candidates": ["Trudeau"]
+            },
+            {
+                "political party name": "Conservative",
+                "party constituencies won": [],
+                "number winning candidates": 0,
+                "total party votes received": 5,
+                "party candidates": ["Poliviere"]
+            }
+        ],
+        "winning political party": "Liberal",
+        "total election votes received": 11
+    }],
+    "simulation name": "Canada 2025"
+}

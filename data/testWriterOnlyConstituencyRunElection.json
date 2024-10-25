@@ -1,0 +1,17 @@
+{
+    "election": [{
+        "election status": "Party Boycott",
+        "candidates": [],
+        "constituencies": [{
+            "constituency candidates": [],
+            "constituency name": "UBC",
+            "constituency winner": null,
+            "constituency political partys": []
+        }],
+        "election name": "NDP Winning",
+        "political partys": [],
+        "winning political party": null,
+        "total election votes received": 0
+    }],
+    "simulation name": "Canada 2025"
+}

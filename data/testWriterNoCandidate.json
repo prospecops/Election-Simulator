@@ -1,0 +1,23 @@
+{
+    "election": [{
+        "election status": "Pending",
+        "candidates": [],
+        "constituencies": [{
+            "constituency candidates": [],
+            "constituency name": "UBC",
+            "constituency winner": null,
+            "constituency political partys": []
+        }],
+        "election name": "NDP Winning",
+        "political partys": [{
+            "political party name": "Liberal",
+            "party constituencies won": [],
+            "number winning candidates": 0,
+            "total party votes received": 0,
+            "party candidates": []
+        }],
+        "winning political party": null,
+        "total election votes received": 0
+    }],
+    "simulation name": "Canada 2025"
+}
