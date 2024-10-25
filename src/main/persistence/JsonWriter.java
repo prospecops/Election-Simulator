@@ -5,14 +5,15 @@ import model.ElectionSimulation;
 import java.io.*;
 
 // Represents a writer that writes a JSON representation of election simulation to file
-// source - code structure to save to json file attributed to workroom example provided with phase2.
+// Referenced from the JsonSerialization Demo
+// https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo
 public class JsonWriter {
     private static final int TAB = 4;
     private PrintWriter writer;
     private String destination;
 
-    public JsonWriter(String destination) {
-        // TODO: Implement method
+    public JsonWriter(String destination){
+        this.destination = destination;
     }
 
     /*
@@ -20,7 +21,7 @@ public class JsonWriter {
      * EFFECTS: opens writer, will throw a file not found exception if destination file cannot be opened for writing
      */
     public void open() throws FileNotFoundException {
-        // TODO: Implement method
+        writer = new PrintWriter(new File(destination));
     }
 
     /*
@@ -28,7 +29,11 @@ public class JsonWriter {
      * EFFECTS: writes a json representation of election simulation to file
      */
     public void write(ElectionSimulation electionSimulation) {
-        // TODO: Implement method
+        if (electionSimulation == null) {
+            throw new IllegalArgumentException("ElectionSimulation instance is null.");
+        }
+        JSONObject json = electionSimulation.toJson();
+        savetoFile(json.toString(TAB));
     }
 
     /*
@@ -36,14 +41,14 @@ public class JsonWriter {
      * EFFECTS: closes writer
      */
     public void close() {
-        // TODO: Implement method
+        writer.close();
     }
 
     /*
      * MODIFIES: this
-     * EFFECTS: writes string to json file
+     * EFFECTS: wites string to json file
      */
     private void savetoFile(String json) {
-        // TODO: Implement method
+        writer.print(json);
     }
 }
