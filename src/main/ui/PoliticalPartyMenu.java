@@ -20,21 +20,24 @@ public class PoliticalPartyMenu {
     }
 
     /*
-     * EFFECTS: displays the "Configure Political Parties Menu" options and processes user input
-     */
+    * EFFECTS: displays the "Configure Political Parties Menu" options and processes user input
+    */
     public void displayConfigurePoliticalPartiesMenu() {
         boolean keepGoing = true;
 
+        
         while (keepGoing) {
-            System.out.println("\nConfigure Political Parties Menu, Please select from the following options:");
-            System.out.println("\ta -> add a political party");
-            System.out.println("\tv -> view the political parties");
-            System.out.println("\tb -> go back to the previous menu");
+            System.out.println("\n\u001B[34m╔════════════════════════════════════════════════╗");
+            System.out.println("║      \u001B[1mCONFIGURE POLITICAL PARTIES MENU\u001B[0m\u001B[34m          ║");
+            System.out.println("╚════════════════════════════════════════════════╝\u001B[0m");
+            System.out.println("\nPlease select from the following options:");
+            System.out.println("  \u001B[33m[a]\u001B[0m -> Add a political party");
+            System.out.println("  \u001B[33m[v]\u001B[0m -> View the political parties");
+            System.out.println("  \u001B[33m[b]\u001B[0m -> Go back to the previous menu");
 
             String userInput = input.nextLine().toLowerCase().trim();
-
             if (userInput.equals("b")) {
-                keepGoing = false; 
+                keepGoing = false;
             } else {
                 processMenuInput(userInput);
             }
@@ -64,7 +67,8 @@ public class PoliticalPartyMenu {
         while (keepGoing) {
             System.out.println("\nEnter the name of the Political Party you would like to create for election " 
                     + currElection.getElectionName());
-            System.out.println("\tb -> go back to the election menu");
+            System.out.println("  \u001B[33m[b]\u001B[0m -> Go back to the previous menu");
+
             String userInput = input.nextLine().trim();
 
             if (userInput.equalsIgnoreCase("b")) {
@@ -103,9 +107,10 @@ public class PoliticalPartyMenu {
         String userInput;
 
         while (keepGoing) {
-            System.out.println("\tb -> go back to the election menu");
-            System.out.println("\tEnter the number corresponding to the Political Party for this candidate " 
+            System.out.println("\nEnter the number corresponding to the Political Party for this candidate " 
                     + currElection.getElectionName());
+            System.out.println("  \u001B[33m[b]\u001B[0m -> Go back to the previous menu");
+
             System.out.println(currElection.getListPoliticalPartyNames());
 
             userInput = input.nextLine().trim();

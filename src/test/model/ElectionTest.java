@@ -431,7 +431,7 @@ public class ElectionTest {
                 testElection.winningPartyGetter());
     }
 
-        @Test
+    @Test
     void testConstituencyTieScenario() {
         testElection.addPoliticalParty(testPoliticalParty1);
         testElection.addPoliticalParty(testPoliticalParty2);
