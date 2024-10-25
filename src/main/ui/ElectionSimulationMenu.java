@@ -119,7 +119,7 @@ public class ElectionSimulationMenu {
     /*
      * EFFECTS: Saves the workroom to file
      */
-    public void saveElectionSimulation(){
+    public void saveElectionSimulation() {
         try {
             jsonWriter.open();
             jsonWriter.write(electionSimulation);

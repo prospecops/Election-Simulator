@@ -21,27 +21,31 @@ public class CandidateMenu {
     }
 
     /*
-     * EFFECTS: displays the "Configure Candidates Menu" options and processes user input
-     */
+    * EFFECTS: displays the "Configure Candidates Menu" options and processes user input
+    */
     public void displayConfigureCandidatesMenu() {
         boolean keepGoing = true;
 
+        
         while (keepGoing) {
-            System.out.println("\nConfigure Candidates Menu, Please select from the following options:");
-            System.out.println("\ta -> add a candidate");
-            System.out.println("\tv -> view the candidates");
-            System.out.println("\ti -> view the candidates info");
-            System.out.println("\tb -> go back to the configure elections menu");
+            System.out.println("\n\u001B[34m╔════════════════════════════════════════════════╗");
+            System.out.println("║         \u001B[1mCONFIGURE CANDIDATES MENU\u001B[0m\u001B[34m               ║");
+            System.out.println("╚════════════════════════════════════════════════╝\u001B[0m");
+            System.out.println("\nPlease select from the following options:");
+            System.out.println("  \u001B[33m[a]\u001B[0m -> Add a candidate");
+            System.out.println("  \u001B[33m[v]\u001B[0m -> View the candidates");
+            System.out.println("  \u001B[33m[i]\u001B[0m -> View the candidates info");
+            System.out.println("  \u001B[33m[b]\u001B[0m -> Go back to the configure elections menu");
 
             String userInput = input.nextLine().toLowerCase().trim();
-
             if (userInput.equals("b")) {
-                keepGoing = false; // exit the menu
+                keepGoing = false;
             } else {
                 processMenuInput(userInput);
             }
         }
     }
+
 
     /*
      * EFFECTS: processes user input and calls appropriate method prints invalid selection if needed
@@ -96,9 +100,10 @@ public class CandidateMenu {
      * EFFECTS: gets candidate name from user input or returns null if user chooses to go back
      */
     private String getCandidateName() {
-        System.out.println("\tb -> go back to the election menu");
-        System.out.println("\tEnter the name of the candidate you would like to create for election "
+        System.out.println("\nEnter the name of the candidate you would like to create for election "
                 + currElection.getElectionName());
+        System.out.println("  \u001B[33m[b]\u001B[0m -> Go back to the previous menu");
+
         String candidateName = input.nextLine().trim();
 
         if (candidateName.equalsIgnoreCase("b")) {
@@ -146,20 +151,18 @@ public class CandidateMenu {
      * MODIFIES: this
      * EFFECTS: adds candidate to election or informs if already added or party already present
      */
-    private void addCandidateHelper(Candidate newCandidate, PoliticalParty candidatePoliticalParty, Constituency candidateConstituency) {
+    private void addCandidateHelper(Candidate newCandidate, PoliticalParty candidatePoliticalParty,
+            Constituency candidateConstituency) {
         if (candidateConstituency.checkPoliticalPartyInConstituency(candidatePoliticalParty)) {
             System.out.println("Political party " + newCandidate.getCandidatePoliticalParty().getPoliticalPartyName()
                     + " already has candidate in constituency");
         } else if (currElection.checkCandidateSimilarNameExists(newCandidate)) {
             System.out.println("The candidate " + newCandidate.getCandidateName()
                     + " already exists in " + currElection.getElectionName());
-        } else {currElection.addCandidate(newCandidate);
-             {
-            System.out.println("You have created candidate " + newCandidate.getCandidateName());
+        } else {
+            currElection.addCandidate(newCandidate);
+            System.out.println("\nYou have created candidate " + newCandidate.getCandidateName());
         }
-
-        System.out.println(currElection.getListCandidateNames());
-    }
     }
 
     /*
@@ -176,9 +179,10 @@ public class CandidateMenu {
         boolean keepGoing = true;
 
         while (keepGoing) {
-            System.out.println("\tb -> go back to the configure candidates menu");
-            System.out.println("\tEnter the number of the candidate you would like to view the info for");
-            System.out.println("\t" + currElection.getListCandidateNames());
+            System.out.println("Enter the number of the candidate you would like to view the info for");
+            System.out.println(currElection.getListCandidateNames());
+            System.out.println("  \u001B[33m[b]\u001B[0m -> Go back to the previous menu");
+
             String userInput = input.nextLine();
             Candidate candidateIndex = currElection.getCandidateByIndex(userInput);
 
