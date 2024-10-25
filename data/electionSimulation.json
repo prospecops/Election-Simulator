@@ -1,4 +1,322 @@
+
 {
-    "election": [],
-    "simulation name": "casdf"
+    "election": [{
+        "election status": "Ongoing",
+        "candidates": [
+            {
+                "constituency": "Abbotsford-Mission",
+                "winning status": "Not Winner",
+                "total candidate votes received": 595,
+                "political party": "Christian Heritage Party",
+                "candidate name": "Aeriol Alderking"
+            },
+            {
+                "constituency": "Abbotsford-Mission",
+                "winning status": "Not Winner",
+                "total candidate votes received": 10364,
+                "political party": "New Democratic Party",
+                "candidate name": "Pam Alexis"
+            },
+            {
+                "constituency": "Abbotsford-Mission",
+                "winning status": "Not Winner",
+                "total candidate votes received": 2667,
+                "political party": "Green Party",
+                "candidate name": "Stephen Fowler"
+            },
+            {
+                "constituency": "Abbotsford-Mission",
+                "winning status": "Winner",
+                "total candidate votes received": 9620,
+                "political party": "BC Liberal Party",
+                "candidate name": "Simon Gibson"
+            },
+            {
+                "constituency": "Abbotsford-Mission",
+                "winning status": "Not Winner",
+                "total candidate votes received": 1989,
+                "political party": "Conservative Party",
+                "candidate name": "Trevor Hamilton"
+            },
+            {
+                "constituency": "Burnaby-Deer Lake",
+                "winning status": "Not Winner",
+                "total candidate votes received": 5163,
+                "political party": "BC Liberal Party",
+                "candidate name": "Glynnis Hoi Sum Chan"
+            },
+            {
+                "constituency": "Burnaby-Deer Lake",
+                "winning status": "Not Winner",
+                "total candidate votes received": 1878,
+                "political party": "Green Party",
+                "candidate name": "Mehreen Chaudry"
+            },
+            {
+                "constituency": "Burnaby-Deer Lake",
+                "winning status": "Winner",
+                "total candidate votes received": 9190,
+                "political party": "New Democratic Party",
+                "candidate name": "Anne Kang"
+            },
+            {
+                "constituency": "Richmond-Queensborough",
+                "winning status": "Not Winner",
+                "total candidate votes received": 1496,
+                "political party": "Green Party",
+                "candidate name": "Earl Einarson"
+            },
+            {
+                "constituency": "Richmond-Queensborough",
+                "winning status": "Not Winner",
+                "total candidate votes received": 1108,
+                "political party": "Conservative Party",
+                "candidate name": "Kay Hale"
+            },
+            {
+                "constituency": "Richmond-Queensborough",
+                "winning status": "Winner",
+                "total candidate votes received": 7728,
+                "political party": "BC Liberal Party",
+                "candidate name": "Jas Johal"
+            },
+            {
+                "constituency": "Richmond-Queensborough",
+                "winning status": "Not Winner",
+                "total candidate votes received": 9406,
+                "political party": "New Democratic Party",
+                "candidate name": "Aman Singh"
+            },
+            {
+                "constituency": "Kelowna-West",
+                "winning status": "Winner",
+                "total candidate votes received": 12991,
+                "political party": "BC Liberal Party",
+                "candidate name": "Ben Stewart"
+            },
+            {
+                "constituency": "Kelowna-West",
+                "winning status": "Not Winner",
+                "total candidate votes received": 3274,
+                "political party": "Green Party",
+                "candidate name": "Peter A. Truch"
+            },
+            {
+                "constituency": "Kelowna-West",
+                "winning status": "Not Winner",
+                "total candidate votes received": 8854,
+                "political party": "New Democratic Party",
+                "candidate name": "Spring Hawes"
+            },
+            {
+                "constituency": "Burnaby-Edmonds",
+                "winning status": "Winner",
+                "total candidate votes received": 11063,
+                "political party": "New Democratic Party",
+                "candidate name": "Raj Chouhan"
+            },
+            {
+                "constituency": "Burnaby-Edmonds",
+                "winning status": "Not Winner",
+                "total candidate votes received": 4754,
+                "political party": "BC Liberal Party",
+                "candidate name": "Tripat Atwal"
+            },
+            {
+                "constituency": "Burnaby-Edmonds",
+                "winning status": "Not Winner",
+                "total candidate votes received": 2023,
+                "political party": "Green Party",
+                "candidate name": "Iqbal Parekh"
+            },
+            {
+                "constituency": "Vancouver-Fairview",
+                "winning status": "Winner",
+                "total candidate votes received": 15538,
+                "political party": "New Democratic Party",
+                "candidate name": "George Heyman"
+            },
+            {
+                "constituency": "Vancouver-Fairview",
+                "winning status": "Not Winner",
+                "total candidate votes received": 7570,
+                "political party": "BC Liberal Party",
+                "candidate name": "George Affleck"
+            },
+            {
+                "constituency": "Vancouver-Fairview",
+                "winning status": "Not Winner",
+                "total candidate votes received": 4368,
+                "political party": "Green Party",
+                "candidate name": "Ian Goldman"
+            }
+        ],
+        "constituencies": [
+            {
+                "constituency candidates": [
+                    "Aeriol Alderking",
+                    "Pam Alexis",
+                    "Stephen Fowler",
+                    "Simon Gibson",
+                    "Trevor Hamilton"
+                ],
+                "constituency name": "Abbotsford-Mission",
+                "constituency winner": "Simon Gibson",
+                "constituency political partys": [
+                    "Christian Heritage Party",
+                    "New Democratic Party",
+                    "Green Party",
+                    "BC Liberal Party",
+                    "Conservative Party"
+                ]
+            },
+            {
+                "constituency candidates": [
+                    "Glynnis Hoi Sum Chan",
+                    "Mehreen Chaudry",
+                    "Anne Kang"
+                ],
+                "constituency name": "Burnaby-Deer Lake",
+                "constituency winner": "Anne Kang",
+                "constituency political partys": [
+                    "BC Liberal Party",
+                    "Green Party",
+                    "New Democratic Party"
+                ]
+            },
+            {
+                "constituency candidates": [
+                    "Earl Einarson",
+                    "Kay Hale",
+                    "Jas Johal",
+                    "Aman Singh"
+                ],
+                "constituency name": "Richmond-Queensborough",
+                "constituency winner": "Jas Johal",
+                "constituency political partys": [
+                    "Green Party",
+                    "Conservative Party",
+                    "BC Liberal Party",
+                    "New Democratic Party"
+                ]
+            },
+            {
+                "constituency candidates": [
+                    "Ben Stewart",
+                    "Peter A. Truch",
+                    "Spring Hawes"
+                ],
+                "constituency name": "Kelowna-West",
+                "constituency winner": "Ben Stewart",
+                "constituency political partys": [
+                    "BC Liberal Party",
+                    "Green Party",
+                    "New Democratic Party"
+                ]
+            },
+            {
+                "constituency candidates": [
+                    "Raj Chouhan",
+                    "Tripat Atwal",
+                    "Iqbal Parekh"
+                ],
+                "constituency name": "Burnaby-Edmonds",
+                "constituency winner": "Raj Chouhan",
+                "constituency political partys": [
+                    "New Democratic Party",
+                    "BC Liberal Party",
+                    "Green Party"
+                ]
+            },
+            {
+                "constituency candidates": [
+                    "George Heyman",
+                    "George Affleck",
+                    "Ian Goldman"
+                ],
+                "constituency name": "Vancouver-Fairview",
+                "constituency winner": "George Heyman",
+                "constituency political partys": [
+                    "New Democratic Party",
+                    "BC Liberal Party",
+                    "Green Party"
+                ]
+            }
+        ],
+        "election name": "BC Provincial Election 2024",
+        "political partys": [
+            {
+                "political party name": "New Democratic Party",
+                "party constituencies won": [
+                    "Burnaby-Deer Lake",
+                    "Burnaby-Edmonds",
+                    "Vancouver-Fairview"
+                ],
+                "number winning candidates": 3,
+                "total party votes received": 55393,
+                "party candidates": [
+                    "Pam Alexis",
+                    "Anne Kang",
+                    "Aman Singh",
+                    "Spring Hawes",
+                    "Raj Chouhan",
+                    "George Heyman"
+                ]
+            },
+            {
+                "political party name": "BC Liberal Party",
+                "party constituencies won": [
+                    "Abbotsford-Mission",
+                    "Richmond-Queensborough",
+                    "Kelowna-West"
+                ],
+                "number winning candidates": 3,
+                "total party votes received": 52199,
+                "party candidates": [
+                    "Simon Gibson",
+                    "Glynnis Hoi Sum Chan",
+                    "Jas Johal",
+                    "Ben Stewart",
+                    "Tripat Atwal",
+                    "George Affleck"
+                ]
+            },
+            {
+                "political party name": "Green Party",
+                "party constituencies won": [],
+                "number winning candidates": 0,
+                "total party votes received": 19128,
+                "party candidates": [
+                    "Stephen Fowler",
+                    "Mehreen Chaudry",
+                    "Earl Einarson",
+                    "Peter A. Truch",
+                    "Iqbal Parekh",
+                    "Ian Goldman"
+                ]
+            },
+            {
+                "political party name": "Conservative Party",
+                "party constituencies won": [],
+                "number winning candidates": 0,
+                "total party votes received": 3097,
+                "party candidates": [
+                    "Trevor Hamilton",
+                    "Kay Hale"
+                ]
+            },
+            {
+                "political party name": "Christian Heritage Party",
+                "party constituencies won": [],
+                "number winning candidates": 0,
+                "total party votes received": 595,
+                "party candidates": [
+                    "Aeriol Alderking"
+                ]
+            }
+        ],
+        "winning political party": "New Democratic Party",
+        "total election votes received": 130412
+    }],
+    "simulation name": "BC Provincial Election 2024"
 }

@@ -11,6 +11,8 @@ import java.util.Scanner;
 
 // represents the menu for handling election simulations including creating, viewing,
 // removing elections and selecting an election for configuration
+// Referenced ASCII art generation referenced and styling tips from
+// https://www.baeldung.com/ascii-art-in-java
 public class ElectionSimulationMenu {
     private static final String JSON_STORE = "./data/electionSimulation.json";
     private ElectionSimulation electionSimulation;      // the current election simulation
