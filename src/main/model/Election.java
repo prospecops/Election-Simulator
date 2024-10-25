@@ -3,10 +3,15 @@ package model;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.writeable;
+
 // Represents an election having an election name, total number of 
 // registered voters, total votes received, list of constituencies, list of political parties, party
 // with confidence (confidence is when a party receives a majority of confidence votes) and list of Candidates.
-public class Election {
+public class Election implements writeable {
     private String electionName;                                    // name of the election
     private int totalElectionVR;                                    // total election votes received
     private List<Constituency> listConstituencies;                  // list of constituencies in election
@@ -21,6 +26,8 @@ public class Election {
     private static final String VBOYCOTT = "Voter Boycott";         // election is boycott by voters
     private static final String NOCONSTITUENCY = "No Constituency"; // There are no constituency in election
     private static final String NOCANDIDATES = "No Candidates";     // There are no candidates
+    private static final String CONSTITUENCY_TIE = "All seat tied"; // election tie
+
 
     
     /*
@@ -125,6 +132,8 @@ public class Election {
         } else {
             listElectionCandidates.add(candidate);
             candidate.getCandidateConstituency().addCandidateToConstituency(candidate);
+            candidate.getCandidateConstituency().addPoliticalPartyToConstituencyHelper(candidate);
+            candidate.getCandidatePoliticalParty().addCandidateToParty(candidate);
         } 
         return true; 
     }
@@ -356,6 +365,8 @@ public class Election {
             return "There was a tie in the election, no winner";
         } else if (electionStatus == PBOYCOTT) {
             return "The election was boycott by Political partys (no political partys in election)";
+        } else if (electionStatus == CONSTITUENCY_TIE) {
+            return "All constituencys were tied";
         } else if (electionStatus == VBOYCOTT) {
             return "The election was boycott by Voters (no votes were cast)";
         } else if (electionStatus == NOCANDIDATES) {
@@ -385,4 +396,39 @@ public class Election {
             + "Candidates: " + getUnIndexedListCandidateNames() + "\n"
             + "Total votes Cast: " + Integer.toString(totalElectionVR) + "\n";
     }
+
+/*
+ * EFFECTS: puts the election name, votes received, election status, constituencies, political partys
+ *          candidates and winning political party. returns json object
+ */
+@Override
+public JSONObject toJson() {
+    // TODO: Implement method
+    return null;
+}
+
+/*
+ * EFFECTS: returns constituencies in this simulation as a JSON array
+ */
+private JSONArray constituenciesToJson() {
+    // TODO: Implement method
+    return null;
+}
+
+/*
+ * EFFECTS: returns political partys in this simulation as a JSON array
+ */
+private JSONArray politicalPartysToJson() {
+    // TODO: Implement method
+    return null;
+}
+
+/*
+ * EFFECTS: returns candidates in this simulation as a JSON array
+ */
+private JSONArray candidatesToJson() {
+    // TODO: Implement method
+    return null;
+}
+
 }
