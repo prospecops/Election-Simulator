@@ -30,8 +30,8 @@ public class ElectionApp {
         
         electionSimulationMenu = new ElectionSimulationMenu(ElectionSimulation.getSimulationInstance(), input);
         
+        displayElectionSimulationMenu();
         while (keepGoing) {
-            displayElectionSimulationMenu();
             String userInput = input.nextLine().toLowerCase().trim();
     
             if (userInput.equalsIgnoreCase("2")) {
@@ -65,11 +65,7 @@ public class ElectionApp {
         
         System.out.print("\n\u001B[36mEnter your choice:\u001B[0m ");
         
-        String choice = input.nextLine().toLowerCase().trim();
-        
         System.out.println("\n\u001B[32m═══════════════════════════════════════════════════\u001B[0m");
-    
-        processUserInput(choice);
     }
     
 
