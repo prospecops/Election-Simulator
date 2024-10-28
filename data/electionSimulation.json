@@ -1,4 +1,3 @@
-
 {
     "election": [{
         "election status": "Ongoing",
@@ -310,12 +309,10 @@
                 "party constituencies won": [],
                 "number winning candidates": 0,
                 "total party votes received": 595,
-                "party candidates": [
-                    "Aeriol Alderking"
-                ]
+                "party candidates": ["Aeriol Alderking"]
             }
         ],
-        "winning political party": "New Democratic Party",
+        "winning political party": null,
         "total election votes received": 130412
     }],
     "simulation name": "BC Provincial Election 2024"
