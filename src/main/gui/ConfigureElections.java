@@ -10,33 +10,60 @@ import org.geotools.data.simple.SimpleFeatureIterator;
 import model.Constituency;
 import model.Election;
 import model.ElectionSimulation;
+import persistence.JsonReader;
+import persistence.JsonWriter;
+
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
 public class ConfigureElections {
+    private static final String JSON_STORE = "./data/electionSimulation.json";
     private JPanel electionsPanel;
     private JTextField electionNameField;  
     private JButton createElectionButton;  
     private JPanel electionListPanel;
     private ElectionSimulation electionSimulation;
     private JList<String> electionList;
-    List<String> constituencyNames;
     private JButton selectElectionButton;
     private ElectionControls electionControls;
+    private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+    private List<String> constituencyNames;
+
     private static final String SHAPE_FILE_PATH = "data/geospatial/FED_CA_2021_EN/FED_CA_2021_EN.SHP";
 
     public ConfigureElections(ElectionSimulation electionSimulation, ElectionControls electionControls) {
         constituencyNames = new ArrayList<>();
         this.electionControls = electionControls;
         this.electionSimulation = electionSimulation;
+        this.jsonWriter = new JsonWriter(JSON_STORE);
+        this.jsonReader = new JsonReader(JSON_STORE);
+
         electionsPanel = new JPanel(new BorderLayout());
 
+        createSaveLoadPanel();
         createElectionsPanel();
         createElectionListPanel();
+    }
+
+    private void createSaveLoadPanel() {
+        JPanel saveLoadPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
+        JButton saveButton = new JButton("Save Simulation");
+        JButton loadButton = new JButton("Load Simulation");
+
+        saveButton.addActionListener(e -> saveElectionSimulation());
+        loadButton.addActionListener(e -> loadElectionSimulation());
+
+        saveLoadPanel.add(saveButton);
+        saveLoadPanel.add(loadButton);
+
+        electionsPanel.add(saveLoadPanel, BorderLayout.NORTH);
     }
 
     public void createElectionsPanel() {
@@ -52,42 +79,37 @@ public class ConfigureElections {
         inputPanel.add(createElectionButton);
 
         // add the prompt label at the top of the Elections Panel and input label in the middle
-        electionsPanel.add(promptLabel, BorderLayout.NORTH);
-        electionsPanel.add(inputPanel, BorderLayout.CENTER);
+        JPanel container = new JPanel(new BorderLayout());
+        container.add(promptLabel, BorderLayout.NORTH);
+        container.add(inputPanel, BorderLayout.CENTER);
+
+        electionsPanel.add(container, BorderLayout.CENTER);
 
         createElectionActionListener();
     }
 
-    // Method to handle election creation button click
     private void createElectionActionListener() {
-        createElectionButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String electionName = electionNameField.getText().trim();
-                if (!electionName.isEmpty()) {
-                    Election election = new Election(electionName);
-                    initializeConstituencys();
-                    for (String i: constituencyNames) {
-                        Constituency constituency = new Constituency(i);
-                        election.addConstituency(constituency);
-                    }
-                    electionSimulation.addElection(election);
-
-                    electionNameField.setText("");   // Clear text field
-                    JOptionPane.showMessageDialog(electionsPanel, "Election '" + electionName + "' created successfully!");
-                    
-                    // Refresh the election list after adding a new election
-                    refreshElectionList();
-                } else {
-                    JOptionPane.showMessageDialog(electionsPanel, "Please enter a valid election name.");
+        createElectionButton.addActionListener(e -> {
+            String electionName = electionNameField.getText().trim();
+            if (!electionName.isEmpty()) {
+                Election election = new Election(electionName);
+                initializeConstituencys();
+                for (String i : constituencyNames) {
+                    Constituency constituency = new Constituency(i);
+                    election.addConstituency(constituency);
                 }
+                electionSimulation.addElection(election);
+
+                electionNameField.setText("");   // Clear text field
+                JOptionPane.showMessageDialog(electionsPanel, "Election '" + electionName + "' created successfully!");
+                refreshElectionList();
+            } else {
+                JOptionPane.showMessageDialog(electionsPanel, "Please enter a valid election name.");
             }
         });
     }
 
-    // initialize constituencys for the election
     private void initializeConstituencys() {
-        // List<String> names = new ArrayList<>();
         try {
             File shapeFile = new File(SHAPE_FILE_PATH);
             FileDataStore store = FileDataStoreFinder.getDataStore(shapeFile);
@@ -96,25 +118,18 @@ public class ConfigureElections {
             try (SimpleFeatureIterator iterator = featureSource.getFeatures().features()) {
                 while (iterator.hasNext()) {
                     SimpleFeature feature = iterator.next();
-                    String constituencyName = (String) feature.getAttribute("ED_NAMEE"); // Adjust attribute name if needed
+                    String constituencyName = (String) feature.getAttribute("ED_NAMEE");
                     constituencyNames.add(constituencyName);
                 }
             }
         } catch (Exception e) {
             e.printStackTrace();
         }
-
-        // for (String i: names) {
-        //     Constituency constituency = new Constituency(i);
-        //     election.addConstituency(constituency);
-        // }
     }
 
-    // Method to create the election list panel
     public void createElectionListPanel() {
         electionListPanel = new JPanel(new BorderLayout());
 
-        // This is for the election list panel
         JLabel electionListLabel = new JLabel("Select election below to configure", SwingConstants.CENTER);
         electionListPanel.add(electionListLabel, BorderLayout.NORTH);
 
@@ -122,46 +137,58 @@ public class ConfigureElections {
         JScrollPane scrollPane = new JScrollPane(electionList);
         electionListPanel.add(scrollPane, BorderLayout.CENTER);
 
-        // Button to confirm selection of an election
         selectElectionButton = new JButton("Confirm Selection");
-        addSelectElectionActionListener();  // Set up ActionListener for selection button
+        addSelectElectionActionListener();
 
         electionListPanel.add(selectElectionButton, BorderLayout.SOUTH);
 
-        // Add the election list panel to the main elections panel
         electionsPanel.add(electionListPanel, BorderLayout.SOUTH);
 
-        // Initial population of the list with existing elections
         refreshElectionList();
     }
 
-    // Separate method to handle election selection button click
     private void addSelectElectionActionListener() {
-        selectElectionButton.addActionListener(new ActionListener() {
-            @Override
-            public void actionPerformed(ActionEvent e) {
-                String selectedElection = electionList.getSelectedValue();
-                int selectedIndex = electionList.getSelectedIndex();
-                if (selectedElection != null) {
-                    String indexString = String.valueOf(selectedIndex);
-                    Election currElection = electionSimulation.getElectionByIndex(indexString);  // Retrieve Election instance
-                    electionControls.setElection(currElection);
-                    
+        selectElectionButton.addActionListener(e -> {
+            String selectedElection = electionList.getSelectedValue();
+            int selectedIndex = electionList.getSelectedIndex();
+            if (selectedElection != null) {
+                String indexString = String.valueOf(selectedIndex);
+                Election currElection = electionSimulation.getElectionByIndex(indexString);
+                electionControls.setElection(currElection);
 
-                    JOptionPane.showMessageDialog(electionsPanel, "You have selected the election: " + selectedElection);
-                } else {
-                    JOptionPane.showMessageDialog(electionsPanel, "Please select an election from the list.");
-                }
+                JOptionPane.showMessageDialog(electionsPanel, "You have selected the election: " + selectedElection);
+            } else {
+                JOptionPane.showMessageDialog(electionsPanel, "Please select an election from the list.");
             }
         });
     }
 
-    // Method to refresh the election list display with the current elections
     private void refreshElectionList() {
         List<String> electionNames = electionSimulation.getListElectionsNames();
         electionList.setListData(electionNames.toArray(new String[0]));
         electionList.revalidate();
         electionList.repaint();
+    }
+
+    private void saveElectionSimulation() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(electionSimulation);
+            jsonWriter.close();
+            JOptionPane.showMessageDialog(electionsPanel, "Simulation saved successfully!");
+        } catch (FileNotFoundException e) {
+            JOptionPane.showMessageDialog(electionsPanel, "Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    private void loadElectionSimulation() {
+        try {
+            electionSimulation = jsonReader.read();
+            JOptionPane.showMessageDialog(electionsPanel, "Simulation loaded successfully!");
+            refreshElectionList();
+        } catch (IOException e) {
+            JOptionPane.showMessageDialog(electionsPanel, "Unable to read from file: " + JSON_STORE);
+        }
     }
 
     public JPanel getPanel() {
