@@ -1,11 +1,8 @@
 package gui;
 
-import org.geotools.swing.JMapPane;
-
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.BorderLayout;
-import java.awt.CardLayout;
 
 public class MapleVotesGUI extends JFrame{
     private JPanel mapPanel;

@@ -9,31 +9,26 @@ import javax.swing.JPanel;
 import model.Election;
 import model.ElectionSimulation;
 
-
 public class ElectionControls {
     private JPanel electionControlsPanel;
     private ConfigureElections configureElections;
     private ElectionSetUp electionSetUp;
-    private Election election;
-
-
     public ElectionControls(ElectionSimulation electionSimulation) {
         electionControlsPanel = new JPanel();
         electionControlsPanel.setLayout(new FlowLayout(FlowLayout.LEFT, 10, 10));
 
-        configureElections = new ConfigureElections(electionSimulation);
+        configureElections = new ConfigureElections(electionSimulation, this);
         configureElections.getPanel().setBorder(BorderFactory.createLineBorder(Color.GRAY, 1));
-
         electionControlsPanel.add(configureElections.getPanel());
-
-        // Add the ElectionSetUp panel on the right
         setUpElection();
+
+        // Initially disable other panels until an election is selected
+        setPanelsEnabled(false);
     }
 
-    public void setUpElection() {
-        electionSetUp = new ElectionSetUp();
-        configureElections.getPanel().setBorder(BorderFactory.createLineBorder(Color.GRAY, 1));
-
+    private void setUpElection() {
+        this.electionSetUp = new ElectionSetUp();
+        electionSetUp.getPanel().setBorder(BorderFactory.createLineBorder(Color.GRAY, 1));
         electionControlsPanel.add(electionSetUp.getPanel());
     }
 
@@ -41,4 +36,24 @@ public class ElectionControls {
         return electionControlsPanel;
     }
 
+    public void setElection(Election election) {
+        if (election != null) {
+            electionSetUp.setElection(election);
+            setPanelsEnabled(true); // Enable other panels when an election is selected
+        }
+    }
+
+    private void setPanelsEnabled(boolean enabled) {
+        electionSetUp.getPanel().setEnabled(enabled);
+        enableDisablePanelComponents(electionSetUp.getPanel(), enabled);
+    }
+
+    private void enableDisablePanelComponents(JPanel panel, boolean enabled) {
+        for (var component : panel.getComponents()) {
+            component.setEnabled(enabled);
+            if (component instanceof JPanel) {
+                enableDisablePanelComponents((JPanel) component, enabled);
+            }
+        }
+    }
 }

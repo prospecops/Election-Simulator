@@ -1,11 +1,20 @@
 package gui;
 
 import javax.swing.*;
+
+import org.geotools.api.data.FileDataStore;
+import org.geotools.api.data.FileDataStoreFinder;
+import org.geotools.api.feature.simple.SimpleFeature;
+import org.geotools.data.simple.SimpleFeatureIterator;
+
+import model.Constituency;
 import model.Election;
 import model.ElectionSimulation;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ConfigureElections {
@@ -14,10 +23,15 @@ public class ConfigureElections {
     private JButton createElectionButton;  
     private JPanel electionListPanel;
     private ElectionSimulation electionSimulation;
-    private JList<String> electionList;  
+    private JList<String> electionList;
+    List<String> constituencyNames;
     private JButton selectElectionButton;
+    private ElectionControls electionControls;
+    private static final String SHAPE_FILE_PATH = "data/geospatial/FED_CA_2021_EN/FED_CA_2021_EN.SHP";
 
-    public ConfigureElections(ElectionSimulation electionSimulation) {
+    public ConfigureElections(ElectionSimulation electionSimulation, ElectionControls electionControls) {
+        constituencyNames = new ArrayList<>();
+        this.electionControls = electionControls;
         this.electionSimulation = electionSimulation;
         electionsPanel = new JPanel(new BorderLayout());
 
@@ -52,7 +66,13 @@ public class ConfigureElections {
                 String electionName = electionNameField.getText().trim();
                 if (!electionName.isEmpty()) {
                     Election election = new Election(electionName);
+                    initializeConstituencys();
+                    for (String i: constituencyNames) {
+                        Constituency constituency = new Constituency(i);
+                        election.addConstituency(constituency);
+                    }
                     electionSimulation.addElection(election);
+
                     electionNameField.setText("");   // Clear text field
                     JOptionPane.showMessageDialog(electionsPanel, "Election '" + electionName + "' created successfully!");
                     
@@ -63,6 +83,31 @@ public class ConfigureElections {
                 }
             }
         });
+    }
+
+    // initialize constituencys for the election
+    private void initializeConstituencys() {
+        // List<String> names = new ArrayList<>();
+        try {
+            File shapeFile = new File(SHAPE_FILE_PATH);
+            FileDataStore store = FileDataStoreFinder.getDataStore(shapeFile);
+            var featureSource = store.getFeatureSource();
+
+            try (SimpleFeatureIterator iterator = featureSource.getFeatures().features()) {
+                while (iterator.hasNext()) {
+                    SimpleFeature feature = iterator.next();
+                    String constituencyName = (String) feature.getAttribute("ED_NAMEE"); // Adjust attribute name if needed
+                    constituencyNames.add(constituencyName);
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        // for (String i: names) {
+        //     Constituency constituency = new Constituency(i);
+        //     election.addConstituency(constituency);
+        // }
     }
 
     // Method to create the election list panel
@@ -100,6 +145,7 @@ public class ConfigureElections {
                 if (selectedElection != null) {
                     String indexString = String.valueOf(selectedIndex);
                     Election currElection = electionSimulation.getElectionByIndex(indexString);  // Retrieve Election instance
+                    electionControls.setElection(currElection);
                     
 
                     JOptionPane.showMessageDialog(electionsPanel, "You have selected the election: " + selectedElection);
