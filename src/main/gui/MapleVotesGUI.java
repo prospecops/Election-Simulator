@@ -4,33 +4,46 @@ import javax.swing.JFrame;
 import javax.swing.JPanel;
 import java.awt.BorderLayout;
 
-public class MapleVotesGUI extends JFrame{
-    private JPanel mapPanel;
-    private SimulatorControls simulatorControls;
+// represents the main GUI Application for the MapleVotes election simulator
+public class MapleVotesGUI extends JFrame {
+    private JPanel mapPanel;                        // panel to hold map
+    private SimulatorControls simulatorControls;    // handles the simulation instance
 
-    public MapleVotesGUI () {
+    public MapleVotesGUI() {
         setTitle("Maple Votes");
         setSize(1200, 800);
+
+        // this makes the application centered when starting
+        setLocationRelativeTo(null);
+
+        // this makes the application open at maximum size
         // setExtendedState(JFrame.MAXIMIZED_BOTH);
 
+        //sets layout of the mainframe
         setLayout(new BorderLayout());
 
+        // creates the map panel
         mapPanel = new JPanel();
+
+        // sets the map panels layout as the border layout
         mapPanel.setLayout(new BorderLayout());
-        
-        // adds mapPanel to mainframe
+
+        // adds mapPanel to centre mainframe
         add(mapPanel, BorderLayout.CENTER);
 
-        //add simulator panel to mainframe
         simulatorControls = new SimulatorControls();
+
+        //intitializes simulator controls and adds on top side of main frame
         add(simulatorControls, BorderLayout.NORTH);
 
-
-        // create JMapPane and then adds it to center of MapPanel
+        // initializes the mapDisplay and adds it to centre of MapPanel
         MapDisplay mapDisplay = new MapDisplay();
         mapPanel.add(mapDisplay, BorderLayout.CENTER);
-        
+
+        // closes the application when the close button is pressed
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        // makes the application visible
         setVisible(true);
     }
 }
