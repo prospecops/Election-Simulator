@@ -9,6 +9,9 @@ public class MapleVotesGUI extends JFrame {
     private JPanel mapPanel;                        // panel to hold map
     private SimulatorControls simulatorControls;    // handles the simulation instance
 
+    /*
+     * EFFECTS: creates a new mainFrame with MapPanel and simulator Controls
+     */
     public MapleVotesGUI() {
         setTitle("Maple Votes");
         setSize(1200, 800);
