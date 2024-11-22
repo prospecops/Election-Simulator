@@ -38,17 +38,10 @@ public class RunElectionPanel {
     }
 
 
-    /*
-     * EFFECTS: Returns the main panel for the Run Election interface.
-     */
     public JPanel getPanel() {
         return runElectionPanel;
     }
 
-    /*
-     * MODIFIES: this
-     * EFFECTS: Sets the current election for this panel to display results from.
-     */
     public void setElection(Election election) {
         this.election = election;
     }
