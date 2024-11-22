@@ -189,6 +189,6 @@ public class ElectionSetUp {
      * EFFECTS: refreshes the filters in the filter election panel
      */
     public void refreshFilters() {
-        filterElectionPanel.refreshPoliticalPartyFilter();
+        filterElectionPanel.updatePoliticalPartyFilter();
     }
 }
