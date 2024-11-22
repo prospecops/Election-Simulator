@@ -70,7 +70,8 @@ public class SimulatorControls extends JPanel {
 
     /*
      * MODIFIES: this
-     * EFFECTS: if field is empty will show show a dialog box indicating to enter a simulation name, otherwise it will create a new election simulation and show a 
+     * EFFECTS: if field is empty will show show a dialog box indicating to enter a simulation name, 
+     * otherwise it will create a new election simulation and show a 
      * dialog box with the simulation name and call function to create the elections 
      * controls card and then create then show the electioncard.
      */
