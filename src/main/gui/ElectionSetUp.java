@@ -54,7 +54,7 @@ public class ElectionSetUp {
         politicalPartyPanel.setElection(election);
         candidatePanel.setElection(election);
         filterElectionPanel.setElection(election);
-        runElectionPanel.setElection(election); // Set election for RunElectionPanel
+        runElectionPanel.setElection(election); 
     }
 
     /*
