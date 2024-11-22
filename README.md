@@ -60,4 +60,47 @@ election in fall of 2025, but also due to the likeliness of an early election.
 
 - As a user I want to be able to load my election simulation from file and resume exactly where I left off at 
 
+## 3 - Instructions for End User
+- You can generate the first required action related to the user story creating an election simulation, by entering
+the name of the election simulation upon starting the application where it prompts you "Enter the name of your
+simulation (e.g. Canada 2025)" and then clicking the submit button. Only one instance of the simualtion can exist.
+
+- You can generate the second action related to the user story, creating a new election by entering the name of an
+election scenario beside the label "Election Name" and selecting "Create Election". The election will be created
+and displayed in the display box below.
+
+- You can generate the third required action related to the user story, by selecting an election from the display box
+and clicking on Confirm selection. This will display a dialog box that will confirm which election you have selected.
+This election will now be the election scenario you are working with
+
+- You can generate the fourth required action related to the user story, by clicking on the Create political party
+button (not initally required since application loads already with the relevant panel displaying). Then entering the
+name of the political party they would like to create and clicking on Create Party. If the party name does not already
+exist, the party will be created and displayed in the dispaly box below
+
+- You can generate the fifth required action related to the user story by clicking on the Create Candidate button, this
+will change the panel to the create candidate party panel, you will have 4 details to go through to create the candidate
+including entering a name (click next), selecting a  political party from the list of political partys (click confirm
+ selection), selecting a constituency (click confirm selection), and entering the number of votes for the candidate 
+ (click create candidate).
+
+ - You can generate the sixth action related to the user story by clicking on Filter Elections and selecting any of 
+ filter constituency or filter political party, to select a speciifc political party or constituency and then click
+ on view candidates or view political parties to view the candidates or political parties  based on the filter as 
+ applicable, the view constiteunces shows you all the constituencies.
+
+ - You can generate the seventh action in my user story by clicking on run elections button and then selecting the run
+ election button, the display box below it will run the election and display election details for the election you 
+ configured.
+
+ - You can locate the visual component of my project when the application starts, at the bottom of the screen, it 
+ allows you to zoom in or out usign the buttons and pan around to see the different electoral districts represented
+ in the election.
+
+ - You can save the state of my application by clicking on the Save Simulation button located on the left side of the
+ screen. A popup will confirm once it's saved.
+
+ - You can reload the state of my application by clicking on the Load Simulation button on the left side of the screen.
+ A popup will confirm once it's saved.
+
 
