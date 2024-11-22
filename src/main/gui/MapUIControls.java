@@ -49,7 +49,6 @@ public class MapUIControls {
         zoomInButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                System.out.println("Zoom In button clicked");
                 // Zoom in (reduce bounds by 20%)
                 zoom(mapPane, 0.8);
             }
@@ -59,7 +58,6 @@ public class MapUIControls {
         zoomOutButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                System.out.println("Zoom Out button clicked");
                 // Zoom out (increase bounds by 20%)
                 zoom(mapPane, 1.2);
             }
