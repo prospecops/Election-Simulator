@@ -22,11 +22,14 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+// Represents the Configure elections panel responsible for creating elections, saving, loading and selecting
+// elections and also initializes the constituencies from shapefiles
+// Referenced GeoTools documentation for how to work with geotools and swing and extract label text for shapefiles https://docs.geotools.org/stable/javadocs/org/geotools/swing/package-summary.html
 public class ConfigureElections {
     private static final String JSON_STORE = "./data/electionSimulation.json";
     private JPanel electionsPanel;
-    private JTextField electionNameField;  
-    private JButton createElectionButton;  
+    private JTextField electionNameField;
+    private JButton createElectionButton;
     private JPanel electionListPanel;
     private ElectionSimulation electionSimulation;
     private JList<String> electionList;
@@ -38,6 +41,11 @@ public class ConfigureElections {
 
     private static final String SHAPE_FILE_PATH = "data/geospatial/FED_CA_2021_EN/FED_CA_2021_EN.SHP";
 
+    /*
+     * REQUIRES: electionSimulation and electionControls are not null
+     * EFFECTS: initializes the ConfigureElections panel, calls methods to allow for
+     * saving and loading, creating elections, and displaying list of elections.
+     */
     public ConfigureElections(ElectionSimulation electionSimulation, ElectionControls electionControls) {
         constituencyNames = new ArrayList<>();
         this.electionControls = electionControls;
@@ -52,13 +60,38 @@ public class ConfigureElections {
         createElectionListPanel();
     }
 
+    /*
+     * EFFECTS: returns the main panel for configuring elections
+     */
+    public JPanel getPanel() {
+        return electionsPanel;
+    }
+
+    /*
+     * MODIFIES: this
+     * EFFECTS: creates the save and load panel with buttons to save and load the
+     * election simulation
+     */
     private void createSaveLoadPanel() {
         JPanel saveLoadPanel = new JPanel(new FlowLayout(FlowLayout.LEFT));
         JButton saveButton = new JButton("Save Simulation");
         JButton loadButton = new JButton("Load Simulation");
 
-        saveButton.addActionListener(e -> saveElectionSimulation());
-        loadButton.addActionListener(e -> loadElectionSimulation());
+        // Add ActionListener for saveButton
+        saveButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                saveElectionSimulation();
+            }
+        });
+
+        // Add ActionListener for loadButton
+        loadButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                loadElectionSimulation();
+            }
+        });
 
         saveLoadPanel.add(saveButton);
         saveLoadPanel.add(loadButton);
@@ -66,19 +99,25 @@ public class ConfigureElections {
         electionsPanel.add(saveLoadPanel, BorderLayout.NORTH);
     }
 
+    /*
+     * MODIFIES: this
+     * EFFECTS: creates the panel for creating new elections, adds components for
+     * entering
+     * an election name and a button for creating elections, and adds the panel to
+     * the center
+     * of electionsPanel
+     */
     public void createElectionsPanel() {
-        // this is the prompt label 
-        JLabel promptLabel = new JLabel("Enter Name of new Election Scenario (e.g. NDP Winning)", SwingConstants.CENTER);
-        electionNameField = new JTextField(25);
+        JLabel promptLabel = new JLabel("Enter Name of new Election Scenario (e.g. NDP Winning)",
+                SwingConstants.CENTER);
+        electionNameField = new JTextField(10);
         createElectionButton = new JButton("Create Election");
 
-        // this is the input panel where the button, and textfield for the election name are added
         JPanel inputPanel = new JPanel();
         inputPanel.add(new JLabel("Election Name:"));
         inputPanel.add(electionNameField);
         inputPanel.add(createElectionButton);
 
-        // add the prompt label at the top of the Elections Panel and input label in the middle
         JPanel container = new JPanel(new BorderLayout());
         container.add(promptLabel, BorderLayout.NORTH);
         container.add(inputPanel, BorderLayout.CENTER);
@@ -88,6 +127,14 @@ public class ConfigureElections {
         createElectionActionListener();
     }
 
+    /*
+     * MODIFIES: this
+     * EFFECTS: adds an ActionListener to the createElectionButton to create a new
+     * election
+     * with constituencies initialized from the shapefile, will display a dialog box
+     * with the election name if successful, otherwise will ask to enter a valid
+     * election name.
+     */
     private void createElectionActionListener() {
         createElectionButton.addActionListener(e -> {
             String electionName = electionNameField.getText().trim();
@@ -99,8 +146,8 @@ public class ConfigureElections {
                     election.addConstituency(constituency);
                 }
                 electionSimulation.addElection(election);
-
-                electionNameField.setText("");   // Clear text field
+                // clear the text field
+                electionNameField.setText("");
                 JOptionPane.showMessageDialog(electionsPanel, "Election '" + electionName + "' created successfully!");
                 refreshElectionList();
             } else {
@@ -109,6 +156,10 @@ public class ConfigureElections {
         });
     }
 
+    /*
+     * MODIFIES: this
+     * EFFECTS: initializes constituency names from the shapefile
+     */
     private void initializeConstituencys() {
         try {
             File shapeFile = new File(SHAPE_FILE_PATH);
@@ -127,6 +178,14 @@ public class ConfigureElections {
         }
     }
 
+    /*
+     * MODIFIES: this
+     * EFFECTS: creates the panel for displaying the list of elections, adds a
+     * scrollable
+     * JList and a button for selecting an election, and adds the panel to the
+     * bottom
+     * of electionsPanel
+     */
     public void createElectionListPanel() {
         electionListPanel = new JPanel(new BorderLayout());
 
@@ -147,29 +206,52 @@ public class ConfigureElections {
         refreshElectionList();
     }
 
+    /*
+     * MODIFIES: this
+     * EFFECTS: adds an ActionListener to the selectElectionButton to set the
+     * currently
+     * selected election in the electionControls
+     */
     private void addSelectElectionActionListener() {
-        selectElectionButton.addActionListener(e -> {
-            String selectedElection = electionList.getSelectedValue();
-            int selectedIndex = electionList.getSelectedIndex();
-            if (selectedElection != null) {
-                String indexString = String.valueOf(selectedIndex);
-                Election currElection = electionSimulation.getElectionByIndex(indexString);
-                electionControls.setElection(currElection);
+        selectElectionButton.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                String selectedElection = electionList.getSelectedValue();
+                int selectedIndex = electionList.getSelectedIndex();
 
-                JOptionPane.showMessageDialog(electionsPanel, "You have selected the election: " + selectedElection);
-            } else {
-                JOptionPane.showMessageDialog(electionsPanel, "Please select an election from the list.");
+                if (selectedElection != null) {
+                    String indexString = String.valueOf(selectedIndex);
+                    Election currElection = electionSimulation.getElectionByIndex(indexString);
+                    electionControls.setElection(currElection);
+
+                    JOptionPane.showMessageDialog(electionsPanel,
+                            "You have selected the election: " + selectedElection);
+                } else {
+                    JOptionPane.showMessageDialog(electionsPanel, "Please select an election from the list.");
+                }
             }
         });
     }
 
+    /*
+     * MODIFIES: this
+     * EFFECTS: refreshes the election list in electionListPanel with the latest
+     * elections, and
+     */
     private void refreshElectionList() {
         List<String> electionNames = electionSimulation.getListElectionsNames();
         electionList.setListData(electionNames.toArray(new String[0]));
+
+        //causes the component to redraw the list in case it changes
         electionList.revalidate();
         electionList.repaint();
     }
 
+    /*
+     * MODIFIES: this
+     * EFFECTS: saves the election simulation to the JSON file, shows a dialog if
+     * successful or not
+     */
     private void saveElectionSimulation() {
         try {
             jsonWriter.open();
@@ -181,6 +263,11 @@ public class ConfigureElections {
         }
     }
 
+    /*
+     * MODIFIES: this
+     * EFFECTS: loads the election simulation from the JSON file, shows a
+     * messagedialog is successful or not
+     */
     private void loadElectionSimulation() {
         try {
             electionSimulation = jsonReader.read();
@@ -189,9 +276,5 @@ public class ConfigureElections {
         } catch (IOException e) {
             JOptionPane.showMessageDialog(electionsPanel, "Unable to read from file: " + JSON_STORE);
         }
-    }
-
-    public JPanel getPanel() {
-        return electionsPanel;
     }
 }
