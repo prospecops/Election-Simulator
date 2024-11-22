@@ -17,12 +17,22 @@ import javax.swing.*;
 import java.awt.BorderLayout;
 import java.io.File;
 
+// Represents the panel responsible for displaying the map of Canada Electoral Districts
+// Uses GeoTools to render the map and set up UI controls for interaction
+// Referenced GeoTools api documentation for how to style shapefiels 
+//https://docs.geotools.org/latest/javadocs/org/geotools/api/style/package-summary.html
+// References geotools
+// https://docs.geotools.org/stable/javadocs/org/geotools/swing/package-summary.html
 public class MapDisplay extends JPanel {
-    private JMapPane mapPane;
-    private MapUIControls mapUIControls;
+    private JMapPane mapPane; // GeoTools map pane for rendering the map
+    private MapUIControls mapUIControls; // UI controls for interacting with the map
 
     private static final String SHAPE_FILE_PATH = "data/geospatial/FED_CA_2021_EN/FED_CA_2021_EN.SHP";
 
+    /*
+     * EFFECTS: creates the MapDisplay panel and initializes the layout, loads the
+     * shapefile, and sets up the map and its UI controls.
+     */
     public MapDisplay() {
         setLayout(new BorderLayout());
 
@@ -39,20 +49,22 @@ public class MapDisplay extends JPanel {
         // Initialize MapUIControls and add toolbar/status bar
         mapUIControls = new MapUIControls();
         topPanel.add(mapUIControls.getToolbar());
-        
+
         // Create and add the map pane
         mapPane = createMapPane();
         if (mapPane != null) {
-            add(mapPane, BorderLayout.CENTER);  // Center for main map display
-            mapPane.setCursorTool(new PanTool());  // Enable panning by default
+            add(mapPane, BorderLayout.CENTER);
+            mapPane.setCursorTool(new PanTool());
             mapUIControls.setupZoomControls(mapPane);
-            
         }
-
-        // Add the status label at the bottom
-        add(mapUIControls.getStatusLabel(), BorderLayout.SOUTH);  // Status bar at the bottom
     }
 
+    /*
+     * EFFECTS: Creates and initializes the map pane, loads the shapefile, and
+     * applies styles
+     * for boundaries and labels and then returns the initialized JMapPane or null
+     * if an error occurs.
+     */
     public JMapPane createMapPane() {
         try {
             // Load shapefile
@@ -60,48 +72,58 @@ public class MapDisplay extends JPanel {
             FileDataStore store = FileDataStoreFinder.getDataStore(shapeFile);
             var featureSource = store.getFeatureSource();
 
-            // Create MapContent to hold the layers
+            // create MapContent to hold the layers
             MapContent mapContent = new MapContent();
             mapContent.setTitle("Canada Electoral Districts - 2021");
 
-            // Create and style the boundary layer
+            // create and tehn style the boundary layer
             Style boundaryStyle = createBoundaryStyle();
             FeatureLayer boundaryLayer = new FeatureLayer(featureSource, boundaryStyle);
             mapContent.addLayer(boundaryLayer);
 
-            // Create and style the label layer
+            // creates and  tehen style the label layer
             Style labelStyle = createLabelStyle("ED_NAMEE");
             FeatureLayer labelLayer = new FeatureLayer(featureSource, labelStyle);
             mapContent.addLayer(labelLayer);
 
-            // Map display panel, GeoTools component responsible for rendering the map
+            // Map display panel is the GeoTools component which renders the map
             return new JMapPane(mapContent);
 
         } catch (Exception e) {
             e.printStackTrace();
             JOptionPane.showMessageDialog(null,
-                "Error loading shapefile: " + e.getMessage(),
-                "Error", JOptionPane.ERROR_MESSAGE);
-            return null;  // Return null if an error occurs
+                    "Error loading shapefile: " + e.getMessage(),
+                    "Error", JOptionPane.ERROR_MESSAGE);
+            return null;
         }
     }
 
+    /*
+     * EFFECTS: Creates and returns a style for rendering boundaries with a black
+     * outline
+     * and light gray fill.
+     */
     private Style createBoundaryStyle() {
         StyleBuilder styleBuilder = new StyleBuilder();
-        Stroke stroke = styleBuilder.createStroke(java.awt.Color.BLACK, 1.0);  // Black outline with width 1
-        Fill fill = styleBuilder.createFill(java.awt.Color.LIGHT_GRAY, 0.3);   // Light gray with 30% opacity
+        // makes a balck outlien and width of 1
+        Stroke stroke = styleBuilder.createStroke(java.awt.Color.BLACK, 1.0);
+        // make it light gray with 30% opacity
+        Fill fill = styleBuilder.createFill(java.awt.Color.LIGHT_GRAY, 0.3);
         PolygonSymbolizer polygonSymbolizer = styleBuilder.createPolygonSymbolizer(stroke, fill);
         return styleBuilder.createStyle(polygonSymbolizer);
     }
 
-    private Style createLabelStyle(String labelAttribute) {
+    /*
+     * REQUIRES: labelAttribute is the name of an attribute in the shapefile
+     * EFFECTS: create teh style for the constituency labels and returns them
+     */
+    private Style createLabelStyle(String labelName) {
         StyleBuilder styleBuilder = new StyleBuilder();
-        TextSymbolizer textSymbolizer = styleBuilder.createTextSymbolizer(
-            java.awt.Color.BLACK,                           // Text color
-            styleBuilder.createFont("Arial", false, true, 12), // Font properties
-            labelAttribute                                  // Attribute name for the label (e.g., "ED_NAMEE")
-        );
-        textSymbolizer.setHalo(styleBuilder.createHalo(java.awt.Color.WHITE, 1.0));  // Halo for readability
+        // create font and add it to the stylebuilder for the text label
+        // creates a halo for the textSymbolizer to help with readability
+        TextSymbolizer textSymbolizer = styleBuilder.createTextSymbolizer(java.awt.Color.BLACK,
+                styleBuilder.createFont("Arial", false, true, 12), labelName);
+        textSymbolizer.setHalo(styleBuilder.createHalo(java.awt.Color.WHITE, 1.0));
         return styleBuilder.createStyle(textSymbolizer);
     }
 }
