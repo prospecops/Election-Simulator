@@ -1,4 +1,4 @@
-package gui;
+package ui;
 
 import model.Candidate;
 import model.Constituency;

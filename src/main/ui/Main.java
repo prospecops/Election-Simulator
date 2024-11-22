@@ -1,7 +1,5 @@
 package ui;
 
-import gui.MapleVotesGUI;
-
 // represents the start of the MapleVotes election simulator application
 public class Main {
     
