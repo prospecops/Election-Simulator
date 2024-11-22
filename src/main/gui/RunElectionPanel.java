@@ -1,6 +1,7 @@
 package gui;
 
 import model.Election;
+import model.ElectionRunner;
 
 import javax.swing.*;
 import java.awt.*;
@@ -42,6 +43,7 @@ public class RunElectionPanel {
         return runElectionPanel;
     }
 
+
     public void setElection(Election election) {
         this.election = election;
     }
@@ -52,6 +54,8 @@ public class RunElectionPanel {
      */
     private void displayElectionResults() {
         if (election != null) {
+            ElectionRunner electionRunner = new ElectionRunner(election);
+            electionRunner.runElection();
             String results = election.getElectionResults(); 
             resultsTextArea.setText(results);
         } else {
