@@ -9,8 +9,7 @@ public class Main {
      * EFFECTS: starts the election application
      */
     public static void main(String[] args) {
-        // new ElectionApp();
         new MapleVotesGUI();
-        // SwingUtilities.invokeLater(CanadaMapGUI::new);
+        new ElectionApp();
     }
 }
