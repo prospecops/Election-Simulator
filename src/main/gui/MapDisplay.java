@@ -60,6 +60,7 @@ public class MapDisplay extends JPanel {
     }
 
     /*
+     * MODIFIES: this
      * EFFECTS: Creates and initializes the map pane, loads the shapefile, and
      * applies styles
      * for boundaries and labels and then returns the initialized JMapPane or null
@@ -99,6 +100,7 @@ public class MapDisplay extends JPanel {
     }
 
     /*
+     * MODIFIES: this
      * EFFECTS: Creates and returns a style for rendering boundaries with a black
      * outline
      * and light gray fill.
@@ -114,6 +116,7 @@ public class MapDisplay extends JPanel {
     }
 
     /*
+     * MODIFIES: this
      * REQUIRES: labelAttribute is the name of an attribute in the shapefile
      * EFFECTS: create teh style for the constituency labels and returns them
      */
