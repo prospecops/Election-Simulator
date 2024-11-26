@@ -1,4 +1,4 @@
-package ui;
+package ui.gui;
 
 import javax.swing.*;
 import org.geotools.geometry.jts.ReferencedEnvelope;

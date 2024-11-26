@@ -1,9 +1,14 @@
-package ui;
+package ui.gui;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 
+import model.Event;
+import model.EventLog;
+
 import java.awt.BorderLayout;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
 // represents the main GUI Application for the MapleVotes election simulator
 public class MapleVotesGUI extends JFrame {
@@ -49,5 +54,14 @@ public class MapleVotesGUI extends JFrame {
 
         // makes the application visible
         setVisible(true);
+
+        this.addWindowListener(new WindowAdapter() {
+            @Override
+            public void windowClosing(WindowEvent e) {
+                for (Event next: EventLog.getInstance()) {
+                    System.out.println("\n" + next.toString() + "\n");
+                }
+            }
+        });
     }
 }
