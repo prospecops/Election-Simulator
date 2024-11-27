@@ -1,7 +1,6 @@
 package ui.gui;
 
 import model.Election;
-import ui.RunElectionPanel;
 
 import javax.swing.*;
 import java.awt.*;
