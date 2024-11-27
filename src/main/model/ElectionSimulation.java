@@ -11,9 +11,9 @@ import java.util.ArrayList;
 
 // Represents all elections that have been generated for a simulation.
 public class ElectionSimulation implements Writeable {
-    private List<Election> listElections;                   // list of all elections created
-    private String simulationName;                          // the simulation name
-    private static ElectionSimulation electionSimulation;   // instance of the simulation
+    private List<Election> listElections; // list of all elections created
+    private String simulationName; // the simulation name
+    private static ElectionSimulation electionSimulation; // instance of the simulation
 
     /*
      * REQUIRES: simulationName has non-zero length
@@ -27,22 +27,27 @@ public class ElectionSimulation implements Writeable {
     /*
      * REQUIRES: simulationName has non-zero length
      * MODIFIES: this
-     * EFFECTS: creates instance of electionSimulation if it's not instantiated before returning it
+     * EFFECTS: creates instance of electionSimulation if it's not instantiated
+     * before returning it, adds to the event log.
      */
     public static synchronized ElectionSimulation getInstance(String simulationName) {
         if (electionSimulation == null) {
             electionSimulation = new ElectionSimulation(simulationName);
-        } 
+            EventLog.getInstance().logEvent(new Event("Created and named Simulation " + simulationName));
+        }
         return electionSimulation;
     }
 
     /*
      * REQUIRES: election is not null
      * MODIFIES: this
-     * EFFECTS: adds election to the electionSimulation
+     * EFFECTS: adds election to the electionSimulation and adds creation and addition of election to event log.
      */
     public void addElection(Election election) {
         listElections.add(election);
+        EventLog.getInstance()
+                .logEvent(new Event("Created and added election " + election.getElectionName() + " to simulation "));
+
     }
 
     /*
@@ -53,7 +58,6 @@ public class ElectionSimulation implements Writeable {
     public void removeElection(Election election) {
         listElections.remove(election);
     }
-
 
     // getters
     public String getSimulationName() {
@@ -66,13 +70,14 @@ public class ElectionSimulation implements Writeable {
 
     /*
      * MODIFIES: this
-     * EFFECTS: removes the election specifiec at the index from the list of elections,
-     *          returns null if input is invalid or not within range
+     * EFFECTS: removes the election specifiec at the index from the list of
+     * elections,
+     * returns null if input is invalid or not within range
      */
     public Election getElectionByIndex(String index) {
         try {
             int num = Integer.valueOf(index);
-            
+
             if (num >= 0 && num < listElections.size()) {
                 return listElections.get(num);
             } else {
@@ -84,14 +89,14 @@ public class ElectionSimulation implements Writeable {
     }
 
     /*
-     * EFFECTS: returns a list of the election names in the simulation 
-     *          with a number at the beginning indicating their index.
+     * EFFECTS: returns a list of the election names in the simulation
+     * with a number at the beginning indicating their index.
      */
     public List<String> getListElectionsNames() {
         List<String> listElectionNames = new ArrayList<>();
         int counter = 0;
 
-        for (Election i: getListElections()) {
+        for (Election i : getListElections()) {
             listElectionNames.add(Integer.toString(counter) + " - " + i.getElectionName());
             counter++;
         }
@@ -111,7 +116,8 @@ public class ElectionSimulation implements Writeable {
     }
 
     /*
-     * EFFECTS: puts the simulation name and calls method to put elections into json object. returns json object
+     * EFFECTS: puts the simulation name and calls method to put elections into json
+     * object. returns json object
      */
     @Override
     public JSONObject toJson() {
@@ -127,7 +133,7 @@ public class ElectionSimulation implements Writeable {
     private JSONArray electionsToJson() {
         JSONArray jsonArray = new JSONArray();
 
-        for (Election election: listElections) {
+        for (Election election : listElections) {
             jsonArray.put(election.toJson());
         }
         return jsonArray;

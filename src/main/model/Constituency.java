@@ -12,14 +12,15 @@ import persistence.Writeable;
 // and listCandidates in the constituency.
 public class Constituency implements Writeable {
 
-    private String constituencyName;                                // constitutency name
-    private Candidate constituencyWinner;                           // constitutency winner
-    private List<Candidate> listCandidates;                         // list of candidates
-    private List<PoliticalParty> listConstituencyPoliticalPartys;   // list political partys in constitutency
-    
+    private String constituencyName; // constitutency name
+    private Candidate constituencyWinner; // constitutency winner
+    private List<Candidate> listCandidates; // list of candidates
+    private List<PoliticalParty> listConstituencyPoliticalPartys; // list political partys in constitutency
+
     /*
      * REQUIRES: constituencieName has non-zero length
-     * EFFECTS: name of constituency is set to constituencyName, constituencywinner is null and listCandidates is empty
+     * EFFECTS: name of constituency is set to constituencyName, constituencywinner
+     * is null and listCandidates is empty
      */
     public Constituency(String constituencyName) {
         this.constituencyName = constituencyName;
@@ -28,7 +29,6 @@ public class Constituency implements Writeable {
         this.listConstituencyPoliticalPartys = new ArrayList<>();
     }
 
-    
     /*
      * REQUIRES: political party is initializes
      * MODIFIES: this
@@ -38,7 +38,7 @@ public class Constituency implements Writeable {
         this.listConstituencyPoliticalPartys.add(politicalParty);
     }
 
-     //getters
+    // getters
     public String getConstituencieName() {
         return constituencyName;
     }
@@ -47,8 +47,8 @@ public class Constituency implements Writeable {
         return constituencyWinner;
     }
 
-     //setters
-    public void setConstituencyWinner(Candidate winningCandidate) { 
+    // setters
+    public void setConstituencyWinner(Candidate winningCandidate) {
         this.constituencyWinner = winningCandidate;
     }
 
@@ -57,11 +57,12 @@ public class Constituency implements Writeable {
     }
 
     public List<PoliticalParty> getConstituencyPoliticalPartys() {
-        return listConstituencyPoliticalPartys; 
+        return listConstituencyPoliticalPartys;
     }
 
     /*
-     * REQUIRES: EFFECTS: returns true if list of constitutency political partys contains political party
+     * REQUIRES: EFFECTS: returns true if list of constitutency political partys
+     * contains political party
      */
     public boolean checkPoliticalPartyInConstituency(PoliticalParty politicalParty) {
         return listConstituencyPoliticalPartys.contains(politicalParty);
@@ -69,9 +70,11 @@ public class Constituency implements Writeable {
 
     /*
      * REQUIRES: Candidate is initialized
-     * EFFECTS: gets the candidates political party and passes it to method that checks if its already in constituency
-     *          if it is then it returns false, else it adds it to the list of constitutency political partys
-     *          and returns true
+     * EFFECTS: gets the candidates political party and passes it to method that
+     * checks if its already in constituency
+     * if it is then it returns false, else it adds it to the list of constitutency
+     * political partys
+     * and returns true. Adds event log for adding political party to constituency.
      */
     public boolean addPoliticalPartyToConstituencyHelper(Candidate candidate) {
         PoliticalParty politicalParty = candidate.getCandidatePoliticalParty();
@@ -79,6 +82,10 @@ public class Constituency implements Writeable {
             return false;
         } else {
             listConstituencyPoliticalPartys.add(politicalParty);
+            EventLog.getInstance()
+                    .logEvent(new Event("Added Candidates Political Party "
+                            + candidate.getCandidatePoliticalParty().getPoliticalPartyName() + " to constituency"
+                            + candidate.getCandidateConstituency().getConstituencieName()));
             return true;
         }
     }
@@ -93,10 +100,11 @@ public class Constituency implements Writeable {
     }
 
     /*
-    * MODIFIES: this
-    * EFFECTS: sets the constituency winner as the candidate from the getConstituencyWinner() method, or null
-     if that candidate is tied for the winner
-    */
+     * MODIFIES: this
+     * EFFECTS: sets the constituency winner as the candidate from the
+     * getConstituencyWinner() method, or null
+     * if that candidate is tied for the winner
+     */
     public void setConstituencyWinnerHelper() {
         Candidate winningCandidate = getConstituencyWinnerHelper();
         if (winningCandidate != null && !checkWinningCandidateTie(winningCandidate)) {
@@ -111,16 +119,18 @@ public class Constituency implements Writeable {
     /*
      * REQUIRES: WinningCandidate
      * MODIFIES: this
-     * EFFECTS: calls method to add constituency to the winning political partys list of constituencys won
+     * EFFECTS: calls method to add constituency to the winning political partys
+     * list of constituencys won
      */
     public void addConstituencyToWinningPolliticalPartyHelper(Candidate winningCandidate) {
         PoliticalParty winningParty = winningCandidate.getCandidatePoliticalParty();
         winningParty.addWinningConstituency(winningCandidate.getCandidateConstituency());
     }
 
-    /* 
-     * EFFECTS: Returns the candidate with the most votes in the constituency, or null, if no candidates in
-     *  constituency or have more than 0 votes
+    /*
+     * EFFECTS: Returns the candidate with the most votes in the constituency, or
+     * null, if no candidates in
+     * constituency or have more than 0 votes
      */
     public Candidate getConstituencyWinnerHelper() {
         int currentVotes = 0;
@@ -129,26 +139,28 @@ public class Constituency implements Writeable {
             if (i.getTotalCandidateVR() > currentVotes) {
                 currentVotes = i.getTotalCandidateVR();
                 winningCandidate = i;
-            } 
-        } 
+            }
+        }
         return winningCandidate;
-    } 
+    }
 
     /*
      * REQUIRES: Winning candidate to be the candidate with the most votes
-     * EFFECTS: returns true if there is another candidate tied for the most votes in the constituency
+     * EFFECTS: returns true if there is another candidate tied for the most votes
+     * in the constituency
      */
     public boolean checkWinningCandidateTie(Candidate winningCandidate) {
-        for (Candidate i: listCandidates) {
+        for (Candidate i : listCandidates) {
             if (!i.equals(winningCandidate) && i.getTotalCandidateVR() == winningCandidate.getTotalCandidateVR()) {
                 return true;
             }
-        } 
+        }
         return false;
     }
 
     /*
-     * EFFECTS: puts constituency name, candidates, political partys and winner. returns json object
+     * EFFECTS: puts constituency name, candidates, political partys and winner.
+     * returns json object
      */
     @Override
     public JSONObject toJson() {
@@ -164,26 +176,26 @@ public class Constituency implements Writeable {
         return json;
     }
 
-
     /*
-     * EFFECTS: returns constituency candidates in this election as a  JSON array
+     * EFFECTS: returns constituency candidates in this election as a JSON array
      */
     private JSONArray constituencyCandidatesToJson() {
         JSONArray jsonArray = new JSONArray();
 
-        for (Candidate constituencyCandidate: listCandidates) {
+        for (Candidate constituencyCandidate : listCandidates) {
             jsonArray.put(constituencyCandidate.getCandidateName());
         }
         return jsonArray;
     }
 
     /*
-     * EFFECTS: returns constituencies political partys in this election as a JSON array
+     * EFFECTS: returns constituencies political partys in this election as a JSON
+     * array
      */
     private JSONArray constituencyPoliticalPartysToJson() {
         JSONArray jsonArray = new JSONArray();
 
-        for (PoliticalParty constituencyPoliticalParty: listConstituencyPoliticalPartys) {
+        for (PoliticalParty constituencyPoliticalParty : listConstituencyPoliticalPartys) {
             jsonArray.put(constituencyPoliticalParty.getPoliticalPartyName());
         }
         return jsonArray;
