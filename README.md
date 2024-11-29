@@ -114,3 +114,12 @@ ensure my classes are responsible for one class. For instance, my election class
 several other classes. I would split up my election class to several other classes responisble for
 managing of candidates, political parties, constiteuncy's, voting etc. and have the election class mainly be concerned
 with handling the list of elections. 
+
+I would also make use of interfaces to reduce repeated code. My candidate, Political Party, and Constiteuncy class,
+ have a lot of repeated code, I can have an interface that is implemented by these classes and then the class which
+manages them can utilize the same method which accepts the type of the interface to modify them, reducing repeated code. 
+In my UI package I could have used an Abstract class, from which the various Menu classes extend. This would reduce 
+repeated code in setting up the menu and limit each class to be concerned only with which options to displayu.
+In my GUI, I could reduce the need for bidirectional relationships by establishing a singleton pattern. Since
+only one election is selected at any time, I can use the single pattern on ConfigureElections to ensure only one and
+the same instance of the election is passed to subsequent GUI classes such as election controls.
