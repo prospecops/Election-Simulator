@@ -109,4 +109,8 @@ including entering a name (click next), selecting a  political party from the li
 design has a bidirectional relationship between, each of Political Party, Constituency and Candidate. Instead, I would
 have an abstract Election component class that Political Party, Constiteuncy and Candidate would extend, this would
 allow the relationships between each of the subclasses to be abstracted to the super class, and allow each of the 
-election component subclass to focus on just their specific component.
+election component subclass to focus on just their specific component. I would Also adopt the Single Responsibility to
+ensure my classes are responsible for one class. For instance, my election class, currently has high Coupling with 
+several other classes. I would split up my election class to several other classes responisble for
+managing of candidates, political parties, constiteuncy's, voting etc. and have the election class mainly be concerned
+with handling the list of elections. 
