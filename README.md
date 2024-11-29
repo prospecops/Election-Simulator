@@ -104,3 +104,9 @@ including entering a name (click next), selecting a  political party from the li
  A popup will confirm once it's saved.
 
 
+## 4 - Phase 4: Task 3
+-  Based on my UML Diagram, if I could do the project again, I would make use of abstract classes, for instance, my
+design has a bidirectional relationship between, each of Political Party, Constituency and Candidate. Instead, I would
+have an abstract Election component class that Political Party, Constiteuncy and Candidate would extend, this would
+allow the relationships between each of the subclasses to be abstracted to the super class, and allow each of the 
+election component subclass to focus on just their specific component.
