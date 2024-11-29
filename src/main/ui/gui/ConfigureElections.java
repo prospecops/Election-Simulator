@@ -24,7 +24,8 @@ import java.util.List;
 
 // Represents the Configure elections panel responsible for creating elections, saving, loading and selecting
 // elections and also initializes the constituencies from shapefiles
-// Referenced GeoTools documentation for how to work with geotools and swing and extract label text for shapefiles https://docs.geotools.org/stable/javadocs/org/geotools/swing/package-summary.html
+// Referenced GeoTools documentation for how to work with geotools and swing and extract label text for shapefiles
+// https://docs.geotools.org/stable/javadocs/org/geotools/swing/package-summary.html
 public class ConfigureElections {
     private static final String JSON_STORE = "./data/electionSimulation.json";
     private JPanel electionsPanel;

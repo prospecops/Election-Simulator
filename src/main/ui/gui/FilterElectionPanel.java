@@ -13,6 +13,7 @@ import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.List;
 
+// FilterElectionPanel which is responsible for filtering by party, and constituency
 public class FilterElectionPanel {
     private JPanel panel;
     private JList<String> displayList; 

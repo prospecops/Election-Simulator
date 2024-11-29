@@ -12,6 +12,7 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.List;
 
+// CandidatePanel which is responsible for handling new candidate creation
 public class CandidatePanel {
     private JPanel panel;
     private CardLayout cardLayout;
