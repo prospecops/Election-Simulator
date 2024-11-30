@@ -103,8 +103,35 @@ including entering a name (click next), selecting a  political party from the li
  - You can reload the state of my application by clicking on the Load Simulation button on the left side of the screen.
  A popup will confirm once it's saved.
 
+## 4 - Phase 4: Task 2
+Fri Nov 29 16:32:40 PST 2024
+Created and named Simulation Canada 2025
 
-## 4 - Phase 4: Task 3
+
+Fri Nov 29 16:32:50 PST 2024
+Created and added election Canada NDP WInning to simulation 
+
+
+Fri Nov 29 16:32:56 PST 2024
+Created and added Political Party Liberal to election Canada NDP WInning
+
+
+Fri Nov 29 16:33:11 PST 2024
+Created and added Candidate Tom to election Canada NDP WInning
+
+
+Fri Nov 29 16:33:11 PST 2024
+Created and added Candidate Tom to constituency Marc-Aurèle-Fortin
+
+
+Fri Nov 29 16:33:11 PST 2024
+Added Candidates Political Party Liberal to constituencyMarc-Aurèle-Fortin
+
+
+Fri Nov 29 16:33:11 PST 2024
+Created and added Candidate Tom to PoliticalParty Liberal
+ 
+## 5 - Phase 4: Task 3
 -  Based on my UML Diagram, if I could do the project again, I would make use of abstract classes, for instance, my
 design has a bidirectional relationship between, each of Political Party, Constituency and Candidate. Instead, I would
 have an abstract Election component class that Political Party, Constiteuncy and Candidate would extend, this would
